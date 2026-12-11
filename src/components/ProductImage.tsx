@@ -1,0 +1,55 @@
+import Image from "next/image";
+import { productImage } from "@/lib/images";
+import type { Product } from "@/lib/products";
+
+/**
+ * Real product photo (from the preview assets in public/assets/).
+ * Replaces the old gradient-placeholder ProductArt.
+ */
+export default function ProductImage({
+  product,
+  size = "md",
+  className = "",
+}: {
+  product: Product;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const src = productImage(product);
+
+  if (size === "sm") {
+    return (
+      <Image
+        src={src}
+        alt={product.name}
+        width={224}
+        height={224}
+        className={`aspect-square w-full rounded-[10px] object-cover ${className}`}
+      />
+    );
+  }
+
+  if (size === "lg") {
+    return (
+      <Image
+        src={src}
+        alt={product.name}
+        width={1000}
+        height={750}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className={`aspect-[4/3] w-full rounded-2xl object-cover ${className}`}
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={product.name}
+      width={800}
+      height={600}
+      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+      className={`aspect-[4/3] h-full w-full object-cover ${className}`}
+    />
+  );
+}

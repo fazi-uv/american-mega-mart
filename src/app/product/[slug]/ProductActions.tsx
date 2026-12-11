@@ -18,14 +18,14 @@ export default function ProductActions({ product }: { product: Product }) {
   return (
     <div className="mt-6">
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="qty" className="text-sm font-semibold text-slate-700">
+        <label htmlFor="qty" className="text-sm font-semibold text-ink">
           Quantity
         </label>
-        <div className="flex items-center rounded-full border border-slate-300">
+        <div className="flex items-center rounded-full border border-line">
           <button
             type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
-            className="px-3 py-2 text-lg font-bold text-slate-700 hover:text-red-700"
+            className="px-3 py-2 text-lg font-bold text-ink hover:text-brand"
             aria-label="Decrease quantity"
           >
             −
@@ -46,7 +46,7 @@ export default function ProductActions({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => setQty((q) => Math.min(99, q + 1))}
-            className="px-3 py-2 text-lg font-bold text-slate-700 hover:text-red-700"
+            className="px-3 py-2 text-lg font-bold text-ink hover:text-brand"
             aria-label="Increase quantity"
           >
             +
@@ -56,13 +56,13 @@ export default function ProductActions({ product }: { product: Product }) {
           type="button"
           onClick={handleAdd}
           className={`rounded-full px-6 py-3 text-base font-bold text-white transition ${
-            added ? "bg-emerald-600" : "bg-red-700 hover:bg-red-800"
+            added ? "bg-leaf" : "bg-brand hover:bg-brand-dark"
           }`}
         >
           {added ? "Added to Cart ✓" : "Add to Cart"}
         </button>
       </div>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-muted">
         In stock · Free delivery on orders over $35 · Easy 7-day returns
       </p>
     </div>

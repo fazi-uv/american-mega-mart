@@ -4,59 +4,113 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { formatPrice, type Product } from "@/lib/products";
-import ProductArt from "./ProductArt";
+import ProductImage from "./ProductImage";
+
+function badgeClass(badge: NonNullable<Product["badge"]>): string {
+  if (badge === "Sale") return "bg-brand text-white";
+  if (badge === "Best Seller") return "bg-leaf text-white";
+  return "bg-amber text-[#231a00]";
+}
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState(false);
+  const { add, setQty, lines } = useCart();
+  const [liked, setLiked] = useState(false);
 
-  const handleAdd = () => {
-    add(product);
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1200);
-  };
+  const inCart = lines.find((l) => l.product.slug === product.slug)?.qty ?? 0;
+  const isEbt = product.category === "EBT-Eligible";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-      <Link
-        href={`/product/${product.slug}`}
-        aria-label={`View ${product.name}`}
-        className="block"
-      >
-        <ProductArt product={product} />
-      </Link>
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-          {product.category} · {product.unit}
-        </p>
-        <h3 className="mt-1 font-semibold leading-snug text-slate-900">
+    <article className="flex flex-col overflow-hidden rounded-[14px] border border-line bg-white text-ink shadow-sm transition hover:shadow-md">
+      <div className="relative aspect-[4/3] bg-[#eef1f4]">
+        <Link
+          href={`/product/${product.slug}`}
+          aria-label={`View ${product.name}`}
+          className="block h-full w-full"
+        >
+          <ProductImage product={product} />
+        </Link>
+        {product.badge && (
+          <span
+            className={`absolute left-2.5 top-2.5 rounded-full px-[9px] py-1 text-[12.5px] font-extrabold ${badgeClass(product.badge)}`}
+          >
+            {product.badge}
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() => setLiked((v) => !v)}
+          aria-label={`Save ${product.name}`}
+          aria-pressed={liked}
+          className={`absolute right-2 top-2 flex h-[38px] w-[38px] items-center justify-center rounded-full border-0 bg-white/90 text-[17px] ${
+            liked ? "text-brand" : "text-[#7a8a99]"
+          }`}
+        >
+          ♥
+        </button>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-[5px] p-[13px_14px_14px]">
+        <span className="text-xs font-bold uppercase tracking-[0.07em] text-leaf">
+          {product.category}
+        </span>
+        <h3 className="text-[16.5px] font-bold leading-[1.25]">
           <Link
             href={`/product/${product.slug}`}
-            className="hover:text-red-700"
+            className="hover:text-brand"
           >
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-amber-600" aria-label={`Rated ${product.rating} out of 5`}>
-          {"★".repeat(Math.round(product.rating))}{" "}
-          <span className="text-slate-500">
+        <span className="text-[13px] text-muted">{product.unit}</span>
+        {isEbt && (
+          <span className="inline-block self-start rounded-full bg-leaf-bg px-2 py-[3px] text-[11.5px] font-extrabold uppercase tracking-[0.05em] text-leaf">
+            EBT Eligible
+          </span>
+        )}
+        <p
+          className="text-sm tracking-[1px] text-amber"
+          aria-label={`Rated ${product.rating} out of 5`}
+        >
+          {"★".repeat(Math.round(product.rating))}
+          {"☆".repeat(5 - Math.round(product.rating))}
+          <span className="ml-1 text-[13px] tracking-normal text-muted">
             {product.rating.toFixed(1)} ({product.reviews})
           </span>
         </p>
-        <div className="mt-auto flex items-end justify-between pt-4">
-          <p className="text-xl font-bold text-slate-900">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+          <span className="font-display text-[26px] font-bold leading-none">
             {formatPrice(product.price)}
-          </p>
-          <button
-            type="button"
-            onClick={handleAdd}
-            className={`rounded-full px-4 py-2 text-sm font-semibold text-white transition ${
-              added ? "bg-emerald-600" : "bg-red-700 hover:bg-red-800"
-            }`}
-            aria-label={`Add ${product.name} to cart`}
-          >
-            {added ? "Added ✓" : "Add to Cart"}
-          </button>
+          </span>
+          {inCart === 0 ? (
+            <button
+              type="button"
+              onClick={() => add(product)}
+              className="min-h-[42px] rounded-full bg-brand px-[18px] py-2.5 text-[14.5px] font-bold text-white transition hover:bg-brand-dark"
+              aria-label={`Add ${product.name} to cart`}
+            >
+              Add +
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#eef1f4] p-[3px]">
+              <button
+                type="button"
+                onClick={() => setQty(product.slug, inCart - 1)}
+                className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-[17px] font-extrabold"
+                aria-label={`Decrease quantity of ${product.name}`}
+              >
+                −
+              </button>
+              <b className="min-w-6 text-center text-[15px]">{inCart}</b>
+              <button
+                type="button"
+                onClick={() => setQty(product.slug, inCart + 1)}
+                className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-[17px] font-extrabold"
+                aria-label={`Increase quantity of ${product.name}`}
+              >
+                +
+              </button>
+            </span>
+          )}
         </div>
       </div>
     </article>

@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand: #b91c1c;
-  --color-brand-dark: #991b1b;
-  --color-navy: #12284b;
+  /* Preview palette (American Mega Mart UI preview) */
+  --color-navy: #0e2a47;
+  --color-navy-2: #0a1f36;
+  --color-brand: #d9232e;
+  --color-brand-dark: #b91c26;
+  --color-amber: #f5a800;
+  --color-amber-bg: #fff4d6;
+  --color-leaf: #177245;
+  --color-leaf-bg: #e6f4ec;
   --color-cream: #fff8ec;
-  --font-sans: var(--font-geist-sans);
+  --color-page: #f4f6f8;
+  --color-ink: #14202e;
+  --color-muted: #5c6b7a;
+  --color-line: #dde3e9;
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #f4f6f8;
+  --foreground: #14202e;
 }
 
 html {
@@ -21,10 +32,18 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: #b91c1c;
+  background: #d9232e;
   color: #ffffff;
+}
+
+/* Thin scrollbar for the header category nav */
+.catnav-scroll {
+  scrollbar-width: none;
+}
+.catnav-scroll::-webkit-scrollbar {
+  display: none;
 }

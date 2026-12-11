@@ -1,57 +1,102 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/products";
 
 /** Static year — new Date() is not allowed during prerendering (Next 16 cacheComponents). */
 const COPYRIGHT_YEAR = 2026;
 
+const SHOP_LINKS = [
+  "Groceries",
+  "Pet Food",
+  "Beauty",
+  "Perfumes",
+  "Electronics",
+  "Fashion",
+  "Weekly Deals",
+];
+
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-slate-900 text-slate-300">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-3 sm:px-6">
-        <div>
-          <p className="text-lg font-extrabold text-white">
-            American Mega Mart
-          </p>
-          <p className="mt-2 text-sm leading-relaxed">
-            Your neighborhood general store, online. Groceries, electronics,
-            fashion, beauty, pet food, baby &amp; kids, books, perfumes and
-            more — delivered across the USA.
-          </p>
-          <p className="mt-3 text-sm font-semibold text-white">
-            americanmegamart.com
-          </p>
+    <footer className="mt-auto bg-navy-2 text-[#c9dcee]">
+      <div className="mx-auto max-w-[1240px] px-4">
+        <div className="grid gap-[22px] py-[34px] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+              American Mega Mart
+            </h4>
+            <p className="mt-2 text-[14.5px] leading-[1.55]">
+              USA ke liye online mega mart — groceries, fashion, beauty,
+              electronics aur roz-marra ki har cheez. Sahi daam, tez delivery.
+            </p>
+            <p className="mt-3 text-[14.5px] font-bold text-white">
+              americanmegamart.com
+            </p>
+          </div>
+          <div>
+            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+              Shop
+            </h4>
+            <nav aria-label="Shop links" className="mt-2">
+              {SHOP_LINKS.map((label) =>
+                label === "Weekly Deals" ? (
+                  <Link
+                    key={label}
+                    href="/#deals"
+                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                  >
+                    {label}
+                  </Link>
+                ) : (
+                  <Link
+                    key={label}
+                    href={`/shop?category=${encodeURIComponent(label)}`}
+                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                  >
+                    {label}
+                  </Link>
+                ),
+              )}
+            </nav>
+          </div>
+          <div>
+            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+              Help
+            </h4>
+            <nav aria-label="Help links" className="mt-2">
+              {["Delivery Info", "Returns", "Track Order", "Contact Us"].map(
+                (label) => (
+                  <Link
+                    key={label}
+                    href="#"
+                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                  >
+                    {label}
+                  </Link>
+                ),
+              )}
+            </nav>
+          </div>
+          <div>
+            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+              Company
+            </h4>
+            <nav aria-label="Company links" className="mt-2">
+              {["About Us", "Careers", "Privacy Policy", "Terms"].map(
+                (label) => (
+                  <Link
+                    key={label}
+                    href="#"
+                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                  >
+                    {label}
+                  </Link>
+                ),
+              )}
+            </nav>
+          </div>
         </div>
-        <nav aria-label="Shop by category">
-          <p className="text-sm font-bold uppercase tracking-wide text-white">
-            Shop by Category
-          </p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {CATEGORIES.map((cat) => (
-              <li key={cat}>
-                <Link
-                  href={`/shop?category=${encodeURIComponent(cat)}`}
-                  className="hover:text-white"
-                >
-                  {cat}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-white">
-            Good to Know
-          </p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>Free delivery on orders over $35</li>
-            <li>Secure checkout — SafePay (coming soon)</li>
-            <li>Easy returns within 7 days</li>
-            <li>Questions? Email hello@americanmegamart.com</li>
-          </ul>
+        <div className="flex flex-wrap justify-between gap-2.5 border-t border-white/15 py-[14px] text-[13.5px]">
+          <span>© {COPYRIGHT_YEAR} American Mega Mart</span>
+          <span>Next.js Store · Payment: SafePay · Hosting: Vercel</span>
         </div>
-      </div>
-      <div className="border-t border-slate-800 px-4 py-4 text-center text-xs text-slate-400">
-        © {COPYRIGHT_YEAR} American Mega Mart. All rights reserved.
       </div>
     </footer>
   );

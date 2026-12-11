@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -101,29 +102,36 @@ async function ShopResults({
     <>
       <ShopControls category={category} q={q} sort={sort} />
 
-      <p className="mt-6 text-sm text-slate-500">
+      <p className="mt-6 text-sm text-muted">
         {results.length} {results.length === 1 ? "product" : "products"}
         {category !== "All" ? ` in ${category}` : ""}
         {q ? ` matching "${q}"` : ""}
       </p>
 
       {results.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-          <p className="text-lg font-bold text-slate-900">
+        <div className="mt-8 rounded-[14px] border border-dashed border-line bg-white p-7 text-center">
+          <Image
+            src="/assets/bananas.jpg"
+            alt="Fresh bananas"
+            width={800}
+            height={600}
+            className="mx-auto aspect-[4/3] w-full max-w-sm rounded-2xl object-cover"
+          />
+          <p className="mt-5 text-lg font-bold text-ink">
             No products found
           </p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted">
             Try a different search or category.
           </p>
           <Link
             href="/shop"
-            className="mt-4 inline-block rounded-full bg-red-700 px-5 py-2 text-sm font-semibold text-white hover:bg-red-800"
+            className="mt-4 inline-block rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
           >
             Clear filters
           </Link>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
@@ -139,17 +147,17 @@ export default function ShopPage({
   searchParams: Promise<ShopSearchParams>;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-        Shop all products
+    <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <h1 className="font-display text-[32px] uppercase leading-none text-ink">
+        Shop Products
       </h1>
-      <p className="mt-2 text-slate-600">
+      <p className="mt-2 text-muted">
         Groceries, electronics, fashion, beauty, pet food and more — everything
         your home needs at honest prices. Free delivery on orders over $35.
       </p>
 
       <Suspense
-        fallback={<p className="mt-8 text-slate-500">Loading products…</p>}
+        fallback={<p className="mt-8 text-muted">Loading products…</p>}
       >
         <ShopResults searchParams={searchParams} />
       </Suspense>

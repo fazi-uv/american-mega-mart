@@ -67,7 +67,7 @@ export default function ShopControls({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search rice, headphones, dog food…"
-          className="w-full rounded-full border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-red-700 focus:ring-2 focus:ring-red-100 sm:max-w-sm"
+          className="w-full rounded-full border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 sm:max-w-sm"
         />
         <label className="sr-only" htmlFor="shop-sort">
           Sort products
@@ -80,7 +80,7 @@ export default function ShopControls({
               buildUrl({ category, q, sort: e.target.value as SortKey }),
             )
           }
-          className="rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium outline-none focus:border-red-700"
+          className="rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink outline-none focus:border-navy"
         >
           {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
             <option key={key} value={key}>
@@ -100,10 +100,10 @@ export default function ShopControls({
             key={cat}
             href={buildUrl({ category: cat, q, sort })}
             aria-current={category === cat ? "true" : undefined}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+            className={`min-h-[40px] rounded-full border-[1.5px] px-[18px] py-[9px] text-[14.5px] font-semibold transition ${
               category === cat
-                ? "bg-red-700 text-white"
-                : "border border-slate-300 bg-white text-slate-700 hover:border-red-700 hover:text-red-700"
+                ? "border-navy bg-navy text-white"
+                : "border-line bg-white text-ink hover:border-navy"
             }`}
           >
             {cat}

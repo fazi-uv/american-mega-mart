@@ -1,63 +1,157 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useRef, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
+import { CATEGORIES } from "@/lib/products";
 
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/cart", label: "Cart" },
-];
+function NavLinks({ active }: { active: string | null }) {
+  return (
+    <>
+      <Link
+        href="/shop"
+        aria-current={active === null ? "true" : undefined}
+        className={`whitespace-nowrap border-b-[3px] px-[13px] py-[11px] text-[14.5px] font-semibold ${
+          active === null
+            ? "border-amber text-white"
+            : "border-transparent text-[#d7e5f2] hover:border-amber hover:text-white"
+        }`}
+      >
+        All
+      </Link>
+      {CATEGORIES.map((cat) => {
+        const isActive = active === cat;
+        return (
+          <Link
+            key={cat}
+            href={`/shop?category=${encodeURIComponent(cat)}`}
+            aria-current={isActive ? "true" : undefined}
+            className={`whitespace-nowrap border-b-[3px] px-[13px] py-[11px] text-[14.5px] font-semibold ${
+              isActive
+                ? "border-amber text-white"
+                : "border-transparent text-[#d7e5f2] hover:border-amber hover:text-white"
+            }`}
+          >
+            {cat}
+          </Link>
+        );
+      })}
+      <Link
+        href="/#deals"
+        className="whitespace-nowrap border-b-[3px] border-transparent px-[13px] py-[11px] text-[14.5px] font-semibold text-[#ffb3b6] hover:border-amber hover:text-white"
+      >
+        🔥 Deals
+      </Link>
+    </>
+  );
+}
+
+/**
+ * Active-category highlight only — reads search params, so it lives
+ * behind its own Suspense boundary (Next 16 cacheComponents rule).
+ * The fallback renders the same links without a highlight.
+ */
+function CategoryNav() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const active =
+    pathname === "/shop" ? searchParams.get("category") : null;
+  return <NavLinks active={active} />;
+}
 
 export default function Header() {
   const { count } = useCart();
-  const pathname = usePathname();
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const q = inputRef.current?.value.trim() ?? "";
+    router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+  };
 
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-sm">
-      <div className="bg-red-700 px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-white sm:text-sm">
-        Free delivery on orders over $35 — across the USA
-      </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="American Mega Mart home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-700 font-serif text-xl font-bold text-white">
-            A
+    <header className="sticky top-0 z-40 bg-navy text-white shadow-[0_2px_14px_rgba(0,0,0,0.25)]">
+      {/* Red topbar */}
+      <div className="bg-brand text-[13.5px] font-semibold">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-3 px-4 py-1.5">
+          <span className="whitespace-nowrap">
+            🚚 FREE delivery on orders over $35
           </span>
-          <span className="leading-tight">
-            <span className="block text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
-              American Mega Mart
-            </span>
-            <span className="block text-[11px] font-semibold uppercase tracking-widest text-slate-500">
-              Everything for Your Home
-            </span>
+          <span className="hidden sm:inline">Weekly Deals — new every Monday</span>
+        </div>
+      </div>
+
+      {/* Main bar: logo, deliver-to, search, account, cart */}
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-[18px] gap-y-2 px-4 py-3.5">
+        <Link href="/" className="shrink-0 leading-[0.95]" aria-label="American Mega Mart home">
+          <span className="block font-display text-[15px] font-bold tracking-[0.28em] text-[#8fc3f0]">
+            AMERICAN
+          </span>
+          <span className="block font-display text-[26px] font-bold text-white sm:text-[32px]">
+            MEGA <em className="not-italic text-[#ff5a5f]">MART</em>
           </span>
         </Link>
-        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={`relative rounded-full px-3 py-2 text-sm font-semibold transition sm:px-4 ${
-                pathname === item.href
-                  ? "bg-red-50 text-red-700"
-                  : "text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              {item.label}
-              {item.href === "/cart" && count > 0 && (
-                <span
-                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-700 px-1 text-[11px] font-bold text-white"
-                  aria-label={`${count} items in cart`}
-                >
-                  {count}
-                </span>
-              )}
-            </Link>
-          ))}
-        </nav>
+
+        <div className="hidden shrink-0 flex-col text-xs leading-[1.25] text-[#b9cee2] md:flex">
+          <span>Deliver to</span>
+          <b className="text-sm text-white">📍 New York 10001 ▾</b>
+        </div>
+
+        <form
+          onSubmit={handleSearch}
+          className="order-3 flex min-h-[46px] flex-1 basis-full overflow-hidden rounded-full bg-white sm:order-none sm:basis-auto"
+          role="search"
+        >
+          <label className="sr-only" htmlFor="header-search">
+            Search products
+          </label>
+          <input
+            id="header-search"
+            ref={inputRef}
+            type="search"
+            placeholder="Search milk, perfumes, pet food, kapde, electronics…"
+            aria-label="Search products"
+            className="min-w-0 flex-1 border-0 px-[18px] text-[15px] text-ink outline-none"
+          />
+          <button
+            type="submit"
+            className="bg-amber px-[15px] text-[15px] font-bold text-[#231a00] sm:px-[22px]"
+          >
+            Search
+          </button>
+        </form>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
+          <Link
+            href="#"
+            title="My Account — coming soon"
+            className="hidden min-h-[44px] items-center gap-[7px] rounded-[10px] border border-white/35 px-[14px] py-2 text-sm font-semibold text-white md:flex"
+          >
+            👤 Account
+          </Link>
+          <Link
+            href="/cart"
+            className="flex min-h-[44px] items-center gap-[7px] rounded-[10px] border border-white bg-white px-[14px] py-2 text-sm font-semibold text-navy"
+            aria-label={`Cart, ${count} items`}
+          >
+            🛒 Cart
+            <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-brand px-1.5 text-[12.5px] font-bold text-white">
+              {count}
+            </span>
+          </Link>
+        </div>
       </div>
+
+      {/* Category nav */}
+      <nav className="bg-navy-2" aria-label="Shop by category">
+        <div className="catnav-scroll mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-4">
+          <Suspense fallback={<NavLinks active={null} />}>
+            <CategoryNav />
+          </Suspense>
+        </div>
+      </nav>
     </header>
   );
 }

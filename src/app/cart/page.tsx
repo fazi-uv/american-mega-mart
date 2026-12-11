@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function CartPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+    <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <h1 className="font-display text-[32px] font-bold uppercase leading-none text-ink">
         Your cart
       </h1>
       <CartClient />
