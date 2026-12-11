@@ -108,69 +108,7 @@ export const PRODUCTS: Product[] = [
     reviews: 154,
     inStock: true,
   },
-  {
-    slug: "canned-black-beans-15oz",
-    name: "Canned Black Beans",
-    category: "Groceries",
-    price: 1.29,
-    unit: "15 oz can",
-    description:
-      "Ready-to-eat black beans, rinsed and packed in water. A quick source of protein and fiber for tacos, salads, and rice bowls.",
-    rating: 4.6,
-    reviews: 87,
-    inStock: true,
-  },
-  {
-    slug: "spaghetti-pasta-1lb",
-    name: "Spaghetti Pasta",
-    category: "Groceries",
-    price: 1.49,
-    unit: "1 lb box",
-    description:
-      "Classic durum wheat spaghetti that cooks al dente in 9 minutes. Pairs with any sauce, from marinara to garlic butter.",
-    rating: 4.8,
-    reviews: 143,
-    inStock: true,
-  },
-
   // Dairy & Eggs
-  {
-    slug: "whole-milk-1gal",
-    name: "Whole Milk",
-    category: "Dairy & Eggs",
-    price: 3.89,
-    unit: "1 gal",
-    description:
-      "Fresh whole milk, pasteurized and homogenized. Rich, creamy, and delivered cold from local dairy farms.",
-    badge: "Best Seller",
-    rating: 4.9,
-    reviews: 421,
-    inStock: true,
-  },
-  {
-    slug: "free-range-eggs-12ct",
-    name: "Free-Range Eggs",
-    category: "Dairy & Eggs",
-    price: 4.29,
-    unit: "12 ct",
-    description:
-      "Grade A large free-range eggs from pasture-raised hens. Bright yolks and firm whites, great for breakfast and baking.",
-    rating: 4.8,
-    reviews: 267,
-    inStock: true,
-  },
-  {
-    slug: "sharp-cheddar-cheese-8oz",
-    name: "Sharp Cheddar Cheese Block",
-    category: "Dairy & Eggs",
-    price: 3.49,
-    unit: "8 oz block",
-    description:
-      "Aged sharp cheddar with a bold, tangy flavor. Slice it, shred it, or melt it over burgers and mac and cheese.",
-    rating: 4.7,
-    reviews: 129,
-    inStock: true,
-  },
   {
     slug: "plain-greek-yogurt-32oz",
     name: "Plain Greek Yogurt",
@@ -184,32 +122,7 @@ export const PRODUCTS: Product[] = [
     reviews: 203,
     inStock: true,
   },
-  {
-    slug: "salted-butter-4ct",
-    name: "Salted Butter Sticks",
-    category: "Dairy & Eggs",
-    price: 4.99,
-    unit: "4 ct",
-    description:
-      "Creamy salted butter made from sweet cream. Perfect for cooking, baking, and spreading on warm bread.",
-    rating: 4.9,
-    reviews: 176,
-    inStock: true,
-  },
-
   // Beverages
-  {
-    slug: "orange-juice-52oz",
-    name: "100% Orange Juice",
-    category: "Beverages",
-    price: 3.99,
-    unit: "52 oz",
-    description:
-      "Not from concentrate, 100% pure squeezed orange juice. No added sugar, packed with vitamin C.",
-    rating: 4.7,
-    reviews: 189,
-    inStock: true,
-  },
   {
     slug: "whole-bean-coffee-12oz",
     name: "Whole Bean Coffee",
@@ -224,18 +137,6 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    slug: "green-tea-100ct",
-    name: "Green Tea Bags",
-    category: "Beverages",
-    price: 4.49,
-    unit: "100 ct",
-    description:
-      "Smooth, lightly grassy green tea bags. Naturally rich in antioxidants, with a gentle lift and no jitters.",
-    rating: 4.6,
-    reviews: 98,
-    inStock: true,
-  },
-  {
     slug: "sparkling-water-12pk",
     name: "Sparkling Water",
     category: "Beverages",
@@ -247,19 +148,6 @@ export const PRODUCTS: Product[] = [
     reviews: 141,
     inStock: true,
   },
-  {
-    slug: "chocolate-milk-64oz",
-    name: "Chocolate Milk",
-    category: "Beverages",
-    price: 3.29,
-    unit: "64 oz",
-    description:
-      "Rich, creamy chocolate milk made with real cocoa. A family favorite for breakfast, lunchboxes, and after-school snacks.",
-    rating: 4.8,
-    reviews: 167,
-    inStock: true,
-  },
-
   // Household
   {
     slug: "laundry-detergent-100oz",
@@ -287,30 +175,6 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    slug: "dish-soap-19oz",
-    name: "Dish Soap",
-    category: "Household",
-    price: 2.99,
-    unit: "19 oz",
-    description:
-      "Grease-fighting dish soap that cuts through stuck-on food while staying gentle on hands. Fresh lemon scent.",
-    rating: 4.6,
-    reviews: 112,
-    inStock: true,
-  },
-  {
-    slug: "all-purpose-cleaner-28oz",
-    name: "All-Purpose Cleaner",
-    category: "Household",
-    price: 3.79,
-    unit: "28 oz",
-    description:
-      "One spray cleans countertops, stovetops, sinks, and more. Kills 99.9% of germs with a streak-free shine.",
-    rating: 4.7,
-    reviews: 134,
-    inStock: true,
-  },
-  {
     slug: "trash-bags-45ct",
     name: "Tall Kitchen Trash Bags",
     category: "Household",
@@ -322,7 +186,6 @@ export const PRODUCTS: Product[] = [
     reviews: 178,
     inStock: true,
   },
-
   // Personal Care
   {
     slug: "moisturizing-shampoo-25oz",
@@ -337,18 +200,6 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    slug: "fluoride-toothpaste-2pk",
-    name: "Fluoride Toothpaste",
-    category: "Personal Care",
-    price: 4.79,
-    unit: "2 pk",
-    description:
-      "Cavity-fighting fluoride toothpaste with a fresh mint flavor. Strengthens enamel and freshens breath all day.",
-    rating: 4.8,
-    reviews: 201,
-    inStock: true,
-  },
-  {
     slug: "liquid-hand-soap-3pk",
     name: "Liquid Hand Soap",
     category: "Personal Care",
@@ -360,20 +211,6 @@ export const PRODUCTS: Product[] = [
     reviews: 93,
     inStock: true,
   },
-  {
-    slug: "antiperspirant-deodorant",
-    name: "Antiperspirant Deodorant",
-    category: "Personal Care",
-    price: 4.99,
-    unit: "2.7 oz",
-    description:
-      "48-hour odor and wetness protection with a clean, fresh scent. Goes on smooth and dries fast, no white marks.",
-    badge: "New",
-    rating: 4.7,
-    reviews: 76,
-    inStock: true,
-  },
-
   // Pet Food
   {
     slug: "premium-dog-food-15lb",
@@ -449,21 +286,7 @@ export const PRODUCTS: Product[] = [
     reviews: 64,
     inStock: true,
   },
-
   // Food & Drinks
-  {
-    slug: "potato-chips-classic-8oz",
-    name: "Potato Chips — Classic",
-    category: "Food & Drinks",
-    price: 3.49,
-    unit: "8 oz bag",
-    description:
-      "Crispy, golden potato chips with just the right amount of sea salt. The classic snack for parties, lunches, and movie nights.",
-    badge: "Best Seller",
-    rating: 4.7,
-    reviews: 289,
-    inStock: true,
-  },
   {
     slug: "mixed-nuts-salted-16oz",
     name: "Mixed Nuts — Salted",
@@ -476,55 +299,6 @@ export const PRODUCTS: Product[] = [
     reviews: 176,
     inStock: true,
   },
-  {
-    slug: "canned-tomato-soup-19oz",
-    name: "Canned Tomato Soup",
-    category: "Food & Drinks",
-    price: 1.99,
-    unit: "19 oz can",
-    description:
-      "Rich, smooth tomato soup made with vine-ripened tomatoes and a touch of cream. Ready in minutes — just heat and serve.",
-    rating: 4.6,
-    reviews: 143,
-    inStock: true,
-  },
-  {
-    slug: "apple-juice-100-64oz",
-    name: "Apple Juice — 100%",
-    category: "Food & Drinks",
-    price: 3.79,
-    unit: "64 oz bottle",
-    description:
-      "100% pure pressed apple juice with no added sugar. Sweet, crisp, and packed in a family-size bottle.",
-    rating: 4.7,
-    reviews: 132,
-    inStock: true,
-  },
-  {
-    slug: "chocolate-chip-cookies-12ct",
-    name: "Chocolate Chip Cookies",
-    category: "Food & Drinks",
-    price: 4.29,
-    unit: "12 ct",
-    description:
-      "Soft-baked cookies loaded with real chocolate chips. A lunchbox favorite and an anytime treat.",
-    rating: 4.8,
-    reviews: 254,
-    inStock: true,
-  },
-  {
-    slug: "instant-noodles-chicken-5pk",
-    name: "Instant Noodles — Chicken",
-    category: "Food & Drinks",
-    price: 2.49,
-    unit: "5 pk",
-    description:
-      "Quick-cooking ramen noodles in savory chicken broth. Ready in 3 minutes — a fast, warm meal any time.",
-    rating: 4.5,
-    reviews: 198,
-    inStock: true,
-  },
-
   // Baby & Kids
   {
     slug: "baby-diapers-size3-68ct",
@@ -537,18 +311,6 @@ export const PRODUCTS: Product[] = [
     badge: "Best Seller",
     rating: 4.8,
     reviews: 412,
-    inStock: true,
-  },
-  {
-    slug: "baby-wipes-sensitive-72ct",
-    name: "Baby Wipes — Sensitive",
-    category: "Baby & Kids",
-    price: 3.99,
-    unit: "72 ct",
-    description:
-      "Hypoallergenic, fragrance-free baby wipes with aloe and vitamin E. Thick, soft, and gentle for everyday cleanups.",
-    rating: 4.7,
-    reviews: 287,
     inStock: true,
   },
   {
@@ -588,19 +350,6 @@ export const PRODUCTS: Product[] = [
     reviews: 143,
     inStock: true,
   },
-  {
-    slug: "baby-shampoo-tearfree-15oz",
-    name: "Baby Shampoo — Tear Free",
-    category: "Baby & Kids",
-    price: 4.49,
-    unit: "15 oz",
-    description:
-      "Gentle tear-free baby shampoo with a mild, calming scent. Leaves fine baby hair soft, clean, and easy to comb.",
-    rating: 4.6,
-    reviews: 176,
-    inStock: true,
-  },
-
   // Electronics
   {
     slug: "wireless-earbuds-pro",
@@ -676,7 +425,6 @@ export const PRODUCTS: Product[] = [
     reviews: 187,
     inStock: true,
   },
-
   // Home & Living
   {
     slug: "scented-candle-vanilla",
@@ -752,7 +500,6 @@ export const PRODUCTS: Product[] = [
     reviews: 276,
     inStock: true,
   },
-
   // Beauty
   {
     slug: "skincare-set-glow",
@@ -828,7 +575,6 @@ export const PRODUCTS: Product[] = [
     reviews: 154,
     inStock: true,
   },
-
   // Fashion
   {
     slug: "minimalist-backpack",
@@ -904,7 +650,6 @@ export const PRODUCTS: Product[] = [
     reviews: 198,
     inStock: true,
   },
-
   // Sports
   {
     slug: "yoga-mat-nonslip",
@@ -980,7 +725,6 @@ export const PRODUCTS: Product[] = [
     reviews: 234,
     inStock: true,
   },
-
   // Books
   {
     slug: "the-great-gatsby-paperback",
@@ -1056,7 +800,6 @@ export const PRODUCTS: Product[] = [
     reviews: 156,
     inStock: true,
   },
-
   // Perfumes
   {
     slug: "eau-de-parfum-floral-50ml",
@@ -1132,130 +875,7 @@ export const PRODUCTS: Product[] = [
     reviews: 176,
     inStock: true,
   },
-
-  // EBT-Eligible
-  {
-    slug: "whole-wheat-bread-loaf",
-    name: "Whole Wheat Bread",
-    category: "EBT-Eligible",
-    price: 2.99,
-    unit: "20 oz loaf",
-    description:
-      "Soft, hearty whole wheat sandwich bread baked fresh. A staple for lunches, toast, and sandwiches.",
-    rating: 4.7,
-    reviews: 198,
-    inStock: true,
-  },
-  {
-    slug: "canned-tuna-water-5oz",
-    name: "Canned Tuna in Water",
-    category: "EBT-Eligible",
-    price: 1.48,
-    unit: "5 oz can",
-    description:
-      "Flaky white tuna packed in water — high in protein and ready for sandwiches, salads, and casseroles.",
-    rating: 4.6,
-    reviews: 176,
-    inStock: true,
-  },
-  {
-    slug: "fresh-gala-apples-3lb",
-    name: "Fresh Gala Apples",
-    category: "EBT-Eligible",
-    price: 3.98,
-    unit: "3 lb bag",
-    description:
-      "Sweet, crisp Gala apples, picked ripe and packed fresh. Great for snacking, lunchboxes, and baking.",
-    rating: 4.8,
-    reviews: 234,
-    inStock: true,
-  },
-  {
-    slug: "brown-rice-2lb",
-    name: "Brown Rice",
-    category: "EBT-Eligible",
-    price: 2.49,
-    unit: "2 lb bag",
-    description:
-      "Wholesome whole-grain brown rice with a nutty flavor. A filling, fiber-rich base for any meal.",
-    rating: 4.7,
-    reviews: 143,
-    inStock: true,
-  },
-  {
-    slug: "creamy-peanut-butter-16oz",
-    name: "Creamy Peanut Butter",
-    category: "EBT-Eligible",
-    price: 3.49,
-    unit: "16 oz jar",
-    description:
-      "Smooth, creamy peanut butter made with roasted peanuts and a pinch of salt. No stirring needed.",
-    rating: 4.8,
-    reviews: 267,
-    inStock: true,
-  },
-  {
-    slug: "fresh-carrots-2lb",
-    name: "Fresh Carrots",
-    category: "EBT-Eligible",
-    price: 1.99,
-    unit: "2 lb bag",
-    description:
-      "Sweet, crunchy whole carrots, washed and ready to eat. Perfect for snacking, roasting, and soups.",
-    rating: 4.7,
-    reviews: 121,
-    inStock: true,
-  },
-
   // EBT-Eligible — Dairy & Eggs (Walmart-style staples)
-  {
-    slug: "ebt-whole-milk-gallon",
-    name: "Whole Milk — Gallon",
-    category: "EBT-Eligible",
-    price: 3.69,
-    unit: "1 gal",
-    description:
-      "Fresh whole milk, pasteurized and homogenized. Rich and creamy, kept cold from dairy to shelf.",
-    rating: 4.8,
-    reviews: 512,
-    inStock: true,
-  },
-  {
-    slug: "ebt-2pct-milk-gallon",
-    name: "2% Reduced-Fat Milk — Gallon",
-    category: "EBT-Eligible",
-    price: 3.54,
-    unit: "1 gal",
-    description:
-      "Reduced-fat milk with 37% less fat than whole milk and the same calcium and vitamin D.",
-    rating: 4.7,
-    reviews: 388,
-    inStock: true,
-  },
-  {
-    slug: "ebt-large-white-eggs-12ct",
-    name: "Large White Eggs",
-    category: "EBT-Eligible",
-    price: 2.47,
-    unit: "12 ct",
-    description:
-      "Grade A large white eggs, perfect for breakfast, baking, and everyday cooking.",
-    rating: 4.8,
-    reviews: 643,
-    inStock: true,
-  },
-  {
-    slug: "ebt-large-white-eggs-18ct",
-    name: "Large White Eggs",
-    category: "EBT-Eligible",
-    price: 2.92,
-    unit: "18 ct",
-    description:
-      "Grade A large white eggs in a family-size 18-count pack. Fresh and versatile for any recipe.",
-    rating: 4.8,
-    reviews: 521,
-    inStock: true,
-  },
   {
     slug: "ebt-large-white-eggs-60ct",
     name: "Large White Eggs",
@@ -1268,141 +888,6 @@ export const PRODUCTS: Product[] = [
     reviews: 298,
     inStock: true,
   },
-  {
-    slug: "ebt-shredded-cheddar-8oz",
-    name: "Shredded Cheddar Cheese",
-    category: "EBT-Eligible",
-    price: 1.97,
-    unit: "8 oz",
-    description:
-      "Finely shredded sharp cheddar that melts smoothly over tacos, pasta, and baked potatoes.",
-    rating: 4.7,
-    reviews: 245,
-    inStock: true,
-  },
-  {
-    slug: "ebt-salted-butter-4ct",
-    name: "Salted Butter Sticks",
-    category: "EBT-Eligible",
-    price: 4.49,
-    unit: "4 ct",
-    description:
-      "Creamy salted butter made from sweet cream. Ideal for cooking, baking, and spreading.",
-    rating: 4.8,
-    reviews: 312,
-    inStock: true,
-  },
-  {
-    slug: "ebt-plain-yogurt-32oz",
-    name: "Plain Yogurt",
-    category: "EBT-Eligible",
-    price: 3.48,
-    unit: "32 oz tub",
-    description:
-      "Smooth, creamy plain yogurt with live cultures. Great on its own or with fruit and granola.",
-    rating: 4.6,
-    reviews: 187,
-    inStock: true,
-  },
-
-  // EBT-Eligible — Bread & Grains (Walmart-style staples)
-  {
-    slug: "ebt-white-sandwich-bread-20oz",
-    name: "White Sandwich Bread",
-    category: "EBT-Eligible",
-    price: 1.52,
-    unit: "20 oz loaf",
-    description:
-      "Soft, classic white sandwich bread. A lunchbox staple for sandwiches and toast.",
-    rating: 4.7,
-    reviews: 421,
-    inStock: true,
-  },
-  {
-    slug: "ebt-wheat-bread-20oz",
-    name: "Wheat Bread",
-    category: "EBT-Eligible",
-    price: 1.52,
-    unit: "20 oz loaf",
-    description:
-      "Hearty wheat sandwich bread with whole grains. Soft slices that hold up to any filling.",
-    rating: 4.7,
-    reviews: 356,
-    inStock: true,
-  },
-  {
-    slug: "ebt-long-grain-white-rice-5lb",
-    name: "Long Grain White Rice",
-    category: "EBT-Eligible",
-    price: 3.52,
-    unit: "5 lb bag",
-    description:
-      "Fluffy long-grain white rice that cooks up light and separate. A pantry essential for any meal.",
-    rating: 4.8,
-    reviews: 478,
-    inStock: true,
-  },
-  {
-    slug: "ebt-spaghetti-16oz",
-    name: "Spaghetti",
-    category: "EBT-Eligible",
-    price: 1.0,
-    unit: "16 oz box",
-    description:
-      "Classic spaghetti that cooks al dente in minutes. Pairs with any sauce for a quick family dinner.",
-    rating: 4.7,
-    reviews: 389,
-    inStock: true,
-  },
-  {
-    slug: "ebt-flour-tortillas-10ct",
-    name: "Flour Tortillas",
-    category: "EBT-Eligible",
-    price: 1.98,
-    unit: "10 ct",
-    description:
-      "Soft, flexible flour tortillas for wraps, tacos, and quesadillas. Warm them for the best flavor.",
-    rating: 4.6,
-    reviews: 234,
-    inStock: true,
-  },
-  {
-    slug: "ebt-rolled-oats-42oz",
-    name: "Rolled Oats",
-    category: "EBT-Eligible",
-    price: 3.98,
-    unit: "42 oz canister",
-    description:
-      "Old-fashioned rolled oats for hearty oatmeal, baking, and overnight oats. High in fiber.",
-    rating: 4.8,
-    reviews: 312,
-    inStock: true,
-  },
-  {
-    slug: "ebt-all-purpose-flour-5lb",
-    name: "All-Purpose Flour",
-    category: "EBT-Eligible",
-    price: 2.98,
-    unit: "5 lb bag",
-    description:
-      "Everyday all-purpose flour for breads, cakes, cookies, and gravies. Milled for consistent results.",
-    rating: 4.7,
-    reviews: 289,
-    inStock: true,
-  },
-  {
-    slug: "ebt-corn-tortillas-30ct",
-    name: "Corn Tortillas",
-    category: "EBT-Eligible",
-    price: 2.48,
-    unit: "30 ct",
-    description:
-      "Authentic corn tortillas made with stone-ground corn. Perfect for tacos, enchiladas, and tostadas.",
-    rating: 4.6,
-    reviews: 198,
-    inStock: true,
-  },
-
   // EBT-Eligible — Meat, Poultry & Fish (Walmart-style staples)
   {
     slug: "ebt-boneless-chicken-breasts",
@@ -1488,93 +973,6 @@ export const PRODUCTS: Product[] = [
     reviews: 231,
     inStock: true,
   },
-
-  // EBT-Eligible — Fruits & Vegetables (Walmart-style staples)
-  {
-    slug: "ebt-russet-potatoes-5lb",
-    name: "Russet Potatoes",
-    category: "EBT-Eligible",
-    price: 2.47,
-    unit: "5 lb bag",
-    description:
-      "Starchy russet potatoes, perfect for baking, mashing, and crispy fries. A kitchen workhorse.",
-    rating: 4.8,
-    reviews: 512,
-    inStock: true,
-  },
-  {
-    slug: "ebt-bananas-per-lb",
-    name: "Bananas",
-    category: "EBT-Eligible",
-    price: 0.66,
-    unit: "per lb",
-    description:
-      "Sweet, ripe bananas, sold by the pound. Great for snacking, smoothies, and baking.",
-    rating: 4.8,
-    reviews: 689,
-    inStock: true,
-  },
-  {
-    slug: "ebt-yellow-onions-3lb",
-    name: "Yellow Onions",
-    category: "EBT-Eligible",
-    price: 2.48,
-    unit: "3 lb bag",
-    description:
-      "Versatile yellow onions that add sweet, savory depth to soups, stir-fries, and roasts.",
-    rating: 4.7,
-    reviews: 298,
-    inStock: true,
-  },
-  {
-    slug: "ebt-baby-carrots-2lb",
-    name: "Baby Carrots",
-    category: "EBT-Eligible",
-    price: 2.48,
-    unit: "2 lb bag",
-    description:
-      "Sweet, crunchy baby carrots, washed and ready to eat. Perfect for lunchboxes and snacking.",
-    rating: 4.7,
-    reviews: 342,
-    inStock: true,
-  },
-  {
-    slug: "ebt-frozen-mixed-vegetables-32oz",
-    name: "Frozen Mixed Vegetables",
-    category: "EBT-Eligible",
-    price: 2.98,
-    unit: "32 oz bag",
-    description:
-      "A colorful mix of corn, peas, carrots, and green beans, flash-frozen at peak freshness. Ready in minutes.",
-    rating: 4.6,
-    reviews: 267,
-    inStock: true,
-  },
-  {
-    slug: "ebt-canned-green-beans-145oz",
-    name: "Canned Green Beans",
-    category: "EBT-Eligible",
-    price: 1.18,
-    unit: "14.5 oz can",
-    description:
-      "Tender cut green beans, ready to heat and serve. A quick side for any weeknight meal.",
-    rating: 4.6,
-    reviews: 189,
-    inStock: true,
-  },
-  {
-    slug: "ebt-canned-corn-15oz",
-    name: "Canned Corn",
-    category: "EBT-Eligible",
-    price: 1.18,
-    unit: "15 oz can",
-    description:
-      "Sweet golden corn kernels, packed at harvest. Great in salads, soups, and side dishes.",
-    rating: 4.7,
-    reviews: 213,
-    inStock: true,
-  },
-
   // EBT-Eligible — Pantry (Walmart-style staples)
   {
     slug: "ebt-vegetable-oil-1gal",
@@ -1588,91 +986,6 @@ export const PRODUCTS: Product[] = [
     reviews: 356,
     inStock: true,
   },
-  {
-    slug: "ebt-dried-pinto-beans-32oz",
-    name: "Dried Pinto Beans",
-    category: "EBT-Eligible",
-    price: 1.98,
-    unit: "32 oz bag",
-    description:
-      "Dried pinto beans, perfect for slow-cooked chili, refried beans, and hearty soups.",
-    rating: 4.7,
-    reviews: 234,
-    inStock: true,
-  },
-  {
-    slug: "ebt-peanut-butter-28oz",
-    name: "Peanut Butter",
-    category: "EBT-Eligible",
-    price: 3.48,
-    unit: "28 oz jar",
-    description:
-      "Creamy peanut butter made with roasted peanuts. A protein-packed staple for sandwiches and snacks.",
-    rating: 4.8,
-    reviews: 523,
-    inStock: true,
-  },
-  {
-    slug: "ebt-canned-tomato-sauce-15oz",
-    name: "Canned Tomato Sauce",
-    category: "EBT-Eligible",
-    price: 1.28,
-    unit: "15 oz can",
-    description:
-      "Smooth tomato sauce made from vine-ripened tomatoes. The base for pasta sauce, chili, and stews.",
-    rating: 4.6,
-    reviews: 198,
-    inStock: true,
-  },
-  {
-    slug: "ebt-condensed-tomato-soup-1075oz",
-    name: "Condensed Tomato Soup",
-    category: "EBT-Eligible",
-    price: 1.48,
-    unit: "10.75 oz can",
-    description:
-      "Classic condensed tomato soup — just add water or milk. Perfect with a grilled cheese sandwich.",
-    rating: 4.7,
-    reviews: 276,
-    inStock: true,
-  },
-  {
-    slug: "ebt-maruchan-ramen-chicken-12pk",
-    name: "Ramen Noodles — Chicken (Maruchan)",
-    category: "EBT-Eligible",
-    price: 3.58,
-    unit: "12 pk",
-    description:
-      "Quick-cooking chicken ramen, ready in 3 minutes. A fast, warm meal or snack any time.",
-    rating: 4.6,
-    reviews: 445,
-    inStock: true,
-  },
-  {
-    slug: "ebt-canned-black-beans-15oz",
-    name: "Canned Black Beans",
-    category: "EBT-Eligible",
-    price: 1.18,
-    unit: "15 oz can",
-    description:
-      "Ready-to-eat black beans packed in water. A quick source of protein and fiber for tacos and rice bowls.",
-    rating: 4.7,
-    reviews: 223,
-    inStock: true,
-  },
-  {
-    slug: "ebt-granulated-sugar-4lb",
-    name: "Granulated Sugar",
-    category: "EBT-Eligible",
-    price: 3.48,
-    unit: "4 lb bag",
-    description:
-      "Pure granulated sugar for baking, sweetening, and preserving. A kitchen essential.",
-    rating: 4.8,
-    reviews: 289,
-    inStock: true,
-  },
-
   // EBT-Eligible — Snacks & Beverages (Walmart-style staples)
   {
     slug: "ebt-frito-lay-classic-mix-42ct",
@@ -1699,18 +1012,6 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    slug: "ebt-orange-juice-52oz",
-    name: "Orange Juice",
-    category: "EBT-Eligible",
-    price: 3.98,
-    unit: "52 oz",
-    description:
-      "100% pure squeezed orange juice, not from concentrate. No added sugar, packed with vitamin C.",
-    rating: 4.7,
-    reviews: 398,
-    inStock: true,
-  },
-  {
     slug: "ebt-ground-coffee-305oz",
     name: "Ground Coffee",
     category: "EBT-Eligible",
@@ -1722,31 +1023,6 @@ export const PRODUCTS: Product[] = [
     reviews: 567,
     inStock: true,
   },
-  {
-    slug: "ebt-black-tea-bags-100ct",
-    name: "Black Tea Bags",
-    category: "EBT-Eligible",
-    price: 3.48,
-    unit: "100 ct",
-    description:
-      "Bold, classic black tea, perfect hot or iced. A pantry staple for everyday sipping.",
-    rating: 4.6,
-    reviews: 245,
-    inStock: true,
-  },
-  {
-    slug: "ebt-saltine-crackers-16oz",
-    name: "Saltine Crackers",
-    category: "EBT-Eligible",
-    price: 2.48,
-    unit: "16 oz box",
-    description:
-      "Light, crispy saltine crackers. Great with soup, cheese, or as an everyday snack.",
-    rating: 4.6,
-    reviews: 187,
-    inStock: true,
-  },
-
   // EBT-Eligible — Baby (Walmart-style staples)
   {
     slug: "ebt-infant-formula-124oz",
@@ -1760,31 +1036,6 @@ export const PRODUCTS: Product[] = [
     reviews: 234,
     inStock: true,
   },
-  {
-    slug: "ebt-baby-food-jars-4oz",
-    name: "Baby Food Jars",
-    category: "EBT-Eligible",
-    price: 1.48,
-    unit: "4 oz jar",
-    description:
-      "Smooth, single-ingredient baby food made with real fruits and vegetables. Stage 1, for babies 4 months and up.",
-    rating: 4.7,
-    reviews: 198,
-    inStock: true,
-  },
-  {
-    slug: "ebt-baby-cereal-oatmeal-8oz",
-    name: "Baby Cereal — Oatmeal",
-    category: "EBT-Eligible",
-    price: 3.48,
-    unit: "8 oz box",
-    description:
-      "Iron-fortified oatmeal baby cereal. A gentle first food that mixes easily with breast milk or formula.",
-    rating: 4.7,
-    reviews: 156,
-    inStock: true,
-  },
-
   // EBT-Eligible — Frozen (Walmart-style staples)
   {
     slug: "ebt-frozen-pancake-sausage-stick-12ct",
@@ -1796,18 +1047,6 @@ export const PRODUCTS: Product[] = [
       "Fluffy pancakes wrapped around savory sausage on a stick. Microwave-ready in a minute — breakfast on the go.",
     rating: 4.6,
     reviews: 187,
-    inStock: true,
-  },
-  {
-    slug: "ebt-frozen-broccoli-florets-32oz",
-    name: "Frozen Broccoli Florets",
-    category: "EBT-Eligible",
-    price: 2.98,
-    unit: "32 oz bag",
-    description:
-      "Fresh-frozen broccoli florets, cut and ready to steam, roast, or stir-fry. No washing, no waste.",
-    rating: 4.7,
-    reviews: 223,
     inStock: true,
   },
 ];
@@ -1826,3 +1065,4 @@ export function formatPrice(price: number): string {
 
 /** Free delivery threshold (USD). */
 export const FREE_DELIVERY_THRESHOLD = 35;
+
