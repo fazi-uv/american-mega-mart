@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import { useCart } from "@/lib/cart";
+import type { Product } from "@/lib/products";
+
+export default function ProductActions({ product }: { product: Product }) {
+  const { add } = useCart();
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  const handleAdd = () => {
+    add(product, qty);
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1500);
+  };
+
+  return (
+    <div className="mt-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <label htmlFor="qty" className="text-sm font-semibold text-slate-700">
+          Quantity
+        </label>
+        <div className="flex items-center rounded-full border border-slate-300">
+          <button
+            type="button"
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+            className="px-3 py-2 text-lg font-bold text-slate-700 hover:text-red-700"
+            aria-label="Decrease quantity"
+          >
+            −
+          </button>
+          <input
+            id="qty"
+            type="number"
+            min={1}
+            max={99}
+            value={qty}
+            onChange={(e) => {
+              const n = parseInt(e.target.value, 10);
+              setQty(Number.isNaN(n) ? 1 : Math.min(99, Math.max(1, n)));
+            }}
+            className="w-12 border-0 text-center text-sm font-bold outline-none"
+            aria-label="Quantity"
+          />
+          <button
+            type="button"
+            onClick={() => setQty((q) => Math.min(99, q + 1))}
+            className="px-3 py-2 text-lg font-bold text-slate-700 hover:text-red-700"
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={handleAdd}
+          className={`rounded-full px-6 py-3 text-base font-bold text-white transition ${
+            added ? "bg-emerald-600" : "bg-red-700 hover:bg-red-800"
+          }`}
+        >
+          {added ? "Added to Cart ✓" : "Add to Cart"}
+        </button>
+      </div>
+      <p className="mt-3 text-sm text-slate-500">
+        In stock · Free delivery on orders over $35 · Easy 7-day returns
+      </p>
+    </div>
+  );
+}
