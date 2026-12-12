@@ -104,6 +104,155 @@ export async function lookupZipRemote(zip5: string): Promise<{
   }
 }
 
+/**
+ * Free no-key lookup of a city's ZIP codes (zippopotam.us).
+ * Needs the state ("Austin, TX" -> state TX, city Austin). Returns up to
+ * `limit` places with their ZIPs, or [] on any failure.
+ */
+export async function lookupCityState(
+  city: string,
+  state: string,
+  limit = 6,
+): Promise<DeliveryLocation[]> {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    const res = await fetch(
+      `https://api.zippopotam.us/us/${encodeURIComponent(state)}/${encodeURIComponent(city)}`,
+      { signal: ctrl.signal },
+    );
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const places: any[] = Array.isArray(data?.places) ? data.places : [];
+    return places
+      .filter((p: any) => p?.["post code"])
+      .slice(0, limit)
+      .map((p: any) => ({
+        zip: p["post code"],
+        city: p["place name"] ?? city,
+        state: data["state abbreviation"] ?? state,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/** Curated major ZIPs, keyed "City|ST" -> best-known ZIP (smallest in the map). */
+const CITY_ZIP: Record<string, string> = {};
+for (const [zip, { city, state }] of Object.entries(ZIP_MAP)) {
+  const key = `${city}|${state}`;
+  if (!CITY_ZIP[key] || zip < CITY_ZIP[key]) CITY_ZIP[key] = zip;
+}
+
+/** Prefer the curated well-known ZIP for a city (e.g. New York -> 10001). */
+function preferKnownZip(p: { zip: string; city: string; state: string }) {
+  const known = CITY_ZIP[`${p.city}|${p.state}`];
+  return known ? { ...p, zip: known } : p;
+}
+let placesCache: Promise<
+  { zip: string; city: string; state: string }[]
+> | null = null;
+
+function loadPlaces() {
+  if (!placesCache) {
+    placesCache = import("./us-places").then((m) =>
+      m.US_PLACES.map(([zip, city, state]) => ({ zip, city, state })),
+    );
+  }
+  return placesCache;
+}
+
+/**
+ * Suggestions for the Deliver-to field, for the whole USA:
+ * - digits (ZIP prefix) -> bundled cities whose ZIP starts with it
+ * - letters (city) -> bundled cities whose name starts with / contains it
+ * - "City, ST" -> live zippopotam lookup for that city's ZIPs
+ * - full 5-digit ZIP -> the live lookup result for that ZIP
+ * Always returns [] on failure — the plain ZIP save flow still works.
+ */
+export async function searchPlaces(
+  raw: string,
+  limit = 6,
+): Promise<DeliveryLocation[]> {
+  const q = raw.trim();
+  if (q.length < 2) return [];
+
+  // "City, ST" (or "City ST") -> live lookup for that city's ZIPs.
+  const cityState = q.match(/^(.+?)[,\s]+([A-Za-z]{2})$/);
+  if (cityState && !/^\d+$/.test(q)) {
+    const live = await lookupCityState(
+      cityState[1].trim(),
+      cityState[2].toUpperCase(),
+      limit,
+    );
+    if (live.length > 0) return live;
+  }
+
+  const places = await loadPlaces().catch(() => []);
+  const lower = q.toLowerCase();
+
+  // Digits -> ZIP prefix match: curated major ZIPs first, then the
+  // bundled 1,500-city list (deduped by ZIP).
+  if (/^\d+$/.test(q)) {
+    const mapHits = Object.entries(ZIP_MAP)
+      .filter(([zip]) => zip.startsWith(q))
+      .map(([zip, { city, state }]) => ({ zip, city, state }));
+    const byZip = places.filter((p) => p.zip.startsWith(q));
+    const out = [
+      ...mapHits,
+      ...byZip.filter((p) => !mapHits.some((m) => m.zip === p.zip)),
+    ].slice(0, limit);
+    // A full 5-digit ZIP also gets its live-resolved place first.
+    if (q.length === 5) {
+      const live = await lookupZipRemote(q);
+      if (live) {
+        const found = { zip: q, ...live };
+        return [
+          found,
+          ...out.filter((p) => p.zip !== q),
+        ].slice(0, limit);
+      }
+    }
+    return out;
+  }
+
+  // Letters -> city name match (starts-with first, then contains).
+  // Curated well-known ZIPs win for cities that have one (New York 10001).
+  const starts = places.filter((p) => p.city.toLowerCase().startsWith(lower));
+  const contains = places.filter(
+    (p) =>
+      !p.city.toLowerCase().startsWith(lower) &&
+      p.city.toLowerCase().includes(lower),
+  );
+  return [...starts, ...contains].slice(0, limit).map(preferKnownZip);
+}
+
+/**
+ * Resolve free-form Deliver-to input to a location:
+ * a 5-digit ZIP (or ZIP+4), a "City, ST" pair, or a plain city name from
+ * the bundled list. Returns null when nothing matches.
+ */
+export async function resolvePlace(input: string): Promise<DeliveryLocation | null> {
+  const zip5 = parseZip(input);
+  if (zip5) return resolveLocation(zip5);
+  const q = input.trim();
+  const cityState = q.match(/^(.+?)[,\s]+([A-Za-z]{2})$/);
+  if (cityState) {
+    const live = await lookupCityState(
+      cityState[1].trim(),
+      cityState[2].toUpperCase(),
+      1,
+    );
+    if (live.length > 0) return live[0];
+  }
+  if (q.length >= 2) {
+    const matches = await searchPlaces(q, 1);
+    if (matches.length > 0) return matches[0];
+  }
+  return null;
+}
+
 /** Resolve a ZIP to a full location: built-in map first, then free lookup. */
 export async function resolveLocation(zip5: string): Promise<DeliveryLocation> {
   const local = lookupZipLocal(zip5);

@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { CATEGORIES } from "@/lib/products";
 import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
+import SearchSuggestions, { buildSuggestions } from "./SearchSuggestions";
 import {
   DEFAULT_LOCATION,
   formatLocation,
   loadSavedLocation,
-  parseZip,
-  resolveLocation,
+  resolvePlace,
   saveLocation,
+  searchPlaces,
   type DeliveryLocation,
 } from "@/lib/delivery";
 
@@ -73,7 +74,16 @@ function CategoryNav() {
 export default function Header() {
   const { count } = useCart();
   const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Search suggestions (header search box).
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchActive, setSearchActive] = useState(-1);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
+  const searchItems = useMemo(
+    () => buildSuggestions(searchQuery),
+    [searchQuery],
+  );
 
   // Delivery location: default 10001 until the user saves their own ZIP.
   // localStorage is read only after mount (prerender-safe, no hydration gap).
@@ -83,6 +93,8 @@ export default function Header() {
   const [zipError, setZipError] = useState("");
   const [saving, setSaving] = useState(false);
   const zipFieldRef = useRef<HTMLInputElement>(null);
+  const [placeSuggestions, setPlaceSuggestions] = useState<DeliveryLocation[]>([]);
+  const [placeLoading, setPlaceLoading] = useState(false);
 
   useEffect(() => {
     setLoc(loadSavedLocation() ?? DEFAULT_LOCATION);
@@ -91,8 +103,47 @@ export default function Header() {
   const openModal = () => {
     setZipInput(loc.zip);
     setZipError("");
+    setPlaceSuggestions([]);
     setModalOpen(true);
   };
+
+  // Close search suggestions when clicking outside the search box.
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (
+        searchWrapRef.current &&
+        !searchWrapRef.current.contains(e.target as Node)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [searchOpen]);
+
+  // Debounced Deliver-to suggestions as the user types a ZIP or city.
+  useEffect(() => {
+    if (!modalOpen) return;
+    const q = zipInput.trim();
+    if (q.length < 2) {
+      setPlaceSuggestions([]);
+      setPlaceLoading(false);
+      return;
+    }
+    setPlaceLoading(true);
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      const list = await searchPlaces(q);
+      if (cancelled) return;
+      setPlaceSuggestions(list);
+      setPlaceLoading(false);
+    }, 250);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [zipInput, modalOpen]);
 
   // Close on Escape, lock background scroll, focus the ZIP field.
   useEffect(() => {
@@ -112,16 +163,22 @@ export default function Header() {
 
   const handleZipSave = async (e: FormEvent) => {
     e.preventDefault();
-    const zip5 = parseZip(zipInput);
-    if (!zip5) {
+    setSaving(true);
+    // Accepts a 5-digit ZIP, a city name, or "City, ST".
+    const next = await resolvePlace(zipInput);
+    setSaving(false);
+    if (!next) {
       setZipError(
-        "Please enter a valid 5-digit ZIP code (e.g. 10001) or ZIP+4 (e.g. 10001-1234)."
+        "We couldn't find that place. Enter a valid 5-digit ZIP code (e.g. 10001), a city (e.g. Miami), or 'City, ST' (e.g. Austin, TX)."
       );
       return;
     }
-    setSaving(true);
-    const next = await resolveLocation(zip5);
-    setSaving(false);
+    setLoc(next);
+    saveLocation(next);
+    setModalOpen(false);
+  };
+
+  const applyPlaceSuggestion = (next: DeliveryLocation) => {
     setLoc(next);
     saveLocation(next);
     setModalOpen(false);
@@ -129,8 +186,38 @@ export default function Header() {
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
-    const q = inputRef.current?.value.trim() ?? "";
+    const q = searchQuery.trim();
+    setSearchOpen(false);
     router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+  };
+
+  const handleSearchKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSearchOpen(true);
+      setSearchActive((a) => Math.min(a + 1, searchItems.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSearchActive((a) => Math.max(a - 1, -1));
+    } else if (
+      e.key === "Enter" &&
+      searchActive >= 0 &&
+      searchItems[searchActive]
+    ) {
+      e.preventDefault();
+      const href = searchItems[searchActive].href;
+      setSearchOpen(false);
+      setSearchQuery("");
+      router.push(href);
+    } else if (e.key === "Escape") {
+      setSearchOpen(false);
+    }
+  };
+
+  const selectSearchSuggestion = (href: string) => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    router.push(href);
   };
 
   return (
@@ -167,29 +254,50 @@ export default function Header() {
           <b className="whitespace-nowrap text-sm text-white">📍 {formatLocation(loc)} ▾</b>
         </button>
 
-        <form
-          onSubmit={handleSearch}
-          className="order-3 flex min-h-[46px] flex-1 basis-full overflow-hidden rounded-full bg-white sm:order-none sm:basis-auto"
-          role="search"
+        <div
+          ref={searchWrapRef}
+          className="relative order-3 min-h-[46px] flex-1 basis-full sm:order-none sm:basis-auto"
         >
-          <label className="sr-only" htmlFor="header-search">
-            Search products
-          </label>
-          <input
-            id="header-search"
-            ref={inputRef}
-            type="search"
-            placeholder="Search milk, perfumes, pet food, kapde, electronics…"
-            aria-label="Search products"
-            className="min-w-0 flex-1 border-0 px-[18px] text-[15px] text-ink outline-none"
-          />
-          <button
-            type="submit"
-            className="bg-amber px-[15px] text-[15px] font-bold text-[#231a00] sm:px-[22px]"
+          <form
+            onSubmit={handleSearch}
+            className="flex min-h-[46px] w-full overflow-hidden rounded-full bg-white"
+            role="search"
           >
-            Search
-          </button>
-        </form>
+            <label className="sr-only" htmlFor="header-search">
+              Search products
+            </label>
+            <input
+              id="header-search"
+              type="search"
+              placeholder="Search milk, perfumes, pet food, kapde, electronics…"
+              aria-label="Search products"
+              autoComplete="off"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchOpen(true);
+                setSearchActive(-1);
+              }}
+              onFocus={() => setSearchOpen(true)}
+              onKeyDown={handleSearchKey}
+              className="min-w-0 flex-1 border-0 px-[18px] text-[15px] text-ink outline-none"
+            />
+            <button
+              type="submit"
+              className="bg-amber px-[15px] text-[15px] font-bold text-[#231a00] sm:px-[22px]"
+            >
+              Search
+            </button>
+          </form>
+          {searchOpen && (
+            <SearchSuggestions
+              items={searchItems}
+              active={searchActive}
+              onActiveChange={setSearchActive}
+              onSelect={selectSearchSuggestion}
+            />
+          )}
+        </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
           {/* Account: icon only on phones (Amazon-style), icon + text on desktop */}
@@ -273,25 +381,55 @@ export default function Header() {
                 htmlFor="deliver-zip"
                 className="text-sm font-semibold text-ink"
               >
-                US ZIP code
+                ZIP code or city
               </label>
-              <input
-                id="deliver-zip"
-                ref={zipFieldRef}
-                type="text"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                maxLength={10}
-                placeholder="e.g. 10001"
-                value={zipInput}
-                onChange={(e) => {
-                  setZipInput(e.target.value);
-                  if (zipError) setZipError("");
-                }}
-                aria-invalid={zipError ? true : undefined}
-                aria-describedby={zipError ? "deliver-zip-error" : undefined}
-                className="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/15"
-              />
+              <div className="relative">
+                <input
+                  id="deliver-zip"
+                  ref={zipFieldRef}
+                  type="text"
+                  autoComplete="off"
+                  maxLength={40}
+                  placeholder="e.g. 10001 or Miami"
+                  value={zipInput}
+                  onChange={(e) => {
+                    setZipInput(e.target.value);
+                    if (zipError) setZipError("");
+                  }}
+                  aria-invalid={zipError ? true : undefined}
+                  aria-describedby={zipError ? "deliver-zip-error" : undefined}
+                  className="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/15"
+                />
+                {zipInput.trim().length >= 2 && (
+                  <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
+                    {placeLoading && placeSuggestions.length === 0 && (
+                      <p className="px-4 py-2.5 text-sm text-muted">
+                        Searching…
+                      </p>
+                    )}
+                    {!placeLoading && placeSuggestions.length === 0 && (
+                      <p className="px-4 py-2.5 text-sm text-muted">
+                        No matches — try a full 5-digit ZIP code.
+                      </p>
+                    )}
+                    {placeSuggestions.map((s) => (
+                      <button
+                        key={s.zip}
+                        type="button"
+                        onClick={() => applyPlaceSuggestion(s)}
+                        className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-[#f4f6f8]"
+                      >
+                        <span className="min-w-0 truncate text-[14.5px] font-semibold">
+                          📍 {formatLocation(s)}
+                        </span>
+                        <span className="shrink-0 text-[12.5px] text-muted">
+                          ZIP {s.zip}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               {zipError && (
                 <p
                   id="deliver-zip-error"
