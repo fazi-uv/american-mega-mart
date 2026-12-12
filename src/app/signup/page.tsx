@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { getSupabaseClient } from "@/lib/supabase";
+import { getSupabaseAuthClient } from "@/lib/supabase-browser";
 
 /**
  * Customer signup — email + password via Supabase Auth.
@@ -32,7 +32,7 @@ export default function SignupPage() {
       setError("Passwords do not match.");
       return;
     }
-    const supabase = getSupabaseClient();
+    const supabase = getSupabaseAuthClient();
     if (!supabase) {
       setError("Signups are not available right now — please try again later.");
       return;

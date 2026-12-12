@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { getSupabaseClient } from "@/lib/supabase";
+import { getSupabaseAuthClient } from "@/lib/supabase-browser";
 
 /** Customer sign-in — email + password via Supabase Auth. */
 export default function LoginPage() {
@@ -16,7 +16,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
-    const supabase = getSupabaseClient();
+    const supabase = getSupabaseAuthClient();
     if (!supabase) {
       setError("Sign-in is not available right now — please try again later.");
       return;
