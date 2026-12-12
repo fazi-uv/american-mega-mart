@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Contact Us — American Mega Mart",
   description:
-    "Contact American Mega Mart by email — orders, refunds, delivery and complaints.",
+    "Contact American Mega Mart by email or WhatsApp — orders, refunds, delivery and complaints.",
   alternates: { canonical: `${SITE_URL}/contact` },
 };
 
@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <PolicyPage
       title="Contact Us"
-      intro="We are happy to help with orders, delivery, refunds, or anything else about the store. Email is the fastest way to reach us."
+      intro="We are happy to help with orders, delivery, refunds, or anything else about the store. Email or WhatsApp is the fastest way to reach us."
     >
       <PolicySection heading="Email us">
         <p>
@@ -29,6 +29,19 @@ export default function ContactPage() {
         <p>
           Please include your order number if your message is about an
           order — it helps us find it quickly.
+        </p>
+      </PolicySection>
+
+      <PolicySection heading="WhatsApp">
+        <p>
+          <b>WhatsApp:</b>{" "}
+          <a
+            href="https://wa.me/447520636065"
+            className="font-semibold text-navy underline"
+          >
+            +44 7520 636065
+          </a>{" "}
+          — chat with us on WhatsApp.
         </p>
       </PolicySection>
 
