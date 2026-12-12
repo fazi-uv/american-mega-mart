@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
-import { loadSavedLocation } from "@/lib/delivery";
+import {
+  loadSavedLocation,
+  searchAddresses,
+  searchPlaces,
+  type AddressSuggestion,
+  type DeliveryLocation,
+} from "@/lib/delivery";
 import { formatMoney } from "@/lib/orders";
 import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE, notifyBuyingLocked } from "@/lib/store";
 
@@ -30,6 +36,19 @@ export default function CheckoutClient() {
     emailError: string | null;
   } | null>(null);
 
+  // Address auto-suggest (whole USA, free OpenStreetMap Nominatim).
+  const [addrSuggestions, setAddrSuggestions] = useState<AddressSuggestion[]>(
+    [],
+  );
+  const [addrOpen, setAddrOpen] = useState(false);
+  const addrWrapRef = useRef<HTMLDivElement>(null);
+  // City auto-suggest (ZIP/city level, bundled list + free lookup).
+  const [citySuggestions, setCitySuggestions] = useState<DeliveryLocation[]>(
+    [],
+  );
+  const [cityOpen, setCityOpen] = useState(false);
+  const cityWrapRef = useRef<HTMLDivElement>(null);
+
   // Prefill city/state/ZIP from the saved "Deliver to" location.
   useEffect(() => {
     const saved = loadSavedLocation();
@@ -38,6 +57,73 @@ export default function CheckoutClient() {
     if (saved.city) setCity((c) => c || saved.city || "");
     if (saved.state) setState((s) => s || saved.state || "");
   }, []);
+
+  // Debounced street-address suggestions as the user types.
+  useEffect(() => {
+    const q = address.trim();
+    if (q.length < 4) {
+      setAddrSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      const list = await searchAddresses(q);
+      if (cancelled) return;
+      setAddrSuggestions(list);
+    }, 400);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [address]);
+
+  // Debounced city suggestions as the user types.
+  useEffect(() => {
+    const q = city.trim();
+    if (q.length < 2) {
+      setCitySuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      const list = await searchPlaces(q);
+      if (cancelled) return;
+      setCitySuggestions(list);
+    }, 250);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [city]);
+
+  // Close suggestion dropdowns when clicking outside them.
+  useEffect(() => {
+    if (!addrOpen && !cityOpen) return;
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (addrWrapRef.current?.contains(target)) return;
+      if (cityWrapRef.current?.contains(target)) return;
+      setAddrOpen(false);
+      setCityOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [addrOpen, cityOpen]);
+
+  const applyAddressSuggestion = (s: AddressSuggestion) => {
+    if (s.street) setAddress(s.street);
+    if (s.city) setCity(s.city);
+    if (s.state) setState(s.state);
+    if (s.zip) setZip(s.zip);
+    setAddrOpen(false);
+  };
+
+  const applyCitySuggestion = (s: DeliveryLocation) => {
+    setCity(s.city ?? "");
+    if (s.state) setState(s.state);
+    setZip(s.zip);
+    setCityOpen(false);
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -221,7 +307,7 @@ export default function CheckoutClient() {
                 className={`mt-1.5 ${inputCls}`}
               />
             </div>
-            <div>
+            <div ref={addrWrapRef} className="relative">
               <label htmlFor="co-address" className="text-sm font-semibold">
                 Street address
               </label>
@@ -229,12 +315,44 @@ export default function CheckoutClient() {
                 id="co-address"
                 required
                 placeholder="123 Main St"
+                autoComplete="off"
                 value={address}
-                onChange={(e) => setAddress(e.target.value)}
+                onChange={(e) => {
+                  setAddress(e.target.value);
+                  setAddrOpen(true);
+                }}
+                onFocus={() => setAddrOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setAddrOpen(false);
+                }}
                 className={`mt-1.5 ${inputCls}`}
               />
+              {addrOpen && addrSuggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
+                  {addrSuggestions.map((s) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        applyAddressSuggestion(s);
+                      }}
+                      className="block w-full px-4 py-2.5 text-left hover:bg-[#f4f6f8]"
+                    >
+                      <span className="block truncate text-[14.5px] font-semibold">
+                        🏠 {s.street || s.label}
+                      </span>
+                      <span className="block truncate text-[12.5px] text-muted">
+                        {[s.city, s.state, s.zip]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-            <div>
+            <div ref={cityWrapRef} className="relative">
               <label htmlFor="co-city" className="text-sm font-semibold">
                 City
               </label>
@@ -242,10 +360,40 @@ export default function CheckoutClient() {
                 id="co-city"
                 required
                 placeholder="Houston"
+                autoComplete="off"
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  setCityOpen(true);
+                }}
+                onFocus={() => setCityOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setCityOpen(false);
+                }}
                 className={`mt-1.5 ${inputCls}`}
               />
+              {cityOpen && citySuggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
+                  {citySuggestions.map((s) => (
+                    <button
+                      key={s.zip}
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        applyCitySuggestion(s);
+                      }}
+                      className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-[#f4f6f8]"
+                    >
+                      <span className="min-w-0 truncate text-[14.5px] font-semibold">
+                        📍 {s.city}, {s.state} {s.zip}
+                      </span>
+                      <span className="shrink-0 text-[12.5px] text-muted">
+                        ZIP {s.zip}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>

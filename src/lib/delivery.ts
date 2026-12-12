@@ -150,6 +150,40 @@ function preferKnownZip(p: { zip: string; city: string; state: string }) {
   const known = CITY_ZIP[`${p.city}|${p.state}`];
   return known ? { ...p, zip: known } : p;
 }
+/**
+ * Street-address suggestions for the whole USA, via the free
+ * OpenStreetMap Nominatim service (same-origin /api/address-suggest
+ * route — no key, no paid API). Returns [] on any failure.
+ */
+export type AddressSuggestion = {
+  street: string;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  label: string;
+};
+
+export async function searchAddresses(
+  query: string,
+): Promise<AddressSuggestion[]> {
+  const q = query.trim();
+  if (q.length < 4) return [];
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(
+      `/api/address-suggest?q=${encodeURIComponent(q)}`,
+      { signal: ctrl.signal },
+    );
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.items) ? data.items : [];
+  } catch {
+    return [];
+  }
+}
+
 let placesCache: Promise<
   { zip: string; city: string; state: string }[]
 > | null = null;

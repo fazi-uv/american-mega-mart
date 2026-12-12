@@ -13,6 +13,7 @@ import {
   loadSavedLocation,
   resolvePlace,
   saveLocation,
+  searchAddresses,
   searchPlaces,
   type DeliveryLocation,
 } from "@/lib/delivery";
@@ -93,7 +94,9 @@ export default function Header() {
   const [zipError, setZipError] = useState("");
   const [saving, setSaving] = useState(false);
   const zipFieldRef = useRef<HTMLInputElement>(null);
-  const [placeSuggestions, setPlaceSuggestions] = useState<DeliveryLocation[]>([]);
+  const [placeSuggestions, setPlaceSuggestions] = useState<
+    { loc: DeliveryLocation; label: string; kind: "place" | "address" }[]
+  >([]);
   const [placeLoading, setPlaceLoading] = useState(false);
 
   useEffect(() => {
@@ -122,7 +125,8 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", onDown);
   }, [searchOpen]);
 
-  // Debounced Deliver-to suggestions as the user types a ZIP or city.
+  // Debounced Deliver-to suggestions as the user types a ZIP, city,
+  // or street address (whole USA: bundled cities + free lookups).
   useEffect(() => {
     if (!modalOpen) return;
     const q = zipInput.trim();
@@ -134,9 +138,34 @@ export default function Header() {
     setPlaceLoading(true);
     let cancelled = false;
     const t = setTimeout(async () => {
-      const list = await searchPlaces(q);
+      const places = await searchPlaces(q);
+      // Street-like input ("1600 Main") also gets full-address matches.
+      const streetLike = /\d/.test(q) && /[A-Za-z]/.test(q);
+      const addresses = streetLike ? await searchAddresses(q) : [];
       if (cancelled) return;
-      setPlaceSuggestions(list);
+      const combined: {
+        loc: DeliveryLocation;
+        label: string;
+        kind: "place" | "address";
+      }[] = [
+        ...addresses
+          .filter((a) => a.zip)
+          .map((a) => ({
+            loc: {
+              zip: a.zip as string,
+              city: a.city,
+              state: a.state,
+            },
+            label: a.label,
+            kind: "address" as const,
+          })),
+        ...places.map((p) => ({
+          loc: p,
+          label: formatLocation(p),
+          kind: "place" as const,
+        })),
+      ].slice(0, 6);
+      setPlaceSuggestions(combined);
       setPlaceLoading(false);
     }, 250);
     return () => {
@@ -381,7 +410,7 @@ export default function Header() {
                 htmlFor="deliver-zip"
                 className="text-sm font-semibold text-ink"
               >
-                ZIP code or city
+                ZIP code, city, or street address
               </label>
               <div className="relative">
                 <input
@@ -390,7 +419,7 @@ export default function Header() {
                   type="text"
                   autoComplete="off"
                   maxLength={40}
-                  placeholder="e.g. 10001 or Miami"
+                  placeholder="e.g. 10001, Miami, or 1600 Main St"
                   value={zipInput}
                   onChange={(e) => {
                     setZipInput(e.target.value);
@@ -414,16 +443,17 @@ export default function Header() {
                     )}
                     {placeSuggestions.map((s) => (
                       <button
-                        key={s.zip}
+                        key={`${s.kind}-${s.loc.zip}-${s.label}`}
                         type="button"
-                        onClick={() => applyPlaceSuggestion(s)}
+                        onClick={() => applyPlaceSuggestion(s.loc)}
                         className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-[#f4f6f8]"
                       >
                         <span className="min-w-0 truncate text-[14.5px] font-semibold">
-                          📍 {formatLocation(s)}
+                          {s.kind === "address" ? "🏠 " : "📍 "}
+                          {s.label}
                         </span>
                         <span className="shrink-0 text-[12.5px] text-muted">
-                          ZIP {s.zip}
+                          ZIP {s.loc.zip}
                         </span>
                       </button>
                     ))}
