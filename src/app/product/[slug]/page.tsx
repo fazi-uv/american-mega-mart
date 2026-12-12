@@ -11,6 +11,7 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "./ProductActions";
 import { SITE_URL, productJsonLd } from "@/lib/seo";
+import { productImage } from "@/lib/images";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -31,8 +32,14 @@ export async function generateMetadata({
     openGraph: {
       title: `${product.name} | American Mega Mart`,
       description: product.description,
-      url: `https://americanmegamart.com/product/${product.slug}`,
+      url: `${SITE_URL}/product/${product.slug}`,
       type: "website",
+      images: [
+        {
+          url: `${SITE_URL}${productImage(product)}`,
+          alt: product.name,
+        },
+      ],
     },
   };
 }

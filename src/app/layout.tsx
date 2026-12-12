@@ -45,9 +45,15 @@ export const metadata: Metadata = {
     title: "American Mega Mart — Groceries, Electronics, Fashion & More",
     description:
       "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — delivered across the USA.",
-    url: "https://americanmegamart.com",
+    url: "https://www.americanmegamart.com",
     siteName: "American Mega Mart",
     type: "website",
+    images: [
+      {
+        url: "https://www.americanmegamart.com/assets/hero.jpg",
+        alt: "American Mega Mart",
+      },
+    ],
   },
   robots: {
     index: true,

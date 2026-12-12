@@ -25,14 +25,20 @@ export async function generateMetadata({
   const categoryParam = Array.isArray(sp.category)
     ? sp.category[0]
     : sp.category;
-  const canonical =
+  const validCategory =
     categoryParam && (CATEGORIES as string[]).includes(categoryParam)
-      ? `${SITE_URL}/shop?category=${encodeURIComponent(categoryParam)}`
-      : `${SITE_URL}/shop`;
+      ? categoryParam
+      : null;
+  const canonical = validCategory
+    ? `${SITE_URL}/shop?category=${encodeURIComponent(validCategory)}`
+    : `${SITE_URL}/shop`;
   return {
-    title: "Shop All Products — Groceries, Electronics, Fashion & More",
-    description:
-      "Browse all products at American Mega Mart — groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more. Filter by category or search by name.",
+    title: validCategory
+      ? `Shop ${validCategory} | American Mega Mart`
+      : "Shop All Products — Groceries, Electronics, Fashion & More",
+    description: validCategory
+      ? `Browse ${validCategory} at American Mega Mart — ${validCategory.toLowerCase()} delivered across the USA. Free delivery on orders over $35.`
+      : "Browse all products at American Mega Mart — groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more. Filter by category or search by name.",
     alternates: { canonical },
   };
 }
