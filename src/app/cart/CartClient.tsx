@@ -7,7 +7,7 @@ import {
   FREE_DELIVERY_THRESHOLD,
   formatPrice,
 } from "@/lib/products";
-import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
+import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE, notifyBuyingLocked } from "@/lib/store";
 import ProductImage from "@/components/ProductImage";
 
 export default function CartClient() {
@@ -177,13 +177,15 @@ export default function CartClient() {
           </div>
         </dl>
         {ORDERS_PAUSED ? (
-          <span
+          <button
+            type="button"
+            onClick={notifyBuyingLocked}
             aria-disabled="true"
             title="Orders are temporarily paused"
-            className="mt-6 block cursor-not-allowed rounded-full bg-[#b9c4cf] px-6 py-3 text-center text-base font-bold text-white"
+            className="mt-6 block w-full cursor-not-allowed rounded-full bg-[#b9c4cf] px-6 py-3 text-center text-base font-bold text-white"
           >
-            Proceed to Checkout
-          </span>
+            Proceed to Checkout 🔒
+          </button>
         ) : (
           <Link
             href="/checkout"

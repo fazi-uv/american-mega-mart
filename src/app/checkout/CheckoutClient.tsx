@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { loadSavedLocation } from "@/lib/delivery";
 import { formatMoney } from "@/lib/orders";
-import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
+import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE, notifyBuyingLocked } from "@/lib/store";
 
 /**
  * Checkout — places a real order (no payment yet; SafePay comes later).
@@ -41,6 +41,11 @@ export default function CheckoutClient() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Buying lock: never post an order while paused (e.g. Enter key submit).
+    if (ORDERS_PAUSED) {
+      setError("Orders are temporarily paused — coming soon");
+      return;
+    }
     setError("");
     setBusy(true);
     try {
@@ -279,8 +284,10 @@ export default function CheckoutClient() {
             </p>
           )}
           <button
-            type="submit"
-            disabled={busy || ORDERS_PAUSED}
+            type={ORDERS_PAUSED ? "button" : "submit"}
+            disabled={!ORDERS_PAUSED && busy}
+            onClick={ORDERS_PAUSED ? notifyBuyingLocked : undefined}
+            aria-disabled={ORDERS_PAUSED || undefined}
             title={ORDERS_PAUSED ? "Orders are temporarily paused" : undefined}
             className={`min-h-[48px] rounded-full px-8 text-base font-bold transition ${
               ORDERS_PAUSED
@@ -289,7 +296,7 @@ export default function CheckoutClient() {
             }`}
           >
             {ORDERS_PAUSED
-              ? "Orders Paused"
+              ? "Orders Paused 🔒"
               : busy
                 ? "Placing your order…"
                 : "Place Order (No Payment Taken)"}

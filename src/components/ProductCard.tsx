@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { formatPrice, type Product } from "@/lib/products";
-import { ORDERS_PAUSED } from "@/lib/store";
+import { ORDERS_PAUSED, notifyBuyingLocked } from "@/lib/store";
 import ProductImage from "./ProductImage";
 
 function badgeClass(badge: NonNullable<Product["badge"]>): string {
@@ -87,13 +87,13 @@ export default function ProductCard({ product }: { product: Product }) {
           {ORDERS_PAUSED ? (
             <button
               type="button"
-              disabled
+              onClick={notifyBuyingLocked}
               aria-disabled="true"
               title="Orders are temporarily paused"
               className="min-h-[38px] w-full cursor-not-allowed whitespace-nowrap rounded-full bg-[#b9c4cf] px-[18px] py-2 text-[14px] font-bold text-white sm:min-h-[42px] sm:w-auto sm:py-2.5 sm:text-[14.5px]"
               aria-label={`Add ${product.name} to cart (unavailable — orders paused)`}
             >
-              Add to Cart
+              Add to Cart 🔒
             </button>
           ) : inCart === 0 ? (
             <button

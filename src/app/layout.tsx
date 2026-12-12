@@ -5,6 +5,7 @@ import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileNav from "@/components/MobileNav";
+import BuyingLockedToast from "@/components/BuyingLockedToast";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex-1">{children}</main>
           <Footer />
           <MobileNav />
+          <BuyingLockedToast />
         </CartProvider>
       </body>
     </html>

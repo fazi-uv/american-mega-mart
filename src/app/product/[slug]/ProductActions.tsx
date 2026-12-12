@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import type { Product } from "@/lib/products";
-import { ORDERS_PAUSED } from "@/lib/store";
+import { ORDERS_PAUSED, notifyBuyingLocked } from "@/lib/store";
 
 export default function ProductActions({ product }: { product: Product }) {
   const { add } = useCart();
@@ -58,8 +58,8 @@ export default function ProductActions({ product }: { product: Product }) {
         </div>
         <button
           type="button"
-          disabled={ORDERS_PAUSED}
-          onClick={handleAdd}
+          onClick={ORDERS_PAUSED ? notifyBuyingLocked : handleAdd}
+          aria-disabled={ORDERS_PAUSED || undefined}
           title={ORDERS_PAUSED ? "Orders are temporarily paused" : undefined}
           className={`rounded-full px-6 py-3 text-base font-bold text-white transition ${
             ORDERS_PAUSED
@@ -69,7 +69,7 @@ export default function ProductActions({ product }: { product: Product }) {
                 : "bg-brand hover:bg-brand-dark"
           }`}
         >
-          {ORDERS_PAUSED ? "Add to Cart" : added ? "Added to Cart ✓" : "Add to Cart"}
+          {ORDERS_PAUSED ? "Add to Cart 🔒" : added ? "Added to Cart ✓" : "Add to Cart"}
         </button>
       </div>
       <p className="mt-3 text-sm text-muted">
