@@ -192,8 +192,8 @@ export default function Header() {
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
           {/* Account: icon only on phones (Amazon-style), icon + text on desktop */}
           <Link
-            href="#"
-            title="My Account — coming soon"
+            href="/account"
+            title="My Account"
             className="flex min-h-[40px] min-w-[40px] items-center justify-center gap-[7px] rounded-[10px] border border-white/35 px-[10px] py-2 text-sm font-semibold text-white md:min-h-[44px] md:px-[14px]"
           >
             👤 <span className="hidden md:inline">Account</span>

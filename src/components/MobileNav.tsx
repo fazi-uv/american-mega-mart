@@ -48,7 +48,7 @@ export default function MobileNav() {
           <span className="text-xl leading-none">🛒</span>
           Cart ({count})
         </Link>
-        <Link href="#" title="My Account — coming soon" className={item}>
+        <Link href="/account" title="My Account" className={item}>
           <span className="text-xl leading-none">👤</span>
           Account
         </Link>

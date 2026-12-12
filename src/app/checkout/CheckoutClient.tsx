@@ -1,34 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/products";
+import { loadSavedLocation } from "@/lib/delivery";
+import { formatMoney } from "@/lib/orders";
 
 /**
- * CHECKOUT PLACEHOLDER — no real payments are wired here.
- * SafePay payment links will be added later (see the notice box below).
- * This form collects nothing sensitive and processes no payment.
+ * Checkout — places a real order (no payment yet; SafePay comes later).
+ * The order goes to /api/orders, which stores it (when the Supabase
+ * `orders` table exists) and emails a confirmation to the customer
+ * plus a new-order alert to the store. No card details are collected.
  */
 export default function CheckoutClient() {
   const { lines, subtotal, clear } = useCart();
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [zip, setZip] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [placed, setPlaced] = useState<{
+    orderNumber: string;
+    emailSent: boolean;
+    emailError: string | null;
+  } | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  // Prefill city/state/ZIP from the saved "Deliver to" location.
+  useEffect(() => {
+    const saved = loadSavedLocation();
+    if (!saved) return;
+    setZip((z) => z || saved.zip);
+    if (saved.city) setCity((c) => c || saved.city || "");
+    if (saved.state) setState((s) => s || saved.state || "");
+  }, []);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: {
+            name,
+            email,
+            phone,
+            address,
+            city,
+            state,
+            zip,
+          },
+          items: lines.map(({ product, qty }) => ({
+            slug: product.slug,
+            name: product.name,
+            price: product.price,
+            qty,
+            unit: product.unit,
+          })),
+          subtotal,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data?.error ?? "Could not place your order. Please try again.");
+        return;
+      }
+      clear();
+      setPlaced({
+        orderNumber: data.orderNumber,
+        emailSent: Boolean(data.emailSent),
+        emailError: data.emailError ?? null,
+      });
+    } catch {
+      setError("Could not place your order — check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
   };
 
-  if (lines.length === 0 && !submitted) {
+  if (lines.length === 0 && !placed) {
     return (
-      <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-        <p className="text-lg font-bold text-slate-900">Nothing to check out</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div className="mt-8 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+        <p className="text-lg font-bold">Nothing to check out</p>
+        <p className="mt-1 text-sm text-muted">
           Your cart is empty. Add some products first.
         </p>
         <Link
           href="/shop"
-          className="mt-5 inline-block rounded-full bg-red-700 px-6 py-3 text-sm font-bold text-white hover:bg-red-800"
+          className="mt-5 inline-block rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-dark"
         >
           Browse Products
         </Link>
@@ -36,64 +101,78 @@ export default function CheckoutClient() {
     );
   }
 
-  if (submitted) {
+  if (placed) {
     return (
-      <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-        <p className="text-xl font-extrabold text-emerald-800">
-          Details saved — checkout is coming soon
+      <div className="mt-8 rounded-2xl border border-leaf/30 bg-leaf-bg p-8 text-center">
+        <p className="text-xl font-extrabold text-leaf">
+          Order placed — thank you! 🎉
         </p>
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-emerald-900">
-          Thanks! Your delivery details were noted, but no order was placed
-          and no payment was taken. Online payments (SafePay) are not live
-          yet — we will email you as soon as checkout opens.
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed">
+          Your order number is{" "}
+          <b className="font-mono">{placed.orderNumber}</b>.{" "}
+          {placed.emailSent ? (
+            <>
+              A confirmation email is on its way to <b>{email}</b> — please
+              check your inbox (and spam folder, just in case).
+            </>
+          ) : (
+            <>
+              The confirmation email could not be sent yet — our email service
+              is still being set up. We have your order and will contact you
+              at <b>{email}</b>.
+            </>
+          )}
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            clear();
-            setSubmitted(false);
-          }}
-          className="mt-5 rounded-full bg-emerald-700 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-800"
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">
+          No payment has been taken. We will contact you to arrange payment —
+          SafePay card payments are coming soon.
+        </p>
+        <Link
+          href="/shop"
+          className="mt-5 inline-block rounded-full bg-navy px-6 py-3 text-sm font-bold text-white"
         >
           Back to Shopping
-        </button>
+        </Link>
       </div>
     );
   }
 
   const inputCls =
-    "w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-red-700 focus:ring-2 focus:ring-red-100";
+    "w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/15";
+  const deliveryNote =
+    subtotal >= 35 ? "FREE — your order is over $35" : "To be confirmed";
 
   return (
     <div className="mt-8">
-      {/* SafePay placeholder notice */}
-      <div
-        className="rounded-2xl border border-amber-300 bg-amber-50 p-5"
-        role="note"
-      >
-        <p className="font-extrabold text-amber-900">
-          Payments coming soon — SafePay integration pending
+      {/* No-payment-yet notice */}
+      <div className="rounded-2xl border border-amber bg-amber-bg p-5" role="note">
+        <p className="font-extrabold text-[#5c3d00]">
+          No payment taken at checkout — SafePay coming soon
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-amber-900">
-          Checkout is a placeholder for now. SafePay payment links will be
-          wired here later: USA customers will pay by card, and the money
-          lands in our Pakistani bank the next working day (SafePay fee:
-          3.2% + Rs 30 per order). Do not enter any card details on this page
+        <p className="mt-1 text-sm leading-relaxed text-[#5c3d00]">
+          Place your order now and we will email you a confirmation. We will
+          contact you to arrange payment — USA customers will pay by card via
+          SafePay once it is live. Do not enter any card details on this page
           — none are collected.
         </p>
       </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-3">
-        <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-2">
-          <h2 className="text-lg font-extrabold text-slate-900">
-            Delivery details
-          </h2>
+        <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-2" noValidate>
+          <h2 className="text-lg font-extrabold">Delivery details</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="co-name" className="text-sm font-semibold">
                 Full name
               </label>
-              <input id="co-name" required placeholder="Jane Smith" className={inputCls} />
+              <input
+                id="co-name"
+                required
+                placeholder="Jane Smith"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={`mt-1.5 ${inputCls}`}
+              />
             </div>
             <div>
               <label htmlFor="co-email" className="text-sm font-semibold">
@@ -104,77 +183,130 @@ export default function CheckoutClient() {
                 type="email"
                 required
                 placeholder="jane@example.com"
-                className={inputCls}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={`mt-1.5 ${inputCls}`}
               />
             </div>
             <div>
               <label htmlFor="co-phone" className="text-sm font-semibold">
-                Phone
+                Phone (optional)
               </label>
-              <input id="co-phone" type="tel" placeholder="(555) 123-4567" className={inputCls} />
+              <input
+                id="co-phone"
+                type="tel"
+                placeholder="(555) 123-4567"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className={`mt-1.5 ${inputCls}`}
+              />
             </div>
             <div>
               <label htmlFor="co-address" className="text-sm font-semibold">
                 Street address
               </label>
-              <input id="co-address" required placeholder="123 Main St" className={inputCls} />
+              <input
+                id="co-address"
+                required
+                placeholder="123 Main St"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className={`mt-1.5 ${inputCls}`}
+              />
             </div>
             <div>
               <label htmlFor="co-city" className="text-sm font-semibold">
                 City
               </label>
-              <input id="co-city" required placeholder="Houston" className={inputCls} />
+              <input
+                id="co-city"
+                required
+                placeholder="Houston"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className={`mt-1.5 ${inputCls}`}
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label htmlFor="co-state" className="text-sm font-semibold">
                   State
                 </label>
-                <input id="co-state" required placeholder="TX" maxLength={2} className={inputCls} />
+                <input
+                  id="co-state"
+                  required
+                  placeholder="TX"
+                  maxLength={2}
+                  value={state}
+                  onChange={(e) => setState(e.target.value)}
+                  className={`mt-1.5 ${inputCls}`}
+                />
               </div>
               <div>
                 <label htmlFor="co-zip" className="text-sm font-semibold">
                   ZIP
                 </label>
-                <input id="co-zip" required placeholder="77001" className={inputCls} />
+                <input
+                  id="co-zip"
+                  required
+                  inputMode="numeric"
+                  placeholder="77001"
+                  value={zip}
+                  onChange={(e) => setZip(e.target.value)}
+                  className={`mt-1.5 ${inputCls}`}
+                />
               </div>
             </div>
           </div>
+          {error && (
+            <p role="alert" className="text-[13.5px] font-semibold text-brand">
+              {error}
+            </p>
+          )}
           <button
             type="submit"
-            className="rounded-full bg-red-700 px-6 py-3 text-base font-bold text-white hover:bg-red-800"
+            disabled={busy}
+            className="min-h-[48px] rounded-full bg-amber px-8 text-base font-bold text-[#231a00] transition hover:brightness-95 disabled:opacity-60"
           >
-            Save Details (No Payment Taken)
+            {busy ? "Placing your order…" : "Place Order (No Payment Taken)"}
           </button>
-          <p className="text-xs text-slate-500">
-            By saving, you agree we may contact you when online checkout opens.
-            No payment is processed on this page.
+          <p className="text-xs text-muted">
+            By placing an order, you agree we may contact you by email or
+            phone about it. No payment is processed on this page.
           </p>
         </form>
 
-        <aside className="h-fit rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <h2 className="text-lg font-extrabold text-slate-900">
-            Order summary
-          </h2>
+        <aside className="h-fit rounded-2xl border border-line bg-white p-6">
+          <h2 className="text-lg font-extrabold">Order summary</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {lines.map(({ product, qty }) => (
               <li key={product.slug} className="flex justify-between gap-3">
-                <span className="text-slate-600">
+                <span className="text-muted">
                   {product.name} × {qty}
                 </span>
                 <span className="font-semibold">
-                  {formatPrice(product.price * qty)}
+                  {formatMoney(product.price * qty)}
                 </span>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex justify-between border-t border-slate-200 pt-3 text-base">
-            <span className="font-bold">Total</span>
-            <span className="font-extrabold">{formatPrice(subtotal)}</span>
+          <div className="mt-4 space-y-1 border-t border-line pt-3 text-sm">
+            <div className="flex justify-between">
+              <span className="text-muted">Subtotal</span>
+              <span className="font-semibold">{formatMoney(subtotal)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted">Delivery</span>
+              <span className="font-semibold">{deliveryNote}</span>
+            </div>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            Delivery is free on orders over $35. Payment method will be
-            SafePay (card) once checkout goes live.
+          <div className="mt-3 flex justify-between border-t border-line pt-3 text-base">
+            <span className="font-bold">Total</span>
+            <span className="font-extrabold">{formatMoney(subtotal)}</span>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            Delivery is free on orders over $35. Payment will be arranged
+            with you directly until SafePay goes live.
           </p>
         </aside>
       </div>
