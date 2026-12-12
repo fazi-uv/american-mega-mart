@@ -2,9 +2,18 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useRef, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { CATEGORIES } from "@/lib/products";
+import {
+  DEFAULT_LOCATION,
+  formatLocation,
+  loadSavedLocation,
+  parseZip,
+  resolveLocation,
+  saveLocation,
+  type DeliveryLocation,
+} from "@/lib/delivery";
 
 function NavLinks({ active }: { active: string | null }) {
   return (
@@ -65,6 +74,58 @@ export default function Header() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Delivery location: default 10001 until the user saves their own ZIP.
+  // localStorage is read only after mount (prerender-safe, no hydration gap).
+  const [loc, setLoc] = useState<DeliveryLocation>(DEFAULT_LOCATION);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [zipInput, setZipInput] = useState("");
+  const [zipError, setZipError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const zipFieldRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setLoc(loadSavedLocation() ?? DEFAULT_LOCATION);
+  }, []);
+
+  const openModal = () => {
+    setZipInput(loc.zip);
+    setZipError("");
+    setModalOpen(true);
+  };
+
+  // Close on Escape, lock background scroll, focus the ZIP field.
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    zipFieldRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [modalOpen]);
+
+  const handleZipSave = async (e: FormEvent) => {
+    e.preventDefault();
+    const zip5 = parseZip(zipInput);
+    if (!zip5) {
+      setZipError(
+        "Please enter a valid 5-digit ZIP code (e.g. 10001) or ZIP+4 (e.g. 10001-1234)."
+      );
+      return;
+    }
+    setSaving(true);
+    const next = await resolveLocation(zip5);
+    setSaving(false);
+    setLoc(next);
+    saveLocation(next);
+    setModalOpen(false);
+  };
+
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     const q = inputRef.current?.value.trim() ?? "";
@@ -72,7 +133,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-navy text-white shadow-[0_2px_14px_rgba(0,0,0,0.25)]">
+    <header className="sticky top-0 z-50 bg-navy text-white shadow-[0_2px_14px_rgba(0,0,0,0.25)]">
       {/* Red topbar — desktop only; Amazon mobile starts with the dark header */}
       <div className="hidden bg-brand text-[13.5px] font-semibold md:block">
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-3 px-4 py-1.5">
@@ -94,10 +155,15 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="hidden shrink-0 flex-col text-xs leading-[1.25] text-[#b9cee2] md:flex">
+        <button
+          type="button"
+          onClick={openModal}
+          title="Change delivery location"
+          className="hidden shrink-0 flex-col rounded-[10px] px-2 py-1 text-left text-xs leading-[1.25] text-[#b9cee2] hover:bg-white/10 md:flex"
+        >
           <span>Deliver to</span>
-          <b className="text-sm text-white">📍 New York 10001 ▾</b>
-        </div>
+          <b className="text-sm text-white">📍 {formatLocation(loc)} ▾</b>
+        </button>
 
         <form
           onSubmit={handleSearch}
@@ -147,10 +213,15 @@ export default function Header() {
       </div>
 
       {/* Deliver-to strip (phones only, Amazon-style, right under search) */}
-      <div className="flex items-center gap-1.5 bg-navy-2 px-4 py-[7px] text-[13.5px] md:hidden">
+      <button
+        type="button"
+        onClick={openModal}
+        title="Change delivery location"
+        className="flex w-full items-center gap-1.5 bg-navy-2 px-4 py-[7px] text-left text-[13.5px] md:hidden"
+      >
         <span className="text-[#b9cee2]">📍 Deliver to</span>
-        <b className="font-semibold text-white">New York 10001</b>
-      </div>
+        <b className="font-semibold text-white">{formatLocation(loc)} ▾</b>
+      </button>
 
       {/* Category nav */}
       <nav className="bg-navy-2" aria-label="Shop by category">
@@ -160,6 +231,98 @@ export default function Header() {
           </Suspense>
         </div>
       </nav>
+
+      {/* Deliver-to ZIP modal */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-4 sm:items-center"
+          onClick={() => setModalOpen(false)}
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deliver-to-title"
+            className="w-full max-w-sm rounded-2xl bg-white p-5 text-ink shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h2
+                id="deliver-to-title"
+                className="font-display text-[22px] font-bold uppercase leading-tight"
+              >
+                Choose your delivery location
+              </h2>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eef1f4] text-lg font-bold text-muted hover:bg-line"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="mt-1 text-sm text-muted">
+              Current location:{" "}
+              <b className="text-ink">{formatLocation(loc)}</b>
+            </p>
+            <form onSubmit={handleZipSave} className="mt-4" noValidate>
+              <label
+                htmlFor="deliver-zip"
+                className="text-sm font-semibold text-ink"
+              >
+                US ZIP code
+              </label>
+              <input
+                id="deliver-zip"
+                ref={zipFieldRef}
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={10}
+                placeholder="e.g. 10001"
+                value={zipInput}
+                onChange={(e) => {
+                  setZipInput(e.target.value);
+                  if (zipError) setZipError("");
+                }}
+                aria-invalid={zipError ? true : undefined}
+                aria-describedby={zipError ? "deliver-zip-error" : undefined}
+                className="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/15"
+              />
+              {zipError && (
+                <p
+                  id="deliver-zip-error"
+                  role="alert"
+                  className="mt-2 text-[13.5px] font-semibold leading-snug text-brand"
+                >
+                  {zipError}
+                </p>
+              )}
+              <div className="mt-4 flex gap-2.5">
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="min-h-[46px] flex-1 rounded-full bg-amber text-[15px] font-bold text-[#231a00] transition hover:brightness-95 disabled:opacity-60"
+                >
+                  {saving ? "Saving…" : "Save"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="min-h-[46px] rounded-full border border-line px-5 text-[15px] font-bold text-ink transition hover:bg-[#f4f6f8]"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              We use your ZIP code only to show the delivery location on this
+              device. It is stored in your browser, not sent to us.
+            </p>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
