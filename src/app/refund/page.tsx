@@ -54,8 +54,7 @@ export default function RefundPage() {
       <PolicySection heading="How long a refund takes">
         <p>
           Once we approve your refund, the money goes back to the original
-          payment method within{" "}
-          <b>[TO CONFIRM]</b> business days. Your bank or card provider
+          payment method within one week. Your bank or card provider
           may take extra days to show it on your statement.
         </p>
       </PolicySection>

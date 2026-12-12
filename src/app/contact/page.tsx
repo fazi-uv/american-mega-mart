@@ -54,7 +54,7 @@ export default function ContactPage() {
           </a>{" "}
           with “Complaint” in the subject line, your order number if you
           have one, and what happened. We aim to resolve every complaint
-          within <b>[TO CONFIRM]</b> business days and will reply to you
+          within one week and will reply to you
           by email. If you are not happy with the answer, reply to the
           same email thread and we will look at it again.
         </p>
