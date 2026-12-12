@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { loadSavedLocation } from "@/lib/delivery";
 import { formatMoney } from "@/lib/orders";
+import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
 
 /**
  * Checkout — places a real order (no payment yet; SafePay comes later).
@@ -144,6 +145,20 @@ export default function CheckoutClient() {
 
   return (
     <div className="mt-8">
+      {ORDERS_PAUSED && (
+        <div
+          className="rounded-2xl border border-amber bg-amber-bg p-5"
+          role="note"
+        >
+          <p className="font-extrabold text-[#5c3d00]">
+            ⏸ {ORDERS_PAUSED_NOTICE}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-[#5c3d00]">
+            Orders cannot be placed right now. You can still browse the store
+            — checkout will reopen soon.
+          </p>
+        </div>
+      )}
       {/* No-payment-yet notice */}
       <div className="rounded-2xl border border-amber bg-amber-bg p-5" role="note">
         <p className="font-extrabold text-[#5c3d00]">
@@ -265,10 +280,19 @@ export default function CheckoutClient() {
           )}
           <button
             type="submit"
-            disabled={busy}
-            className="min-h-[48px] rounded-full bg-amber px-8 text-base font-bold text-[#231a00] transition hover:brightness-95 disabled:opacity-60"
+            disabled={busy || ORDERS_PAUSED}
+            title={ORDERS_PAUSED ? "Orders are temporarily paused" : undefined}
+            className={`min-h-[48px] rounded-full px-8 text-base font-bold transition ${
+              ORDERS_PAUSED
+                ? "cursor-not-allowed bg-[#b9c4cf] text-white"
+                : "bg-amber text-[#231a00] hover:brightness-95 disabled:opacity-60"
+            }`}
           >
-            {busy ? "Placing your order…" : "Place Order (No Payment Taken)"}
+            {ORDERS_PAUSED
+              ? "Orders Paused"
+              : busy
+                ? "Placing your order…"
+                : "Place Order (No Payment Taken)"}
           </button>
           <p className="text-xs text-muted">
             By placing an order, you agree we may contact you by email or

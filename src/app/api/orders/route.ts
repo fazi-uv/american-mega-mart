@@ -8,6 +8,7 @@ import {
   type OrderDetails,
   type OrderItem,
 } from "@/lib/orders";
+import { ORDERS_PAUSED } from "@/lib/store";
 import { getSupabaseAdmin, getSupabaseClient } from "@/lib/supabase";
 
 /**
@@ -24,6 +25,15 @@ import { getSupabaseAdmin, getSupabaseClient } from "@/lib/supabase";
  *   shows that honestly instead of pretending an email went out.
  */
 export async function POST(req: Request) {
+  // Buying lock: no order can be placed while ORDERS_PAUSED is true,
+  // even by calling this route directly.
+  if (ORDERS_PAUSED) {
+    return NextResponse.json(
+      { ok: false, error: "Orders are temporarily paused — coming soon" },
+      { status: 503 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();

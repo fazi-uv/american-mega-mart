@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { CATEGORIES } from "@/lib/products";
+import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
 import {
   DEFAULT_LOCATION,
   formatLocation,
@@ -133,6 +134,7 @@ export default function Header() {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-50 bg-navy text-white shadow-[0_2px_14px_rgba(0,0,0,0.25)]">
       {/* Red topbar — desktop only; Amazon mobile starts with the dark header */}
       <div className="hidden bg-brand text-[13.5px] font-semibold md:block">
@@ -324,5 +326,13 @@ export default function Header() {
         </div>
       )}
     </header>
+
+    {/* Orders-paused notice — static strip under the sticky header, every page */}
+    {ORDERS_PAUSED && (
+      <div className="bg-amber-bg px-4 py-1.5 text-center text-[13px] font-semibold text-[#5c3d00]">
+        ⏸ {ORDERS_PAUSED_NOTICE}
+      </div>
+    )}
+    </>
   );
 }

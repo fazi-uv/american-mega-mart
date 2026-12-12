@@ -7,6 +7,7 @@ import {
   FREE_DELIVERY_THRESHOLD,
   formatPrice,
 } from "@/lib/products";
+import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
 import ProductImage from "@/components/ProductImage";
 
 export default function CartClient() {
@@ -42,6 +43,20 @@ export default function CartClient() {
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-3">
       <div className="lg:col-span-2">
+        {ORDERS_PAUSED && (
+          <div
+            className="mb-6 rounded-2xl border border-amber bg-amber-bg p-4"
+            role="note"
+          >
+            <p className="font-extrabold text-[#5c3d00]">
+              ⏸ {ORDERS_PAUSED_NOTICE}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[#5c3d00]">
+              You can still browse the store and manage your cart — checkout
+              will reopen soon.
+            </p>
+          </div>
+        )}
         {/* Free delivery progress */}
         <div className="rounded-2xl border border-line bg-white p-4">
           {remaining > 0 ? (
@@ -161,12 +176,22 @@ export default function CartClient() {
             <dd className="font-extrabold">{formatPrice(subtotal)}</dd>
           </div>
         </dl>
-        <Link
-          href="/checkout"
-          className="mt-6 block rounded-full bg-brand px-6 py-3 text-center text-base font-bold text-white hover:bg-brand-dark"
-        >
-          Proceed to Checkout
-        </Link>
+        {ORDERS_PAUSED ? (
+          <span
+            aria-disabled="true"
+            title="Orders are temporarily paused"
+            className="mt-6 block cursor-not-allowed rounded-full bg-[#b9c4cf] px-6 py-3 text-center text-base font-bold text-white"
+          >
+            Proceed to Checkout
+          </span>
+        ) : (
+          <Link
+            href="/checkout"
+            className="mt-6 block rounded-full bg-brand px-6 py-3 text-center text-base font-bold text-white hover:bg-brand-dark"
+          >
+            Proceed to Checkout
+          </Link>
+        )}
         <Link
           href="/shop"
           className="mt-3 block text-center text-sm font-semibold text-brand hover:underline"
