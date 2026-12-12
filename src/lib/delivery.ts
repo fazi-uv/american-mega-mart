@@ -113,9 +113,11 @@ export async function resolveLocation(zip5: string): Promise<DeliveryLocation> {
   return { zip: zip5, city: null, state: null };
 }
 
-/** "Deliver to New York 10001" or, without a known city, "Deliver to 99999". */
+/** "Deliver to New York, NY 10001" — city + state when known, else just the ZIP. */
 export function formatLocation(loc: DeliveryLocation): string {
-  return loc.city ? `${loc.city} ${loc.zip}` : loc.zip;
+  if (loc.city && loc.state) return `${loc.city}, ${loc.state} ${loc.zip}`;
+  if (loc.city) return `${loc.city} ${loc.zip}`;
+  return loc.zip;
 }
 
 export function loadSavedLocation(): DeliveryLocation | null {

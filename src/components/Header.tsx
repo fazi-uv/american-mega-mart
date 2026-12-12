@@ -162,7 +162,7 @@ export default function Header() {
           className="hidden shrink-0 flex-col rounded-[10px] px-2 py-1 text-left text-xs leading-[1.25] text-[#b9cee2] hover:bg-white/10 md:flex"
         >
           <span>Deliver to</span>
-          <b className="text-sm text-white">📍 {formatLocation(loc)} ▾</b>
+          <b className="whitespace-nowrap text-sm text-white">📍 {formatLocation(loc)} ▾</b>
         </button>
 
         <form
@@ -220,7 +220,7 @@ export default function Header() {
         className="flex w-full items-center gap-1.5 bg-navy-2 px-4 py-[7px] text-left text-[13.5px] md:hidden"
       >
         <span className="text-[#b9cee2]">📍 Deliver to</span>
-        <b className="font-semibold text-white">{formatLocation(loc)} ▾</b>
+        <b className="whitespace-nowrap font-semibold text-white">{formatLocation(loc)} ▾</b>
       </button>
 
       {/* Category nav */}
