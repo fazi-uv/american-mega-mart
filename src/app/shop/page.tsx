@@ -8,14 +8,34 @@ import {
   type Product,
 } from "@/lib/products";
 import { getProducts } from "@/lib/supabase";
+import { SITE_URL } from "@/lib/seo";
 import ProductCard from "@/components/ProductCard";
 import ShopControls from "./ShopControls";
 
-export const metadata: Metadata = {
-  title: "Shop All Products — Groceries, Electronics, Fashion & More",
-  description:
-    "Browse all products at American Mega Mart — groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more. Filter by category or search by name.",
-};
+/**
+ * Canonical: the plain Shop URL, or the category URL when a valid
+ * category is selected. Search/sort params never appear in it.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<ShopSearchParams>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const categoryParam = Array.isArray(sp.category)
+    ? sp.category[0]
+    : sp.category;
+  const canonical =
+    categoryParam && (CATEGORIES as string[]).includes(categoryParam)
+      ? `${SITE_URL}/shop?category=${encodeURIComponent(categoryParam)}`
+      : `${SITE_URL}/shop`;
+  return {
+    title: "Shop All Products — Groceries, Electronics, Fashion & More",
+    description:
+      "Browse all products at American Mega Mart — groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more. Filter by category or search by name.",
+    alternates: { canonical },
+  };
+}
 
 export type SortKey = "featured" | "price-asc" | "price-desc" | "name" | "rating";
 

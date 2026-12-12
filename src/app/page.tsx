@@ -10,6 +10,7 @@ import {
   CATEGORY_IMAGE,
   CATEGORY_SUBTITLE,
 } from "@/lib/images";
+import { SITE_URL, siteJsonLd } from "@/lib/seo";
 import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: "American Mega Mart — Groceries, Electronics, Fashion & More",
   description:
     "Shop groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more at American Mega Mart. Free delivery across the USA on orders over $35.",
+  alternates: { canonical: `${SITE_URL}/` },
 };
 
 const FEATURED_SLUGS = [
@@ -79,6 +81,10 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-[1240px] px-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
+      />
       {/* Hero */}
       <section className="mt-[18px]">
         <div className="grid overflow-hidden rounded-[20px] bg-navy text-white shadow-[0_10px_30px_rgba(14,42,71,0.12)] md:grid-cols-[1.05fr_1fr]">

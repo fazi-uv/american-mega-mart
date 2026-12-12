@@ -10,6 +10,7 @@ import {
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "./ProductActions";
+import { SITE_URL, productJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -26,6 +27,7 @@ export async function generateMetadata({
   return {
     title: product.name,
     description: `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description}`,
+    alternates: { canonical: `${SITE_URL}/product/${product.slug}` },
     openGraph: {
       title: `${product.name} | American Mega Mart`,
       description: product.description,
@@ -50,6 +52,12 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd(product)),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-brand">
           Home
