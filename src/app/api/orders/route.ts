@@ -133,6 +133,13 @@ export async function POST(req: Request) {
         total: order.total,
         email_sent: false,
         created_at: order.createdAt,
+        // The live orders table also carries the older hand-made columns
+        // (status, subtotal_usd, total_usd, delivery_address) — keep them
+        // in sync so both column sets stay correct.
+        status: "placed",
+        subtotal_usd: order.subtotal,
+        total_usd: order.total,
+        delivery_address: `${order.address}, ${order.city}, ${order.state} ${order.zip}`,
       });
       if (!error) dbSaved = true;
       else console.error("[orders] Supabase insert failed:", error.message);

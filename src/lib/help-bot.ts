@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "delivery",
     q: "Is delivery free?",
-    a: "Yes — delivery is free on orders over $35. For orders under $35, the delivery fee is calculated at checkout.",
+    a: "Yes — delivery is free on orders over $35. For orders under $35, the delivery fee is calculated at checkout. Delivery takes 3 days.",
   },
   {
     id: "ebt",
@@ -84,7 +84,7 @@ const RULES: { patterns: string[]; reply: string }[] = [
     reply: byId("ebt"),
   },
   {
-    patterns: ["free deliver", "delivery free", "shipping", "delivery fee", "delivery charge", "delivery cost", "how much is deliver"],
+    patterns: ["free deliver", "delivery free", "shipping", "delivery fee", "delivery charge", "delivery cost", "how much is deliver", "how long", "delivery time", "how fast"],
     reply: byId("delivery"),
   },
   {

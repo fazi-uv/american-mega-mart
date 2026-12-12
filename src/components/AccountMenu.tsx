@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getSupabaseAuthClient } from "@/lib/supabase-browser";
+import { formatOrderStatus } from "@/lib/orders";
 import type { MyOrder } from "@/app/api/my-orders/route";
 
 /**
@@ -167,9 +168,16 @@ export default function AccountMenu() {
               </div>
 
               <div className="px-4 py-3">
-                <p className="text-[13px] font-bold uppercase tracking-wide text-muted">
-                  My Orders{orders ? ` (${orders.length})` : ""}
-                </p>
+                <Link
+                  href="/account/orders"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between text-[13px] font-bold uppercase tracking-wide text-muted hover:text-navy"
+                >
+                  <span>
+                    My Orders{orders ? ` (${orders.length})` : ""}
+                  </span>
+                  <span className="text-navy">View all →</span>
+                </Link>
                 {orders === null && !ordersError && (
                   <p className="mt-2 text-[14px] text-muted">
                     Loading orders…
@@ -206,7 +214,8 @@ export default function AccountMenu() {
                           })}
                           {" · "}
                           {o.items_count} item{o.items_count === 1 ? "" : "s"}
-                          {" · Placed"}
+                          {" · "}
+                          {formatOrderStatus(o.status)}
                           {o.email_sent
                             ? " · Confirmation email sent"
                             : " · Confirmation email pending"}
@@ -234,6 +243,20 @@ export default function AccountMenu() {
                   className="block px-4 py-2.5 text-[14.5px] font-semibold hover:bg-[#f4f6f8]"
                 >
                   📍 Addresses
+                </Link>
+                <Link
+                  href="/account/payment-methods"
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-2.5 text-[14.5px] font-semibold hover:bg-[#f4f6f8]"
+                >
+                  💳 Payment Methods
+                </Link>
+                <Link
+                  href="/help"
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-2.5 text-[14.5px] font-semibold hover:bg-[#f4f6f8]"
+                >
+                  ❓ Help
                 </Link>
                 <button
                   type="button"

@@ -14,15 +14,20 @@ import { getSupabaseAuthClient } from "@/lib/supabase-browser";
  *  - #access_token=...&refresh_token=... (implicit/hash flow)
  *  - ?code=... (PKCE flow)
  *  - ?token_hash=...&type=... (older email-link flow)
- * Success goes to /account?verified=1; failure shows an error here with
+ * Success shows a confirmation popup (big green tick + "Your account
+ * has been successfully created") and auto-redirects to the homepage
+ * after 3 seconds — no click needed. Failure shows an error here with
  * links to sign in or sign up again (no silent redirect to /login).
  */
 export default function VerifyPage() {
   const router = useRouter();
-  const [status, setStatus] = useState<"working" | "failed">("working");
+  const [status, setStatus] = useState<"working" | "verified" | "failed">(
+    "working",
+  );
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const run = async () => {
       const supabase = getSupabaseAuthClient();
       if (!supabase) {
@@ -60,8 +65,13 @@ export default function VerifyPage() {
         } else {
           throw new Error("This verification link has nothing to confirm.");
         }
-        router.push("/account?verified=1");
-        router.refresh();
+        // Verified — show the confirmation popup, then take the customer
+        // straight to the homepage (no click needed).
+        setStatus("verified");
+        timer = setTimeout(() => {
+          router.replace("/");
+          router.refresh();
+        }, 3000);
       } catch (err) {
         setMessage(
           err instanceof Error
@@ -72,7 +82,52 @@ export default function VerifyPage() {
       }
     };
     run();
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [router]);
+
+  if (status === "verified") {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Account created"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 px-4"
+      >
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
+          <span
+            aria-hidden="true"
+            className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#177245]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-9 w-9 text-white"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <p className="mt-5 font-display text-[24px] font-bold leading-snug text-ink">
+            Your account has been successfully created
+          </p>
+          <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+            Welcome to American Mega Mart. Taking you to the homepage…
+          </p>
+          <Link
+            href="/"
+            className="mt-5 inline-block rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:brightness-110"
+          >
+            Continue to homepage →
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10">

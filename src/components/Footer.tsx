@@ -65,7 +65,7 @@ export default function Footer() {
                 { label: "Delivery Info", href: "/help#delivery" },
                 { label: "Returns", href: "/help#returns" },
                 { label: "Track Order", href: "/help#orders" },
-                { label: "Contact Us", href: "/help#contact" },
+                { label: "Contact Us", href: "/contact" },
               ].map(({ label, href }) => (
                 <Link
                   key={label}
@@ -82,17 +82,21 @@ export default function Footer() {
               Company
             </h4>
             <nav aria-label="Company links" className="mt-2">
-              {["About Us", "Careers", "Privacy Policy", "Terms"].map(
-                (label) => (
-                  <Link
-                    key={label}
-                    href="#"
-                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
-                  >
-                    {label}
-                  </Link>
-                ),
-              )}
+              {[
+                { label: "Terms & Conditions", href: "/terms" },
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Refund & Returns", href: "/refund" },
+                { label: "Shipping & Cancellation", href: "/shipping" },
+                { label: "Contact Us", href: "/contact" },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                >
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
         </div>

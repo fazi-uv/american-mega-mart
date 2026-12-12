@@ -7,6 +7,7 @@ export type MyOrder = {
   total: number;
   email_sent: boolean;
   items_count: number;
+  status: string;
 };
 
 /**
@@ -32,7 +33,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("orders")
-    .select("order_number,created_at,total,email_sent,items")
+    .select("order_number,created_at,total,email_sent,items,status")
     .eq("customer_email", user.email)
     .order("created_at", { ascending: false });
 
@@ -46,6 +47,7 @@ export async function GET() {
     total: Number(row.total ?? 0),
     email_sent: Boolean(row.email_sent),
     items_count: Array.isArray(row.items) ? row.items.length : 0,
+    status: String(row.status ?? "placed"),
   }));
 
   return NextResponse.json({ orders });

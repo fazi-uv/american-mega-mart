@@ -8,18 +8,27 @@ import { getSupabaseAuthClient } from "@/lib/supabase-browser";
  * Customer signup — email + password via Supabase Auth.
  * Supabase sends the verification email (confirm link); clicking it
  * activates the account via /auth/confirm.
+ *
+ * If the email already has an account, Supabase either errors with
+ * "User already registered" or returns the existing user with no
+ * identities (and sends no email). Either way this page says so
+ * plainly — "You already have an account on this email" — with links
+ * to sign in or reset the password, instead of showing the raw error
+ * or a "check your inbox" that will never arrive.
  */
 export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+    setAlreadyRegistered(false);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Please enter a valid email address.");
       return;
@@ -38,7 +47,7 @@ export default function SignupPage() {
       return;
     }
     setBusy(true);
-    const { error: signUpError } = await supabase.auth.signUp({
+    const { data, error: signUpError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
       password,
       options: {
@@ -46,6 +55,17 @@ export default function SignupPage() {
       },
     });
     setBusy(false);
+    const identities = (data?.user as { identities?: unknown[] } | null)
+      ?.identities;
+    const isDuplicate =
+      signUpError?.message.toLowerCase().includes("already registered") ||
+      (data?.user != null &&
+        Array.isArray(identities) &&
+        identities.length === 0);
+    if (isDuplicate) {
+      setAlreadyRegistered(true);
+      return;
+    }
     if (signUpError) {
       setError(signUpError.message);
       return;
@@ -132,10 +152,42 @@ export default function SignupPage() {
                 className={`mt-1.5 ${inputCls}`}
               />
             </div>
-            {error && (
-              <p role="alert" className="text-[13.5px] font-semibold text-brand">
-                {error}
-              </p>
+            {alreadyRegistered ? (
+              <div
+                role="alert"
+                className="rounded-2xl border border-amber/60 bg-amber-bg p-4 text-center"
+              >
+                <p className="text-[15px] font-bold">
+                  You already have an account on this email
+                </p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+                  No new verification email was sent. Sign in with your
+                  password, or reset it if you&apos;ve forgotten it.
+                </p>
+                <div className="mt-3 flex flex-wrap justify-center gap-2.5">
+                  <Link
+                    href="/login"
+                    className="rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/forgot-password"
+                    className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-navy/40"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              error && (
+                <p
+                  role="alert"
+                  className="text-[13.5px] font-semibold text-brand"
+                >
+                  {error}
+                </p>
+              )
             )}
             <button
               type="submit"

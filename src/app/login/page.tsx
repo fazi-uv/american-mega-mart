@@ -81,6 +81,14 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               className={`mt-1.5 ${inputCls}`}
             />
+            <p className="mt-2 text-right text-sm">
+              <Link
+                href="/forgot-password"
+                className="font-semibold text-navy underline"
+              >
+                Forgot password?
+              </Link>
+            </p>
           </div>
           {error && (
             <p role="alert" className="text-[13.5px] font-semibold text-brand">

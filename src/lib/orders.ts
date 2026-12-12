@@ -48,3 +48,26 @@ export function generateOrderNumber(): string {
 export function formatMoney(n: number): string {
   return `$${n.toFixed(2)}`;
 }
+
+/**
+ * Order status values stored in public.orders.status. The store moves an
+ * order through Placed → Processing → Shipped → Delivered; Cancelled is
+ * the terminal state when an order is called off.
+ */
+export const ORDER_STATUS_STEPS = [
+  "placed",
+  "processing",
+  "shipped",
+  "delivered",
+] as const;
+
+/**
+ * Display label for a stored status value. Unknown values are shown
+ * as-is (capitalized) — never replaced with an invented status.
+ * A missing status means the order was placed (the DB default).
+ */
+export function formatOrderStatus(status: string | null | undefined): string {
+  const s = (status ?? "").trim().toLowerCase();
+  if (!s) return "Placed";
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

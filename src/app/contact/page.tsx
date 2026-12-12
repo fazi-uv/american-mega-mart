@@ -1,0 +1,76 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import PolicyPage, { PolicySection } from "@/components/PolicyPage";
+import { SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Contact Us — American Mega Mart",
+  description:
+    "Contact American Mega Mart by email — orders, refunds, delivery and complaints.",
+  alternates: { canonical: `${SITE_URL}/contact` },
+};
+
+export default function ContactPage() {
+  return (
+    <PolicyPage
+      title="Contact Us"
+      intro="We are happy to help with orders, delivery, refunds, or anything else about the store. Email is the fastest way to reach us."
+    >
+      <PolicySection heading="Email us">
+        <p>
+          <b>Email:</b>{" "}
+          <a
+            href="mailto:orders@americanmegamart.com"
+            className="font-semibold text-navy underline"
+          >
+            orders@americanmegamart.com
+          </a>
+        </p>
+        <p>
+          Please include your order number if your message is about an
+          order — it helps us find it quickly.
+        </p>
+      </PolicySection>
+
+      <PolicySection heading="Our address">
+        <p>
+          American Mega Mart
+          <br />
+          New Bond St, Columbus, OH 43219
+          <br />
+          United States
+        </p>
+      </PolicySection>
+
+      <PolicySection heading="Complaints">
+        <p>
+          If something has gone wrong, tell us and we will put it right.
+          To make a complaint, email{" "}
+          <a
+            href="mailto:orders@americanmegamart.com?subject=Complaint"
+            className="font-semibold text-navy underline"
+          >
+            orders@americanmegamart.com
+          </a>{" "}
+          with “Complaint” in the subject line, your order number if you
+          have one, and what happened. We aim to resolve every complaint
+          within <b>[TO CONFIRM]</b> business days and will reply to you
+          by email. If you are not happy with the answer, reply to the
+          same email thread and we will look at it again.
+        </p>
+      </PolicySection>
+
+      <PolicySection heading="Other pages that may help">
+        <p>
+          <Link href="/help" className="font-semibold text-navy underline">Help centre</Link> — answers to common questions, with a chatbot.
+          <br />
+          <Link href="/shipping" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> — delivery and cancelling an order.
+          <br />
+          <Link href="/refund" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> — refunds and returns.
+          <br />
+          <Link href="/account/orders" className="font-semibold text-navy underline">My Orders</Link> — follow your orders from your account.
+        </p>
+      </PolicySection>
+    </PolicyPage>
+  );
+}
