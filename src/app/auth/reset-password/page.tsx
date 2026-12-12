@@ -204,7 +204,7 @@ export default function ResetPasswordPage() {
                 disabled={busy}
                 className="min-h-[48px] w-full rounded-full bg-amber text-[15px] font-bold text-[#231a00] transition hover:brightness-95 disabled:opacity-60"
               >
-                {busy ? "Saving…" : "Set New Password"}
+                {busy ? "Updating…" : "Update Password"}
               </button>
             </form>
           </>
