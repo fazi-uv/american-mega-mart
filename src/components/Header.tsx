@@ -73,8 +73,8 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-white shadow-[0_2px_14px_rgba(0,0,0,0.25)]">
-      {/* Red topbar */}
-      <div className="bg-brand text-[13.5px] font-semibold">
+      {/* Red topbar — desktop only; Amazon mobile starts with the dark header */}
+      <div className="hidden bg-brand text-[13.5px] font-semibold md:block">
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-3 px-4 py-1.5">
           <span className="whitespace-nowrap">
             🚚 FREE delivery on orders over $35
@@ -83,8 +83,8 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main bar: logo, deliver-to, search, account, cart */}
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-[18px] gap-y-2 px-4 py-3.5">
+      {/* Main bar: logo, account + cart icons, search (full-width row on phones) */}
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-[12px] gap-y-2 px-4 py-2.5 md:gap-x-[18px] md:py-3.5">
         <Link href="/" className="shrink-0 leading-[0.95]" aria-label="American Mega Mart home">
           <span className="block font-display text-[15px] font-bold tracking-[0.28em] text-[#8fc3f0]">
             AMERICAN
@@ -124,24 +124,32 @@ export default function Header() {
         </form>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
+          {/* Account: icon only on phones (Amazon-style), icon + text on desktop */}
           <Link
             href="#"
             title="My Account — coming soon"
-            className="hidden min-h-[44px] items-center gap-[7px] rounded-[10px] border border-white/35 px-[14px] py-2 text-sm font-semibold text-white md:flex"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center gap-[7px] rounded-[10px] border border-white/35 px-[10px] py-2 text-sm font-semibold text-white md:min-h-[44px] md:px-[14px]"
           >
-            👤 Account
+            👤 <span className="hidden md:inline">Account</span>
           </Link>
+          {/* Cart: icon + count on phones, full "Cart" button on desktop */}
           <Link
             href="/cart"
-            className="flex min-h-[44px] items-center gap-[7px] rounded-[10px] border border-white bg-white px-[14px] py-2 text-sm font-semibold text-navy"
+            className="flex min-h-[40px] items-center gap-[7px] rounded-[10px] border border-white bg-white px-[10px] py-2 text-sm font-semibold text-navy md:min-h-[44px] md:px-[14px]"
             aria-label={`Cart, ${count} items`}
           >
-            🛒 Cart
+            🛒 <span className="hidden md:inline">Cart</span>
             <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-brand px-1.5 text-[12.5px] font-bold text-white">
               {count}
             </span>
           </Link>
         </div>
+      </div>
+
+      {/* Deliver-to strip (phones only, Amazon-style, right under search) */}
+      <div className="flex items-center gap-1.5 bg-navy-2 px-4 py-[7px] text-[13.5px] md:hidden">
+        <span className="text-[#b9cee2]">📍 Deliver to</span>
+        <b className="font-semibold text-white">New York 10001</b>
       </div>
 
       {/* Category nav */}
