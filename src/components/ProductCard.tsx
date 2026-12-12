@@ -68,30 +68,32 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         <p
-          className="text-sm tracking-[1px] text-amber"
+          className="flex flex-wrap items-center gap-x-1 text-sm tracking-[1px] text-amber"
           aria-label={`Rated ${product.rating} out of 5`}
         >
-          {"★".repeat(Math.round(product.rating))}
-          {"☆".repeat(5 - Math.round(product.rating))}
-          <span className="ml-1 text-[13px] tracking-normal text-muted">
+          <span className="whitespace-nowrap">
+            {"★".repeat(Math.round(product.rating))}
+            {"☆".repeat(5 - Math.round(product.rating))}
+          </span>
+          <span className="whitespace-nowrap text-[13px] tracking-normal text-muted">
             {product.rating.toFixed(1)} ({product.reviews})
           </span>
         </p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
-          <span className="font-display text-[26px] font-bold leading-none">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pt-1.5">
+          <span className="font-display text-[22px] font-bold leading-none sm:text-[26px]">
             {formatPrice(product.price)}
           </span>
           {inCart === 0 ? (
             <button
               type="button"
               onClick={() => add(product)}
-              className="min-h-[42px] rounded-full bg-brand px-[18px] py-2.5 text-[14.5px] font-bold text-white transition hover:bg-brand-dark"
+              className="min-h-[38px] w-full whitespace-nowrap rounded-full bg-brand px-[18px] py-2 text-[14px] font-bold text-white transition hover:bg-brand-dark sm:min-h-[42px] sm:w-auto sm:py-2.5 sm:text-[14.5px]"
               aria-label={`Add ${product.name} to cart`}
             >
               Add +
             </button>
           ) : (
-            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#eef1f4] p-[3px]">
+            <span className="inline-flex w-full items-center justify-center gap-0.5 rounded-full bg-[#eef1f4] p-[3px] sm:w-auto">
               <button
                 type="button"
                 onClick={() => setQty(product.slug, inCart - 1)}

@@ -202,7 +202,8 @@ export default function HomePage() {
                     {cat}
                   </b>
                   <span className="text-[13.5px] text-[#d9e7f3]">
-                    {CATEGORY_SUBTITLE[cat]} · {count} products
+                    {CATEGORY_SUBTITLE[cat]} · {count}{" "}
+                    {count === 1 ? "product" : "products"}
                   </span>
                 </span>
               </Link>
