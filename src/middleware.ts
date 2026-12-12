@@ -40,7 +40,21 @@ export async function middleware(request: NextRequest) {
   );
 
   // Refreshes the session when needed; safe to call on every request.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // /admin is the store owner only — everyone else goes to /login.
+  // (The admin layout re-checks this as a second layer.)
+  const adminEmail = (
+    process.env.ADMIN_EMAIL ?? "Rajputfaraz086@gmail.com"
+  ).toLowerCase();
+  if (
+    request.nextUrl.pathname.startsWith("/admin") &&
+    (!user || user.email?.toLowerCase() !== adminEmail)
+  ) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
 
   return supabaseResponse;
 }

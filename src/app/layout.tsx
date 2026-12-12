@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileNav from "@/components/MobileNav";
-import BuyingLockedToast from "@/components/BuyingLockedToast";
+import StoreChrome from "@/components/StoreChrome";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -64,13 +61,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${barlow.variable} ${barlowCondensed.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-page pb-[76px] text-ink md:pb-0">
+      <body className="h-full bg-page text-ink antialiased">
         <CartProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <MobileNav />
-          <BuyingLockedToast />
+          <StoreChrome>{children}</StoreChrome>
         </CartProvider>
       </body>
     </html>
