@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart";
 import { CATEGORIES } from "@/lib/products";
 import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
 import SearchSuggestions, { buildSuggestions } from "./SearchSuggestions";
+import AccountMenu from "./AccountMenu";
 import {
   DEFAULT_LOCATION,
   formatLocation,
@@ -329,14 +330,8 @@ export default function Header() {
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
-          {/* Account: icon only on phones (Amazon-style), icon + text on desktop */}
-          <Link
-            href="/account"
-            title="My Account"
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center gap-[7px] rounded-[10px] border border-white/35 px-[10px] py-2 text-sm font-semibold text-white md:min-h-[44px] md:px-[14px]"
-          >
-            👤 <span className="hidden md:inline">Account</span>
-          </Link>
+          {/* Account: dropdown menu (icon only on phones, icon + text on desktop) */}
+          <AccountMenu />
           {/* Cart: icon + count on phones, full "Cart" button on desktop */}
           <Link
             href="/cart"
