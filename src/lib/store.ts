@@ -1,12 +1,15 @@
 /**
  * Store buying state.
  *
- * ORDERS_PAUSED = true locks buying while the store stays open for
- * browsing: Add to Cart is disabled everywhere, checkout is locked,
- * and /api/orders rejects new orders. Search, categories, product
- * pages, Deliver-to and the cart itself keep working.
+ * ORDERS_PAUSED = true locks CHECKOUT only: the cart's "Proceed to
+ * Checkout" button and the checkout page's "Place Order" are locked,
+ * and /api/orders rejects new orders. Adding products to the cart stays
+ * OPEN — no lock on Add to Cart anywhere (homepage, Shop, product page).
+ * Search, categories, product pages, Deliver-to and the cart itself keep
+ * working.
  *
- * Flip to false to re-open buying. One flag — every buy surface reads it.
+ * Flip to false to re-open checkout. One flag — every checkout surface
+ * reads it.
  */
 export const ORDERS_PAUSED = true;
 
