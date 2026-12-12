@@ -61,17 +61,20 @@ export default function Footer() {
               Help
             </h4>
             <nav aria-label="Help links" className="mt-2">
-              {["Delivery Info", "Returns", "Track Order", "Contact Us"].map(
-                (label) => (
-                  <Link
-                    key={label}
-                    href="#"
-                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
-                  >
-                    {label}
-                  </Link>
-                ),
-              )}
+              {[
+                { label: "Delivery Info", href: "/help#delivery" },
+                { label: "Returns", href: "/help#returns" },
+                { label: "Track Order", href: "/help#orders" },
+                { label: "Contact Us", href: "/help#contact" },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                >
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
           <div>

@@ -1,0 +1,69 @@
+import Link from "next/link";
+import HelpChat from "@/components/HelpChat";
+import { CONTACT_EMAIL, FAQ_ITEMS } from "@/lib/help-bot";
+
+/**
+ * Help Centre — FAQ + rule-based chatbot (free, no API).
+ * The chatbot answers only from the store's own facts; anything else
+ * it sends to orders@americanmegamart.com.
+ */
+export default function HelpPage() {
+  return (
+    <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <h1 className="font-display text-[32px] font-bold uppercase leading-tight sm:text-[40px]">
+        Help Centre
+      </h1>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
+        Ask the chatbot below — it answers instantly about delivery, EBT,
+        products, checkout, and your delivery location. Or browse the
+        frequently asked questions.
+      </p>
+
+      <div className="mt-6 max-w-2xl">
+        <HelpChat />
+      </div>
+
+      <h2 className="mt-10 font-display text-[24px] font-bold uppercase">
+        Frequently asked questions
+      </h2>
+      <div className="mt-4 max-w-2xl space-y-3">
+        {FAQ_ITEMS.map((f) => (
+          <details
+            key={f.id}
+            id={f.id}
+            className="scroll-mt-28 rounded-2xl border border-line bg-white px-5 py-4 shadow-sm"
+          >
+            <summary className="cursor-pointer text-[15.5px] font-bold leading-snug">
+              {f.q}
+            </summary>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+              {f.a}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <div className="mt-10 max-w-2xl rounded-2xl bg-navy p-6 text-white sm:p-7">
+        <h2 className="font-display text-[22px] font-bold uppercase">
+          Still need help?
+        </h2>
+        <p className="mt-2 text-[15px] leading-relaxed text-white/80">
+          Email us and we will get back to you — for orders, delivery,
+          products, or anything else about the store.
+        </p>
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="mt-4 inline-block rounded-full bg-amber px-6 py-3 text-sm font-bold text-[#231a00] transition hover:brightness-95"
+        >
+          {CONTACT_EMAIL}
+        </a>
+        <p className="mt-4 text-[13.5px] text-white/60">
+          Or keep browsing —{" "}
+          <Link href="/shop" className="font-bold text-white underline">
+            Shop all 78 products
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
