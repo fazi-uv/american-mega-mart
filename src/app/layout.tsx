@@ -55,6 +55,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   robots: {
     index: true,
     follow: true,

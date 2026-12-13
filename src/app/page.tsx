@@ -6,10 +6,6 @@ import {
   PRODUCTS,
   formatPrice,
 } from "@/lib/products";
-import {
-  CATEGORY_IMAGE,
-  CATEGORY_SUBTITLE,
-} from "@/lib/images";
 import { SITE_URL, siteJsonLd } from "@/lib/seo";
 import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
@@ -164,72 +160,6 @@ export default function HomePage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section aria-labelledby="categories-heading" className="mt-[38px]">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3.5">
-          <div>
-            <h2
-              id="categories-heading"
-              className="font-display text-[32px] uppercase leading-none"
-            >
-              Shop by Category
-            </h2>
-            <p className="mt-1 text-[15px] text-muted">
-              Sirf grocery nahi — {CATEGORIES.length} categories. Kisi par bhi
-              click karo, shop page par products filter ho jayenge
-            </p>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
-          {CATEGORIES.map((cat) => {
-            const count = PRODUCTS.filter((p) => p.category === cat).length;
-            return (
-              <Link
-                key={cat}
-                href={`/shop?category=${encodeURIComponent(cat)}`}
-                className="group relative block min-h-[132px] overflow-hidden rounded-[14px] text-left text-white"
-              >
-                <Image
-                  src={CATEGORY_IMAGE[cat]}
-                  alt={`${cat} — ${CATEGORY_SUBTITLE[cat]}`}
-                  fill
-                  sizes="(max-width: 760px) 50vw, (max-width: 1020px) 33vw, 25vw"
-                  className="object-cover transition group-hover:scale-[1.03]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,22,38,0.05),rgba(8,22,38,0.78))]"
-                />
-                <span className="absolute bottom-[13px] left-4 z-[2]">
-                  <b className="block font-display text-[23px] uppercase leading-none">
-                    {cat}
-                  </b>
-                  <span className="text-[13.5px] text-[#d9e7f3]">
-                    {CATEGORY_SUBTITLE[cat]} · {count}{" "}
-                    {count === 1 ? "product" : "products"}
-                  </span>
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-        <div className="mt-3.5 flex flex-wrap items-center gap-3 rounded-[14px] border border-line bg-leaf-bg px-[18px] py-[14px] text-[15px]">
-          <span>💳</span>
-          <span>
-            <b className="text-leaf">EBT-eligible grocery items</b> —
-            khane-peene ki eligible cheezon par product cards par{" "}
-            <b className="text-leaf">EBT</b> tag lagega. EBT acceptance asal
-            store ke launch par confirm hoga.{" "}
-            <Link
-              href="/shop?category=EBT-Eligible"
-              className="font-bold text-leaf underline underline-offset-2"
-            >
-              See EBT items →
-            </Link>
-          </span>
         </div>
       </section>
 
