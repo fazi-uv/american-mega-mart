@@ -36,7 +36,7 @@ export const CATEGORY_SUBTITLE: Record<Category, string> = {
   "Personal Care": "Shampoo, soap & care",
   "Baby & Kids": "Diapers, care & toys",
   Electronics: "Earbuds, gadgets & more",
-  Fashion: "Kapde — men & women",
+  Fashion: "Clothing for men & women",
   Beauty: "Skincare & makeup",
   "Home & Living": "Decor & essentials",
   Sports: "Fitness & outdoor",

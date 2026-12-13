@@ -11,10 +11,40 @@ import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 
 export const metadata: Metadata = {
-  title: "American Mega Mart — Groceries, Electronics, Fashion & More",
+  title: "American Mega Mart — Online Grocery Store USA | Groceries, Electronics, Fashion & More",
   description:
-    "Shop groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more at American Mega Mart. Free delivery across the USA on orders over $35.",
+    "American Mega Mart is your online general store in the USA. Shop groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books and perfumes online, with free delivery across the USA on orders over $35.",
+  keywords: [
+    "online grocery store USA",
+    "buy groceries online USA",
+    "American Mega Mart",
+    "general store online",
+    "groceries delivered",
+    "pet food online",
+    "electronics online store USA",
+    "fashion and beauty online",
+    "household essentials delivered",
+    "free delivery groceries",
+  ],
   alternates: { canonical: `${SITE_URL}/` },
+  openGraph: {
+    title: "American Mega Mart — Online Grocery Store USA",
+    description:
+      "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — delivered across the USA. Free delivery on orders over $35.",
+    url: `${SITE_URL}/`,
+    siteName: "American Mega Mart",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: `${SITE_URL}/assets/hero.jpg`, alt: "Fresh groceries at American Mega Mart, online store USA" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "American Mega Mart — Online Grocery Store USA",
+    description:
+      "Shop groceries and everyday essentials online in the USA. Free delivery on orders over $35.",
+    images: [`${SITE_URL}/assets/hero.jpg`],
+  },
+  robots: { index: true, follow: true },
 };
 
 const FEATURED_SLUGS = [
@@ -36,36 +66,36 @@ const PERKS = [
   },
   {
     icon: "🛍️",
-    title: "16 categories, ek store",
-    text: "Grocery, fashion, beauty, electronics — sab kuch",
+    title: "16 categories, one store",
+    text: "Groceries, fashion, beauty and electronics — everything in one place",
   },
   {
     icon: "🔒",
     title: "Secure checkout",
-    text: "Card payment SafePay se lagegi",
+    text: "Secure card payments powered by SafePay",
   },
   {
     icon: "💳",
     title: "EBT-eligible items",
-    text: "Grocery items par EBT tag — acceptance launch par confirm hoga",
+    text: "Look for the EBT tag on eligible grocery items",
   },
 ];
 
 const STEPS = [
   {
     n: "1",
-    title: "🛒 Cart mein daalo",
-    text: "Customer products chun kar cart mein add karta hai. $35+ par free delivery.",
+    title: "🛒 Add to cart",
+    text: "Pick your groceries and everyday essentials and add them to your cart. Free delivery on orders over $35.",
   },
   {
     n: "2",
-    title: "💳 Card se payment",
-    text: "Checkout par card payment SafePay se lagegi — USA customers ke liye secure aur fast.",
+    title: "💳 Pay by card",
+    text: "Check out securely with card payment powered by SafePay — fast and secure for shoppers across the USA.",
   },
   {
     n: "3",
-    title: "🚚 Darwaze par delivery",
-    text: "Delivery ka final model (khud delivery ya partner) abhi decide hona hai — ye step usi proposed flow ko dikhata hai.",
+    title: "🚚 Delivered to your door",
+    text: "Your order is delivered straight to your door, anywhere in the USA.",
   },
 ];
 
@@ -93,9 +123,10 @@ export default function HomePage() {
               <span className="text-amber">One Mega Mart.</span>
             </h1>
             <p className="max-w-[44ch] text-[17px] text-[#c9dcee]">
-              Khana-peena, pet food, perfumes, kapde, beauty, electronics aur
-              ghar ka saaman — har type ki cheez ek hi store mein, sahi daam
-              par, seedha tumhare darwaze par.
+              Shop groceries, food and drinks, pet food, fashion, beauty,
+              electronics and home essentials online — everything your family
+              needs in one American store, at honest prices, delivered to
+              your door.
             </p>
             <div className="mt-1 flex flex-wrap gap-2.5">
               <Link
@@ -178,7 +209,7 @@ export default function HomePage() {
               🔥 Deals of the Week
             </h2>
             <p className="mt-1 text-[15px] text-[#b9cee2]">
-              Har Monday naye deals — fresh picks har hafte
+              New deals every Monday — fresh picks every week
             </p>
           </div>
           <Countdown />
@@ -224,10 +255,10 @@ export default function HomePage() {
               id="how-heading"
               className="font-display text-[32px] uppercase leading-none"
             >
-              Order kaise hoga?
+              How ordering works
             </h2>
             <p className="mt-1 text-[15px] text-muted">
-              Customer ke liye sirf 3 steps
+              Just 3 easy steps for every customer
             </p>
           </div>
         </div>

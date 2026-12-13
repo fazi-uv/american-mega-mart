@@ -299,7 +299,7 @@ export default function Header() {
             <input
               id="header-search"
               type="search"
-              placeholder="Search milk, perfumes, pet food, kapde, electronics…"
+              placeholder="Search milk, perfumes, pet food, fashion, electronics…"
               aria-label="Search products"
               autoComplete="off"
               value={searchQuery}

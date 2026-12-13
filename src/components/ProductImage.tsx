@@ -10,10 +10,12 @@ export default function ProductImage({
   product,
   size = "md",
   className = "",
+  priority = false,
 }: {
   product: Product;
   size?: "sm" | "md" | "lg";
   className?: string;
+  priority?: boolean;
 }) {
   const src = productImage(product);
 
@@ -48,7 +50,9 @@ export default function ProductImage({
       alt={product.name}
       width={800}
       height={600}
-      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
+      priority={priority}
+      loading={priority ? "eager" : "lazy"}
       className={`aspect-[4/3] h-full w-full object-cover ${className}`}
     />
   );

@@ -23,8 +23,9 @@ export default function Footer() {
               American Mega Mart
             </h4>
             <p className="mt-2 text-[14.5px] leading-[1.55]">
-              USA ke liye online mega mart — groceries, fashion, beauty,
-              electronics aur roz-marra ki har cheez. Sahi daam, tez delivery.
+              Your online mega mart for the USA — groceries, fashion, beauty,
+              electronics and everyday essentials for your home. Honest
+              prices and fast delivery across America.
             </p>
             <p className="mt-3 text-[14.5px] font-bold text-white">
               americanmegamart.com

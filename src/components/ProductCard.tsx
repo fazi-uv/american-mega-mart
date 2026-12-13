@@ -12,7 +12,7 @@ function badgeClass(badge: NonNullable<Product["badge"]>): string {
   return "bg-amber text-[#231a00]";
 }
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const { add, setQty, lines } = useCart();
   const [liked, setLiked] = useState(false);
 
@@ -27,7 +27,7 @@ export default function ProductCard({ product }: { product: Product }) {
           aria-label={`View ${product.name}`}
           className="block h-full w-full"
         >
-          <ProductImage product={product} />
+          <ProductImage product={product} priority={priority} />
         </Link>
         {product.badge && (
           <span

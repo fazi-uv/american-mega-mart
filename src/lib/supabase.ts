@@ -104,11 +104,21 @@ export async function fetchProductsFromSupabase(): Promise<Product[]> {
  * falls back to the local starter catalog (./products) when Supabase is
  * not configured or a fetch fails, so the site always builds and runs.
  */
+let catalogCache: { at: number; products: Product[] } | null = null;
+const CATALOG_TTL_MS = 60_000;
+
 export async function getProducts(): Promise<Product[]> {
   if (!isSupabaseConfigured()) return PRODUCTS;
+  // Category clicks used to re-fetch the whole catalog from Supabase on
+  // every navigation. Reuse it for a minute on a warm server instance.
+  if (catalogCache && Date.now() - catalogCache.at < CATALOG_TTL_MS) {
+    return catalogCache.products;
+  }
   try {
     const products = await fetchProductsFromSupabase();
-    return products.length > 0 ? products : PRODUCTS;
+    const result = products.length > 0 ? products : PRODUCTS;
+    catalogCache = { at: Date.now(), products: result };
+    return result;
   } catch (err) {
     console.error(
       "[supabase] Failed to fetch products, using local catalog:",

@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://americanmegamart.com"),
+  metadataBase: new URL("https://www.americanmegamart.com"),
   title: {
     default: "American Mega Mart — Groceries, Electronics, Fashion & More",
     template: "%s | American Mega Mart",
@@ -31,22 +31,33 @@ export const metadata: Metadata = {
     "American Mega Mart is your neighborhood general store online — groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more, delivered across the USA. Free delivery on orders over $35.",
   keywords: [
     "American Mega Mart",
-    "grocery store USA",
-    "online mart",
-    "groceries delivery",
-    "daily essentials",
-    "electronics",
-    "pet food",
-    "fashion",
-    "beauty",
-    "books",
+    "online grocery store USA",
+    "buy groceries online",
+    "grocery delivery USA",
+    "general store online USA",
+    "daily essentials delivered",
+    "electronics online store",
+    "pet food delivery",
+    "fashion online USA",
+    "beauty products online",
+    "household essentials",
+    "free delivery over $35",
   ],
+  alternates: { canonical: "https://www.americanmegamart.com/" },
+  twitter: {
+    card: "summary_large_image",
+    title: "American Mega Mart — Groceries, Electronics, Fashion & More",
+    description:
+      "Shop groceries and everyday essentials online in the USA. Free delivery on orders over $35.",
+    images: ["https://www.americanmegamart.com/assets/hero.jpg"],
+  },
   openGraph: {
     title: "American Mega Mart — Groceries, Electronics, Fashion & More",
     description:
       "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — delivered across the USA.",
     url: "https://www.americanmegamart.com",
     siteName: "American Mega Mart",
+    locale: "en_US",
     type: "website",
     images: [
       {
