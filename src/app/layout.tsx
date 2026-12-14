@@ -82,6 +82,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${barlow.variable} ${barlowCondensed.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3347166811905520" crossOrigin="anonymous"></script>
+      </head>
       <body className="h-full bg-page text-ink antialiased">
         <CartProvider>
           <StoreChrome>{children}</StoreChrome>
