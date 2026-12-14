@@ -84,10 +84,11 @@ export default function Footer() {
             </h4>
             <nav aria-label="Company links" className="mt-2">
               {[
+                { label: "About Us", href: "/about" },
                 { label: "Terms & Conditions", href: "/terms" },
-                { label: "Privacy Policy", href: "/privacy" },
-                { label: "Refund & Returns", href: "/refund" },
-                { label: "Shipping & Cancellation", href: "/shipping" },
+                { label: "Privacy Policy", href: "/privacy-policy" },
+                { label: "Refund & Returns", href: "/refund-policy" },
+                { label: "Shipping & Cancellation", href: "/shipping-policy" },
                 { label: "Contact Us", href: "/contact" },
               ].map(({ label, href }) => (
                 <Link
