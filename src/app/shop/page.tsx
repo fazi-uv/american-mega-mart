@@ -141,6 +141,8 @@ async function ShopResults({
             alt="Fresh bananas"
             width={800}
             height={600}
+            sizes="(max-width: 640px) calc(100vw - 32px), 384px"
+            loading="lazy"
             className="mx-auto aspect-[4/3] w-full max-w-sm rounded-2xl object-cover"
           />
           <p className="mt-5 text-lg font-bold text-ink">
@@ -158,8 +160,8 @@ async function ShopResults({
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
-          {results.map((product, i) => (
-            <ProductCard key={product.slug} product={product} priority={i < 4} />
+          {results.map((product) => (
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
       )}
