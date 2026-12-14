@@ -44,10 +44,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     },
     ...[
+      "/about",
       "/terms",
-      "/privacy",
-      "/refund",
-      "/shipping",
+      "/privacy-policy",
+      "/refund-policy",
+      "/shipping-policy",
       "/contact",
     ].map((path) => ({
       url: `${SITE_URL}${path}`,
