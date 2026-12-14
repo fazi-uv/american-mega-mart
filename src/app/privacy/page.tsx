@@ -74,6 +74,18 @@ export default function PrivacyPage() {
         </p>
       </PolicySection>
 
+      <PolicySection heading="Advertising and Google AdSense">
+        <p>
+          We may show ads served by Google AdSense. Google and its
+          partners use cookies, including the DoubleClick cookie, to serve
+          ads based on your visits to this and other websites. You can opt
+          out of personalised advertising in your Google Ads Settings, and
+          you can learn how Google uses data from sites that use its
+          services on Google&apos;s partner-sites policy page. We do not
+          give Google your name, email address, or order details.
+        </p>
+      </PolicySection>
+
       <PolicySection heading="How long we keep it">
         <p>
           We keep order records for as long as we need them to fulfil
