@@ -21,6 +21,8 @@ export default function CartClient() {
           alt="Fresh avocados"
           width={800}
           height={600}
+          sizes="(max-width: 640px) calc(100vw - 32px), 384px"
+          loading="lazy"
           className="mx-auto aspect-[4/3] w-full max-w-sm rounded-2xl object-cover"
         />
         <p className="mt-5 text-lg font-bold text-ink">Your cart is empty</p>
