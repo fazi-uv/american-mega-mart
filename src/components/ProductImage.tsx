@@ -26,6 +26,8 @@ export default function ProductImage({
         alt={product.name}
         width={224}
         height={224}
+        sizes="112px"
+        loading="lazy"
         className={`aspect-square w-full rounded-[10px] object-cover ${className}`}
       />
     );
@@ -39,6 +41,7 @@ export default function ProductImage({
         width={1000}
         height={750}
         sizes="(max-width: 768px) 100vw, 50vw"
+        loading="lazy"
         className={`aspect-[4/3] w-full rounded-2xl object-cover ${className}`}
       />
     );
