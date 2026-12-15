@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    remotePatterns: [{ protocol: "https", hostname: "i5.walmartimages.com" }],
   },
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/favicon.svg" }];

@@ -76,6 +76,7 @@ function rowToProduct(row: DbProductRow): Product | null {
     unit: row.unit,
     description: row.description,
     badge: row.badge ?? undefined,
+    image: row.image_url ?? undefined,
     rating: Number(row.rating),
     reviews: row.reviews,
     inStock: row.in_stock,
@@ -116,7 +117,14 @@ export async function getProducts(): Promise<Product[]> {
   }
   try {
     const products = await fetchProductsFromSupabase();
-    const result = products.length > 0 ? products : PRODUCTS;
+    // Merge in local-only products (e.g. newly listed Christmas items not
+    // yet in Supabase) so shop + sitemap always match the product pages.
+    const dbSlugs = new Set(products.map((p) => p.slug));
+    const merged = [
+      ...products,
+      ...PRODUCTS.filter((p) => !dbSlugs.has(p.slug)),
+    ];
+    const result = products.length > 0 ? merged : PRODUCTS;
     catalogCache = { at: Date.now(), products: result };
     return result;
   } catch (err) {

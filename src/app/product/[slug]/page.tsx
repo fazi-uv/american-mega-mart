@@ -10,7 +10,7 @@ import {
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "./ProductActions";
-import { SITE_URL, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { productImage } from "@/lib/images";
 
 export function generateStaticParams() {
@@ -43,7 +43,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: `${SITE_URL}${productImage(product)}`,
+          url: absoluteUrl(productImage(product)),
           alt: `${product.name} (${product.unit})`,
         },
       ],
@@ -52,7 +52,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${product.name} | American Mega Mart`,
       description,
-      images: [`${SITE_URL}${productImage(product)}`],
+      images: [absoluteUrl(productImage(product))],
     },
   };
 }
@@ -129,11 +129,16 @@ export default async function ProductPage({
             {product.name}
           </h1>
           <p className="mt-2 text-sm text-muted">
-            {product.unit} ·{" "}
-            <span className="text-amber" aria-label={`Rated ${product.rating} out of 5`}>
-              {"★".repeat(Math.round(product.rating))} {product.rating.toFixed(1)}
-            </span>{" "}
-            ({product.reviews} reviews)
+            {product.unit}
+            {product.reviews > 0 && (
+              <>
+                {" "}·{" "}
+                <span className="text-amber" aria-label={`Rated ${product.rating} out of 5`}>
+                  {"★".repeat(Math.round(product.rating))} {product.rating.toFixed(1)}
+                </span>{" "}
+                ({product.reviews} reviews)
+              </>
+            )}
           </p>
           <p className="mt-4 font-display text-4xl font-bold text-ink">
             {formatPrice(product.price)}

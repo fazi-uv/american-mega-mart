@@ -80,6 +80,7 @@ export default function ProductCard({
             EBT Eligible
           </span>
         )}
+        {product.reviews > 0 && (
         <p
           className="flex flex-wrap items-center gap-x-1 text-sm tracking-[1px] text-amber"
           aria-label={`Rated ${product.rating} out of 5`}
@@ -92,6 +93,7 @@ export default function ProductCard({
             {product.rating.toFixed(1)} ({product.reviews})
           </span>
         </p>
+        )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pt-1.5">
           <span className="font-display text-[22px] font-bold leading-none sm:text-[26px]">
             {formatPrice(product.price)}

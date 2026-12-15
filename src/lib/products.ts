@@ -44,6 +44,8 @@ export interface Product {
   unit: string;
   description: string;
   badge?: "Best Seller" | "New" | "Sale";
+  /** Optional real product photo in public/ (else category/keyword art). */
+  image?: string;
   rating: number;
   reviews: number;
   inStock: boolean;
@@ -1047,6 +1049,148 @@ export const PRODUCTS: Product[] = [
       "Fluffy pancakes wrapped around savory sausage on a stick. Microwave-ready in a minute — breakfast on the go.",
     rating: 4.6,
     reviews: 187,
+    inStock: true,
+  },
+  // Home & Living — Christmas (holiday decor)
+  {
+    slug: "christmas-ball-ornaments-30pcs",
+    name: "Garvee 30-Piece Christmas Ball Ornaments",
+    category: "Home & Living",
+    price: 14.99,
+    unit: "30 pc set",
+    description:
+      "A 30-piece set of shatterproof Christmas ball ornaments for decorating your tree at home, at a party, or for any holiday gathering.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Garvee-30pcs-Christmas-Ball-Ornaments-Shatterproof-Christmas-Tree-Decorations-Xmas-Tree-Hanging-Ball-Set-for-Party-Holiday_94474d49-4364-4fbd-86b7-a2c27509b08a.b2bff65b5273011c450a6676276076fe.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "christmas-wooden-ornaments-24pcs",
+    name: "Ayieyill 24-Piece Christmas Wooden Ornaments",
+    category: "Home & Living",
+    price: 7.97,
+    unit: "24 pc set",
+    description:
+      "Twenty-four wooden hanging ornaments with a warm, rustic look — an easy way to dress up your Christmas tree or holiday party decor.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Ayieyill-24-Pieces-Christmas-Wooden-Ornaments-Christmas-Tree-Ornaments-Wood-Hanging-Decor-for-Christmas-Tree-Decoration-Party-Supplies_3af5988b-bba9-4d1d-a5f0-51d5beed1a64.3e868db4cf6861cdfd87d9f84b478ec1.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "christmas-prelit-snowman-35ft",
+    name: "DR.Planzen 3.5 ft Pre-Lit Christmas Snowman",
+    category: "Home & Living",
+    price: 32.99,
+    unit: "3.5 ft decoration",
+    description:
+      "A 3.5-foot lighted fabric snowman wearing a top hat and red scarf, made for indoor or outdoor holiday decorating.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/DR-Planzen-3-5FT-Pre-Lit-Christmas-Snowman-Decoration-Lighted-Fabric-Snowman-with-Top-Hat-Red-Scarf-Indoor-Outdoor-Holiday-Home-Decor_070728b4-0440-46e9-aa1c-92bbd53ed729.7b29dd4ee470f36c5859c7e153fcf728.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "christmas-ornaments-44pcs-60mm",
+    name: "44-Piece Christmas Tree Ornaments, 60 mm Ball Set",
+    category: "Home & Living",
+    price: 11.97,
+    unit: "44 pc set",
+    description:
+      "Forty-four 60 mm Christmas ball ornaments in a classic holiday color mix, ready to hang on your tree, wreath, or garland.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/44Pcs-Christmas-Tree-Ornaments-2-36-60mm-Christmas-Ball-Ornaments-Set-for-Xmas-Tree-Holiday-Party-Wedding-Home-Decorations-Red-White_177b7dbe-54b7-49e9-b344-eeecae08dd2e.7c928a96ee4f5e0759eb19bf097c1bb0.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "christmas-gingerbread-ornaments-14pcs",
+    name: "Ayieyill 14-Piece Gingerbread Christmas Ornaments",
+    category: "Home & Living",
+    price: 11.99,
+    unit: "14 pc set",
+    description:
+      "Fourteen gingerbread-style Christmas tree ornaments that add a cozy, classic touch to your holiday decorating.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Ayieyill-14Pcs-Christmas-Ornaments-Gingerbread-Christmas-Tree-Decorations-Holiday-Decor-Classic_56a5513f-8b12-416e-ae06-e921922c90ce.c58a99609ab8dc6b71ee2504425dbdda.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  // Home & Living — Starbucks Christmas cups & tumblers
+  {
+    slug: "starbucks-holiday-reusable-cold-cups-5-pack-24oz",
+    name: "Limited Edition Holiday Starbucks Reusable Cold Cups, 5 Pack",
+    category: "Home & Living",
+    price: 25.98,
+    unit: "5 pack, 24 oz tumblers",
+    description:
+      "A limited-edition holiday set of five reusable Starbucks cold cups in 24 oz tumbler size, each with a lid and straw — made for iced coffee, cold brew, and festive drinks at home.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Limited-Edition-Holiday-2019-Starbucks-Reusable-Cold-Cups-With-Lids-Straws-5-Pack-24-Ounces-Tumbler_d972b35d-ff48-4606-8d46-a2c317aa5639.3c3d8a676e77a37330f09d1a06de3cbe.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "pink-starbucks-christmas-cup",
+    name: "Pink Starbucks Christmas Cup",
+    category: "Home & Living",
+    price: 42.99,
+    unit: "1 cup",
+    description:
+      "A pink Starbucks Christmas cup for holiday coffee lovers — a cheerful seasonal cup for your favorite hot or cold drinks.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Pink-Starbucks-Christmas-Cup_7ce53e03-0039-48ad-94ea-ffe04f0b28bf.198a6c836e429099130f3af00bfca2fd.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "starbucks-christmas-studded-gold-tumbler-grande-16oz",
+    name: "Starbucks Christmas Holiday Studded Grande Gold Tumbler, 16 oz",
+    category: "Home & Living",
+    price: 44.95,
+    unit: "16 oz tumbler",
+    description:
+      "A gold studded Starbucks holiday tumbler in Grande 16 oz size, with a textured jeweled finish that stands out all Christmas season.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Starbucks-Christmas-Holiday-2022-Studded-Grande-16oz-Gold-Tumbler-Cup-New_2e15fc44-db35-4c76-bc82-8cf06c910251.2d31539054f1967b97dfad1dc44c06e6.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "starbucks-holiday-studded-red-jeweled-tumbler-grande-16oz",
+    name: "Starbucks Holiday Christmas Studded Red Jeweled Tumbler, Grande 16 oz",
+    category: "Home & Living",
+    price: 26.1,
+    unit: "16 oz tumbler",
+    description:
+      "A red jeweled studded Starbucks holiday cold cup in Grande 16 oz size — a bold Christmas tumbler for iced drinks on the go.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Starbucks-2021-Holiday-Christmas-Studded-Red-Jeweled-Tumbler-Cold-Cup-Grande-16-oz_ef525754-1007-452a-80df-b539039d73bb.4e837f73bf3970353a745c0cb4b45116.jpeg",
+    rating: 0,
+    reviews: 0,
+    inStock: true,
+  },
+  {
+    slug: "starbucks-holiday-studded-dark-green-jeweled-tumbler-grande-16oz",
+    name: "Starbucks Holiday Christmas Studded Dark Green Jeweled Tumbler, Grande 16 oz",
+    category: "Home & Living",
+    price: 19.99,
+    unit: "16 oz tumbler",
+    description:
+      "A dark green jeweled studded Starbucks holiday cold cup in Grande 16 oz size, with a rich seasonal color and textured finish.",
+    badge: "New",
+    image: "https://i5.walmartimages.com/seo/Starbucks-2021-Holiday-Christmas-Studded-Dark-Green-Jeweled-Tumbler-Cold-Cup-Grande-16-oz_8e49a315-83cd-4eeb-acad-ac22cd42ecbb.5f2dc4df7643a8d1bc0ed48e9517b3b4.jpeg",
+    rating: 0,
+    reviews: 0,
     inStock: true,
   },
 ];

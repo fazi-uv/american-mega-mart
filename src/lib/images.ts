@@ -77,6 +77,7 @@ const KEYWORD_IMAGES: [RegExp, string][] = [
 
 /** The real photo for a product: closest keyword match, else its category photo. */
 export function productImage(product: Product): string {
+  if (product.image) return product.image;
   for (const [re, src] of KEYWORD_IMAGES) {
     if (re.test(product.slug)) return src;
   }
