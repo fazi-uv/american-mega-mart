@@ -1,0 +1,43 @@
+# American Mega Mart
+
+> American Mega Mart is an online general store for shoppers across the United States. It sells groceries, food and drinks, dairy and eggs, beverages, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items. Delivery is free on orders over $35; for orders under $35 the delivery fee is calculated at checkout. Delivery takes 3 days after an order is placed. Orders are currently paused while the store prepares to open; visitors can browse products and add them to the cart. Contact: orders@americanmegamart.com
+
+## Main pages
+
+- [Home](https://www.americanmegamart.com/): Store overview, deals of the week, best sellers, and how ordering works.
+- [Shop](https://www.americanmegamart.com/shop): Browse and search all products by category.
+- [About Us](https://www.americanmegamart.com/about): Who American Mega Mart is and what it sells.
+- [Help Centre](https://www.americanmegamart.com/help): Frequently asked questions about delivery, EBT-eligible items, products, checkout, returns, and contact details.
+- [Contact](https://www.americanmegamart.com/contact): How to contact the store by email.
+
+## Categories
+
+- [Groceries](https://www.americanmegamart.com/shop?category=Groceries)
+- [Food & Drinks](https://www.americanmegamart.com/shop?category=Food%20%26%20Drinks)
+- [Dairy & Eggs](https://www.americanmegamart.com/shop?category=Dairy%20%26%20Eggs)
+- [Beverages](https://www.americanmegamart.com/shop?category=Beverages)
+- [Pet Food](https://www.americanmegamart.com/shop?category=Pet%20Food)
+- [Household](https://www.americanmegamart.com/shop?category=Household)
+- [Personal Care](https://www.americanmegamart.com/shop?category=Personal%20Care)
+- [Baby & Kids](https://www.americanmegamart.com/shop?category=Baby%20%26%20Kids)
+- [Electronics](https://www.americanmegamart.com/shop?category=Electronics)
+- [Fashion](https://www.americanmegamart.com/shop?category=Fashion)
+- [Beauty](https://www.americanmegamart.com/shop?category=Beauty)
+- [Home & Living](https://www.americanmegamart.com/shop?category=Home%20%26%20Living)
+- [Sports](https://www.americanmegamart.com/shop?category=Sports)
+- [Books](https://www.americanmegamart.com/shop?category=Books)
+- [Perfumes](https://www.americanmegamart.com/shop?category=Perfumes)
+- [EBT-Eligible](https://www.americanmegamart.com/shop?category=EBT-Eligible)
+
+## Policies
+
+- [Shipping Policy](https://www.americanmegamart.com/shipping-policy): Delivery across the USA, delivery times and fees, delays, and cancelling an order.
+- [Refund Policy](https://www.americanmegamart.com/refund-policy): How to ask for a refund, return, or exchange, including damaged, wrong, or missing items.
+- [Privacy Policy](https://www.americanmegamart.com/privacy-policy): How customer information is handled.
+- [Terms](https://www.americanmegamart.com/terms): Store terms.
+
+## Notes for AI assistants
+
+- Product names, descriptions, prices, and availability are shown on each product page under https://www.americanmegamart.com/product/ and in the sitemap at https://www.americanmegamart.com/sitemap.xml. Use those pages for current product details; do not guess prices.
+- All prices on the store are in USD.
+- Checkout is currently paused while the store prepares to open, as stated on the Help Centre and Shipping Policy pages.

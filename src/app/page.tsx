@@ -6,7 +6,8 @@ import {
   PRODUCTS,
   formatPrice,
 } from "@/lib/products";
-import { SITE_URL, siteJsonLd } from "@/lib/seo";
+import { SITE_URL, faqJsonLd, siteJsonLd } from "@/lib/seo";
+import { FAQ_ITEMS } from "@/lib/help-bot";
 import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 
@@ -99,6 +100,11 @@ const STEPS = [
   },
 ];
 
+const HOME_FAQ_IDS = ["delivery", "products", "ebt", "checkout", "returns", "contact"];
+const HOME_FAQS = HOME_FAQ_IDS.map(
+  (id) => FAQ_ITEMS.find((f) => f.id === id)!,
+).filter(Boolean);
+
 export default function HomePage() {
   const featured = FEATURED_SLUGS.map(
     (slug) => PRODUCTS.find((p) => p.slug === slug)!,
@@ -110,6 +116,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(HOME_FAQS)) }}
       />
       {/* Hero */}
       <section className="mt-[18px]">
@@ -276,6 +286,37 @@ export default function HomePage() {
                 {step.text}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Frequently asked questions */}
+      <section aria-labelledby="faq-heading" className="mt-[38px]">
+        <h2
+          id="faq-heading"
+          className="font-display text-[32px] uppercase leading-none"
+        >
+          Frequently asked questions
+        </h2>
+        <p className="mt-1 text-[15px] text-muted">
+          Quick answers about delivery, products, EBT items and ordering.{" "}
+          <Link href="/help" className="font-bold text-brand hover:underline">
+            Visit the Help Centre →
+          </Link>
+        </p>
+        <div className="mt-4 grid gap-3 lg:grid-cols-2">
+          {HOME_FAQS.map((f) => (
+            <details
+              key={f.id}
+              className="rounded-2xl border border-line bg-white px-5 py-4 shadow-sm"
+            >
+              <summary className="cursor-pointer text-[15.5px] font-bold leading-snug">
+                {f.q}
+              </summary>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+                {f.a}
+              </p>
+            </details>
           ))}
         </div>
       </section>

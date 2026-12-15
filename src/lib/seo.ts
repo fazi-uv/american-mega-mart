@@ -18,6 +18,8 @@ export function productJsonLd(product: Product): Record<string, unknown> {
     description: product.description,
     image: absoluteUrl(productImage(product)),
     url: `${SITE_URL}/product/${product.slug}`,
+    category: product.category,
+    sku: product.slug,
     brand: { "@type": "Brand", name: "American Mega Mart" },
     offers: {
       "@type": "Offer",
@@ -40,11 +42,16 @@ export function siteJsonLd(): Record<string, unknown> {
         "@type": "Organization",
         name: "American Mega Mart",
         url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/favicon.svg`,
+        email: "orders@americanmegamart.com",
+        description:
+          "Online general store in the USA selling groceries, food and drinks, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items, with free delivery on orders over $35.",
       },
       {
         "@type": "WebSite",
         name: "American Mega Mart",
         url: `${SITE_URL}/`,
+        inLanguage: "en-US",
         potentialAction: {
           "@type": "SearchAction",
           target: `${SITE_URL}/shop?q={search_term_string}`,
@@ -52,5 +59,20 @@ export function siteJsonLd(): Record<string, unknown> {
         },
       },
     ],
+  };
+}
+
+/** FAQPage JSON-LD from visible FAQ items (schema.org/FAQPage). */
+export function faqJsonLd(
+  items: { q: string; a: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }

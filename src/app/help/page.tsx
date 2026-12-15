@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HelpChat from "@/components/HelpChat";
 import { CONTACT_EMAIL, FAQ_ITEMS } from "@/lib/help-bot";
+import { faqJsonLd } from "@/lib/seo";
 
 /**
  * Help Centre — FAQ + rule-based chatbot (free, no API).
@@ -10,6 +11,10 @@ import { CONTACT_EMAIL, FAQ_ITEMS } from "@/lib/help-bot";
 export default function HelpPage() {
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_ITEMS)) }}
+      />
       <h1 className="font-display text-[32px] font-bold uppercase leading-tight sm:text-[40px]">
         Help Centre
       </h1>
