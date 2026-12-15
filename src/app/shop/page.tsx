@@ -8,7 +8,8 @@ import {
   type Product,
 } from "@/lib/products";
 import { getProducts } from "@/lib/supabase";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
+import { CATEGORY_SUBTITLE } from "@/lib/images";
 import ProductCard from "@/components/ProductCard";
 import ShopControls from "./ShopControls";
 
@@ -32,14 +33,37 @@ export async function generateMetadata({
   const canonical = validCategory
     ? `${SITE_URL}/shop?category=${encodeURIComponent(validCategory)}`
     : `${SITE_URL}/shop`;
+  // Title has no brand suffix — the layout template appends it once.
+  const title = validCategory
+    ? `Shop ${validCategory} Online`
+    : "Shop All Products — Groceries, Electronics & Fashion";
+  const description = validCategory
+    ? `Shop ${validCategory.toLowerCase()} online at American Mega Mart — ${CATEGORY_SUBTITLE[validCategory as Category].toLowerCase()}, delivered across the USA. Free delivery on orders over $35.`
+    : "Browse all 78 products at American Mega Mart — groceries, pet food, baby & kids, electronics, fashion, beauty, books and perfumes. Filter by category or search by name.";
   return {
-    title: validCategory
-      ? `Shop ${validCategory} | American Mega Mart`
-      : "Shop All Products — Groceries, Electronics, Fashion & More",
-    description: validCategory
-      ? `Browse ${validCategory} at American Mega Mart — ${validCategory.toLowerCase()} delivered across the USA. Free delivery on orders over $35.`
-      : "Browse all products at American Mega Mart — groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books, perfumes and more. Filter by category or search by name.",
+    title,
+    description,
     alternates: { canonical },
+    openGraph: {
+      title: `${title} | American Mega Mart`,
+      description,
+      url: canonical,
+      siteName: "American Mega Mart",
+      locale: "en_US",
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/assets/hero.jpg`,
+          alt: "American Mega Mart — online store USA",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | American Mega Mart`,
+      description,
+      images: [`${SITE_URL}/assets/hero.jpg`],
+    },
   };
 }
 
@@ -161,10 +185,30 @@ async function ShopResults({
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard key={product.slug} product={product} headingLevel={2} />
           ))}
         </div>
       )}
+
+      <p className="mt-10 text-sm leading-relaxed text-muted">
+        Questions about delivery or returns? See our{" "}
+        <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
+          shipping policy
+        </Link>
+        ,{" "}
+        <Link href="/refund-policy" className="font-semibold text-brand hover:underline">
+          refund policy
+        </Link>{" "}
+        or{" "}
+        <Link href="/help" className="font-semibold text-brand hover:underline">
+          Help Centre
+        </Link>
+        . New here?{" "}
+        <Link href="/about" className="font-semibold text-brand hover:underline">
+          Learn more about American Mega Mart
+        </Link>
+        .
+      </p>
     </>
   );
 }
@@ -195,19 +239,59 @@ function ShopSkeleton() {
   );
 }
 
-export default function ShopPage({
+export default async function ShopPage({
   searchParams,
 }: {
   searchParams: Promise<ShopSearchParams>;
 }) {
+  const sp = await searchParams;
+  const categoryParam = Array.isArray(sp.category)
+    ? sp.category[0]
+    : sp.category;
+  const category =
+    categoryParam && (CATEGORIES as string[]).includes(categoryParam)
+      ? (categoryParam as Category)
+      : null;
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Shop", path: "/shop" },
+    ...(category
+      ? [
+          {
+            name: category,
+            path: `/shop?category=${encodeURIComponent(category)}`,
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd(crumbs)),
+        }}
+      />
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
+        <Link href="/" className="hover:text-brand">Home</Link>
+        {" / "}
+        {category ? (
+          <>
+            <Link href="/shop" className="hover:text-brand">Shop</Link>
+            {" / "}
+            <span className="font-semibold text-ink">{category}</span>
+          </>
+        ) : (
+          <span className="font-semibold text-ink">Shop</span>
+        )}
+      </nav>
       <h1 className="font-display text-[32px] uppercase leading-none text-ink">
-        Shop Products
+        {category ?? "Shop All Products"}
       </h1>
       <p className="mt-2 text-muted">
-        Groceries, electronics, fashion, beauty, pet food and more — everything
-        your home needs at honest prices. Free delivery on orders over $35.
+        {category
+          ? `${CATEGORY_SUBTITLE[category]} — shop ${category.toLowerCase()} online at honest prices, delivered across the USA. Free delivery on orders over $35.`
+          : "Groceries, electronics, fashion, beauty, pet food and more — everything your home needs at honest prices. Free delivery on orders over $35."}
       </p>
 
       <Suspense

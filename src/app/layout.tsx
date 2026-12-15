@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | American Mega Mart",
   },
   description:
-    "American Mega Mart is your neighborhood general store online — groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more, delivered across the USA. Free delivery on orders over $35.",
+    "American Mega Mart is your online general store in the USA — groceries, electronics, fashion, beauty, pet food and everyday essentials, delivered to your door. Free delivery over $35.",
   keywords: [
     "American Mega Mart",
     "online grocery store USA",
@@ -43,7 +43,8 @@ export const metadata: Metadata = {
     "household essentials",
     "free delivery over $35",
   ],
-  alternates: { canonical: "https://www.americanmegamart.com/" },
+  // No canonical here: each page sets its own, so pages without
+  // metadata never claim the homepage as their canonical URL.
   twitter: {
     card: "summary_large_image",
     title: "American Mega Mart — Groceries, Electronics, Fashion & More",

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export { default } from "../shipping/page";
 
-export const metadata: Metadata = {
-  title: "Shipping Policy — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Shipping Policy",
   description:
-    "Delivery across the USA and how to cancel an order at American Mega Mart.",
-  alternates: { canonical: `${SITE_URL}/shipping-policy` },
-};
+    "American Mega Mart shipping policy — delivery across the USA, delivery times, free delivery on orders over $35, delays, wrong addresses and cancellations.",
+  path: "/shipping-policy",
+});

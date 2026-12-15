@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Shipping & Cancellation — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Shipping & Cancellation",
   description:
-    "Delivery across the USA and how to cancel an order at American Mega Mart.",
-  alternates: { canonical: `${SITE_URL}/shipping` },
-};
+    "Shipping and delivery across the USA at American Mega Mart — delivery times, free delivery on orders over $35, delays, and how to cancel an order.",
+  // Canonical version is /shipping-policy; this alias consolidates there.
+  path: "/shipping-policy",
+});
 
 export default function ShippingPage() {
   return (
@@ -65,7 +66,7 @@ export default function ShippingPage() {
           with your order number and ask to cancel it, and we will refund
           any payment taken. Once an order has shipped, it can no longer
           be cancelled — use the returns process on our{" "}
-          <Link href="/refund" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> page
+          <Link href="/refund-policy" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> page
           instead.
         </p>
       </PolicySection>

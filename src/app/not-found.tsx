@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page not found — American Mega Mart",
-  description: "The page you are looking for does not exist.",
+  title: "Page Not Found",
+  description:
+    "The page you are looking for does not exist at American Mega Mart. Search the store or browse groceries, electronics, fashion and more.",
   robots: { index: false, follow: true },
 };
 

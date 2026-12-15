@@ -1,7 +1,15 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import HelpChat from "@/components/HelpChat";
 import { CONTACT_EMAIL, FAQ_ITEMS } from "@/lib/help-bot";
-import { faqJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Help Centre — Delivery, EBT, Returns & Orders",
+  description:
+    "American Mega Mart Help Centre — answers about free delivery over $35, EBT-eligible items, checkout, returns, refunds, order tracking and contacting us.",
+  path: "/help",
+});
 
 /**
  * Help Centre — FAQ + rule-based chatbot (free, no API).
@@ -15,6 +23,22 @@ export default function HelpPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_ITEMS)) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Help Centre", path: "/help" },
+            ]),
+          ),
+        }}
+      />
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
+        <Link href="/" className="hover:text-brand">Home</Link>
+        {" / "}
+        <span className="font-semibold text-ink">Help Centre</span>
+      </nav>
       <h1 className="font-display text-[32px] font-bold uppercase leading-tight sm:text-[40px]">
         Help Centre
       </h1>
@@ -69,6 +93,52 @@ export default function HelpPage() {
           </Link>
         </p>
       </div>
+
+      <nav aria-label="Useful pages" className="mt-10 max-w-2xl">
+        <h2 className="font-display text-[24px] font-bold uppercase">
+          Useful pages
+        </h2>
+        <ul className="mt-3 space-y-2 text-[15px]">
+          <li>
+            <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
+              Shipping &amp; Cancellation
+            </Link>{" "}
+            — delivery times, fees and cancelling an order.
+          </li>
+          <li>
+            <Link href="/refund-policy" className="font-semibold text-brand hover:underline">
+              Refund, Returns &amp; Exchange
+            </Link>{" "}
+            — damaged, wrong or missing items and refund times.
+          </li>
+          <li>
+            <Link href="/shop?category=EBT-Eligible" className="font-semibold text-brand hover:underline">
+              EBT-eligible groceries
+            </Link>{" "}
+            — look for the EBT tag on eligible items. For official
+            information about the SNAP program, see the{" "}
+            <a
+              href="https://www.fns.usda.gov/snap/supplemental-nutrition-assistance-program"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand hover:underline"
+            >
+              USDA Food and Nutrition Service
+            </a>
+            .
+          </li>
+          <li>
+            <Link href="/about" className="font-semibold text-brand hover:underline">
+              About American Mega Mart
+            </Link>{" "}
+            and our{" "}
+            <Link href="/contact" className="font-semibold text-brand hover:underline">
+              contact page
+            </Link>
+            .
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }

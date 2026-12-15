@@ -23,7 +23,7 @@ export default function ProductImage({
     return (
       <Image
         src={src}
-        alt={product.name}
+        alt={`${product.name} (${product.unit}) at American Mega Mart`}
         width={224}
         height={224}
         sizes="112px"
@@ -37,7 +37,7 @@ export default function ProductImage({
     return (
       <Image
         src={src}
-        alt={product.name}
+        alt={`${product.name} (${product.unit}) at American Mega Mart`}
         width={1000}
         height={750}
         sizes="(max-width: 768px) 100vw, 50vw"
@@ -50,7 +50,7 @@ export default function ProductImage({
   return (
     <Image
       src={src}
-      alt={product.name}
+      alt={`${product.name} (${product.unit}) at American Mega Mart`}
       width={800}
       height={600}
       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"

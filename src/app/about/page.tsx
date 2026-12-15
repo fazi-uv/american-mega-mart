@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
   description:
-    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics and everyday essentials across the USA.",
-  alternates: { canonical: `${SITE_URL}/about` },
-};
+    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics, pet food and everyday essentials, delivered across the USA.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -28,8 +28,15 @@ export default function AboutPage() {
 
       <PolicySection heading="What we sell">
         <p>
-          Our catalog covers groceries, pet food, beauty and personal
-          care, perfumes, electronics, fashion, and household essentials,
+          Our catalog covers{" "}
+          <Link href="/shop?category=Groceries" className="font-semibold text-navy underline">groceries</Link>,{" "}
+          <Link href="/shop?category=Pet%20Food" className="font-semibold text-navy underline">pet food</Link>,{" "}
+          <Link href="/shop?category=Beauty" className="font-semibold text-navy underline">beauty</Link> and{" "}
+          <Link href="/shop?category=Personal%20Care" className="font-semibold text-navy underline">personal care</Link>,{" "}
+          <Link href="/shop?category=Perfumes" className="font-semibold text-navy underline">perfumes</Link>,{" "}
+          <Link href="/shop?category=Electronics" className="font-semibold text-navy underline">electronics</Link>,{" "}
+          <Link href="/shop?category=Fashion" className="font-semibold text-navy underline">fashion</Link>, and{" "}
+          <Link href="/shop?category=Household" className="font-semibold text-navy underline">household essentials</Link>,
           with weekly deals on selected items. Product details, prices
           and availability are shown on each product page in the{" "}
           <Link href="/shop" className="font-semibold text-navy underline">

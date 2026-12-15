@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Checkout",
   description:
     "Checkout at American Mega Mart. Place your order now — a confirmation email follows. Secure card payments via SafePay are coming soon.",
+  alternates: { canonical: "https://www.americanmegamart.com/checkout" },
+  robots: { index: false, follow: true },
 };
 
 export default function CheckoutPage() {

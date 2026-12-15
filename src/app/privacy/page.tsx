@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
-    "How American Mega Mart collects, uses and protects your personal data.",
-  alternates: { canonical: `${SITE_URL}/privacy` },
-};
+    "How American Mega Mart collects, uses and protects your personal data — account and order details, cookies, Google AdSense advertising, and your choices.",
+  // Canonical version is /privacy-policy; this alias consolidates there.
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -79,9 +80,26 @@ export default function PrivacyPage() {
           We may show ads served by Google AdSense. Google and its
           partners use cookies, including the DoubleClick cookie, to serve
           ads based on your visits to this and other websites. You can opt
-          out of personalised advertising in your Google Ads Settings, and
-          you can learn how Google uses data from sites that use its
-          services on Google&apos;s partner-sites policy page. We do not
+          out of personalised advertising in your{" "}
+          <a
+            href="https://adssettings.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-navy underline"
+          >
+            Google Ads Settings
+          </a>
+          , and you can learn how Google uses data from sites that use its
+          services on{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-navy underline"
+          >
+            Google&apos;s partner-sites policy page
+          </a>
+          . We do not
           give Google your name, email address, or order details.
         </p>
       </PolicySection>

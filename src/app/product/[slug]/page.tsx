@@ -10,7 +10,7 @@ import {
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "./ProductActions";
-import { SITE_URL, productJsonLd } from "@/lib/seo";
+import { SITE_URL, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { productImage } from "@/lib/images";
 
 export function generateStaticParams() {
@@ -24,22 +24,35 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) return { title: "Product not found" };
+  if (!product) return { title: "Product Not Found" };
+  const fullDescription = `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description} Free delivery on orders over $35.`;
+  const description =
+    fullDescription.length > 160
+      ? `${fullDescription.slice(0, 157).trimEnd()}…`
+      : fullDescription;
   return {
     title: product.name,
-    description: `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description}`,
+    description,
     alternates: { canonical: `${SITE_URL}/product/${product.slug}` },
     openGraph: {
       title: `${product.name} | American Mega Mart`,
-      description: product.description,
+      description,
       url: `${SITE_URL}/product/${product.slug}`,
+      siteName: "American Mega Mart",
+      locale: "en_US",
       type: "website",
       images: [
         {
           url: `${SITE_URL}${productImage(product)}`,
-          alt: product.name,
+          alt: `${product.name} (${product.unit})`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | American Mega Mart`,
+      description,
+      images: [`${SITE_URL}${productImage(product)}`],
     },
   };
 }
@@ -65,6 +78,22 @@ export default async function ProductPage({
           __html: JSON.stringify(productJsonLd(product)),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Shop", path: "/shop" },
+              {
+                name: product.category,
+                path: `/shop?category=${encodeURIComponent(product.category)}`,
+              },
+              { name: product.name, path: `/product/${product.slug}` },
+            ]),
+          ),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-brand">
           Home
@@ -88,7 +117,12 @@ export default async function ProductPage({
         <ProductImage product={product} size="lg" />
         <div>
           <p className="text-sm font-bold uppercase tracking-wide text-brand">
-            {product.category}
+            <Link
+              href={`/shop?category=${encodeURIComponent(product.category)}`}
+              className="hover:underline"
+            >
+              {product.category}
+            </Link>
             {product.badge ? ` · ${product.badge}` : ""}
           </p>
           <h1 className="mt-2 font-display text-4xl font-bold uppercase leading-none text-ink sm:text-5xl">
@@ -112,19 +146,28 @@ export default async function ProductPage({
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Delivery:</dt>
               <dd className="text-muted">
-                Free on orders over $35, across the USA.
+                Free on orders over $35, across the USA.{" "}
+                <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
+                  Shipping policy
+                </Link>
               </dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Returns:</dt>
               <dd className="text-muted">
-                Easy returns within 7 days.
+                Easy returns within 7 days.{" "}
+                <Link href="/refund-policy" className="font-semibold text-brand hover:underline">
+                  Refund policy
+                </Link>
               </dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Payment:</dt>
               <dd className="text-muted">
-                Secure card checkout via SafePay (coming soon).
+                Secure card checkout via SafePay (coming soon). Questions?{" "}
+                <Link href="/help" className="font-semibold text-brand hover:underline">
+                  Help Centre
+                </Link>
               </dd>
             </div>
           </dl>
@@ -133,12 +176,20 @@ export default async function ProductPage({
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-16">
-          <h2
-            id="related-heading"
-            className="font-display text-[32px] font-bold uppercase leading-none text-ink"
-          >
-            More in {product.category}
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-3.5">
+            <h2
+              id="related-heading"
+              className="font-display text-[32px] font-bold uppercase leading-none text-ink"
+            >
+              More in {product.category}
+            </h2>
+            <Link
+              href={`/shop?category=${encodeURIComponent(product.category)}`}
+              className="text-[15px] font-bold text-brand hover:underline"
+            >
+              View all {product.category} →
+            </Link>
+          </div>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />

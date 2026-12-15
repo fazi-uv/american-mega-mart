@@ -1,70 +1,96 @@
 import Link from "next/link";
+import { CATEGORIES } from "@/lib/products";
 
 /** Static year — new Date() is not allowed during prerendering (Next 16 cacheComponents). */
 const COPYRIGHT_YEAR = 2026;
 
-const SHOP_LINKS = [
-  "Groceries",
-  "Pet Food",
-  "Beauty",
-  "Perfumes",
-  "Electronics",
-  "Fashion",
-  "Weekly Deals",
-];
+// Every category is linked from the footer (split over two columns),
+// so no category page depends only on the header nav for internal links.
+const SHOP_LINKS = CATEGORIES.slice(0, 8);
+const MORE_LINKS = CATEGORIES.slice(8);
 
 export default function Footer() {
   return (
     <footer className="mt-auto bg-navy-2 text-[#c9dcee]">
       <div className="mx-auto max-w-[1240px] px-4">
-        <div className="grid gap-[22px] py-[34px] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-[22px] py-[34px] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
-            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+            <h2 className="font-display text-[19px] font-bold uppercase text-white">
               American Mega Mart
-            </h4>
+            </h2>
             <p className="mt-2 text-[14.5px] leading-[1.55]">
               Your online mega mart for the USA — groceries, fashion, beauty,
               electronics and everyday essentials for your home. Honest
               prices and fast delivery across America.
             </p>
             <p className="mt-3 text-[14.5px] font-bold text-white">
-              americanmegamart.com
+              <Link href="/" className="hover:underline">
+                americanmegamart.com
+              </Link>
+            </p>
+            <p className="mt-1 text-[14.5px]">
+              <a
+                href="mailto:orders@americanmegamart.com"
+                className="hover:text-white hover:underline"
+              >
+                orders@americanmegamart.com
+              </a>
             </p>
           </div>
           <div>
-            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+            <h2 className="font-display text-[19px] font-bold uppercase text-white">
               Shop
-            </h4>
-            <nav aria-label="Shop links" className="mt-2">
-              {SHOP_LINKS.map((label) =>
-                label === "Weekly Deals" ? (
-                  <Link
-                    key={label}
-                    href="/#deals"
-                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
-                  >
-                    {label}
-                  </Link>
-                ) : (
-                  <Link
-                    key={label}
-                    href={`/shop?category=${encodeURIComponent(label)}`}
-                    className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
-                  >
-                    {label}
-                  </Link>
-                ),
-              )}
+            </h2>
+            <nav aria-label="Shop by category" className="mt-2">
+              <Link
+                href="/shop"
+                className="block min-h-[28px] py-1 text-[14.5px] font-semibold hover:text-white"
+              >
+                Shop All Products
+              </Link>
+              {SHOP_LINKS.map((label) => (
+                <Link
+                  key={label}
+                  href={`/shop?category=${encodeURIComponent(label)}`}
+                  className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                >
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
           <div>
-            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+            <h2 className="font-display text-[19px] font-bold uppercase text-white">
+              More Categories
+            </h2>
+            <nav aria-label="More categories" className="mt-2">
+              {MORE_LINKS.map((label) => (
+                <Link
+                  key={label}
+                  href={`/shop?category=${encodeURIComponent(label)}`}
+                  className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+                >
+                  {label}
+                </Link>
+              ))}
+              <Link
+                href="/#deals"
+                className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
+              >
+                Weekly Deals
+              </Link>
+            </nav>
+          </div>
+          <div>
+            <h2 className="font-display text-[19px] font-bold uppercase text-white">
               Help
-            </h4>
+            </h2>
             <nav aria-label="Help links" className="mt-2">
               {[
+                { label: "Help Centre", href: "/help" },
                 { label: "Delivery Info", href: "/help#delivery" },
-                { label: "Returns", href: "/help#returns" },
+                { label: "Shipping & Cancellation", href: "/shipping-policy" },
+                { label: "Refund & Returns", href: "/refund-policy" },
                 { label: "Track Order", href: "/help#orders" },
                 { label: "Contact Us", href: "/contact" },
               ].map(({ label, href }) => (
@@ -79,9 +105,9 @@ export default function Footer() {
             </nav>
           </div>
           <div>
-            <h4 className="font-display text-[19px] font-bold uppercase text-white">
+            <h2 className="font-display text-[19px] font-bold uppercase text-white">
               Company
-            </h4>
+            </h2>
             <nav aria-label="Company links" className="mt-2">
               {[
                 { label: "About Us", href: "/about" },

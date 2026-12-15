@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Terms & Conditions",
   description:
-    "Terms & Conditions for shopping at American Mega Mart — orders, pricing, delivery, returns and accounts.",
-  alternates: { canonical: `${SITE_URL}/terms` },
-};
+    "Terms & Conditions for shopping at American Mega Mart — products, pricing, orders, delivery, returns, refunds and your account, explained in plain English.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -59,7 +59,7 @@ export default function TermsPage() {
         <p>
           Please check your delivery address carefully before placing an
           order. You can ask to cancel an order while it has not shipped —
-          see our <Link href="/shipping" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> page.
+          see our <Link href="/shipping-policy" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> page.
         </p>
       </PolicySection>
 
@@ -68,7 +68,7 @@ export default function TermsPage() {
           We deliver anywhere in the United States. Delivery is free on
           orders over $35; for orders under $35 the delivery fee is shown at
           checkout before you pay. Delivery times are stated on our{" "}
-          <Link href="/shipping" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> page.
+          <Link href="/shipping-policy" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> page.
         </p>
       </PolicySection>
 
@@ -77,7 +77,7 @@ export default function TermsPage() {
           If something arrives damaged, wrong or missing, tell us and we
           will make it right — a replacement or a full refund. The full
           process is on our{" "}
-          <Link href="/refund" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> page.
+          <Link href="/refund-policy" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> page.
         </p>
       </PolicySection>
 

@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
   description:
-    "Contact American Mega Mart by email or WhatsApp — orders, refunds, delivery and complaints.",
-  alternates: { canonical: `${SITE_URL}/contact` },
-};
+    "Contact American Mega Mart by email or WhatsApp for help with orders, delivery, refunds, returns and complaints. We aim to resolve complaints within a week.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -77,9 +77,9 @@ export default function ContactPage() {
         <p>
           <Link href="/help" className="font-semibold text-navy underline">Help centre</Link> — answers to common questions, with a chatbot.
           <br />
-          <Link href="/shipping" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> — delivery and cancelling an order.
+          <Link href="/shipping-policy" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> — delivery and cancelling an order.
           <br />
-          <Link href="/refund" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> — refunds and returns.
+          <Link href="/refund-policy" className="font-semibold text-navy underline">Refund, Returns &amp; Exchange</Link> — refunds and returns.
           <br />
           <Link href="/account/orders" className="font-semibold text-navy underline">My Orders</Link> — follow your orders from your account.
         </p>

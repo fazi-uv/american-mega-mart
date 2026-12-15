@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Your Cart",
   description:
     "Review the items in your American Mega Mart cart before checkout.",
+  alternates: { canonical: "https://www.americanmegamart.com/cart" },
+  robots: { index: false, follow: true },
 };
 
 export default function CartPage() {

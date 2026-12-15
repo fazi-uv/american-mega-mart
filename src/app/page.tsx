@@ -12,9 +12,11 @@ import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 
 export const metadata: Metadata = {
-  title: "American Mega Mart — Online Grocery Store USA | Groceries, Electronics, Fashion & More",
+  // Absolute title: the layout template would otherwise append the
+  // brand a second time and push the title far past display length.
+  title: { absolute: "American Mega Mart — Online Grocery Store USA" },
   description:
-    "American Mega Mart is your online general store in the USA. Shop groceries, food & drinks, pet food, baby & kids, electronics, fashion, beauty, home & living, sports, books and perfumes online, with free delivery across the USA on orders over $35.",
+    "Shop groceries, electronics, fashion, beauty, pet food and everyday essentials at American Mega Mart, delivered across the USA. Free delivery over $35.",
   keywords: [
     "online grocery store USA",
     "buy groceries online USA",
@@ -133,10 +135,18 @@ export default function HomePage() {
               <span className="text-amber">One Mega Mart.</span>
             </h1>
             <p className="max-w-[44ch] text-[17px] text-[#c9dcee]">
-              Shop groceries, food and drinks, pet food, fashion, beauty,
-              electronics and home essentials online — everything your family
-              needs in one American store, at honest prices, delivered to
-              your door.
+              Shop{" "}
+              <Link href="/shop?category=Groceries" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">groceries</Link>
+              , food and drinks,{" "}
+              <Link href="/shop?category=Pet%20Food" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">pet food</Link>
+              ,{" "}
+              <Link href="/shop?category=Fashion" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">fashion</Link>
+              ,{" "}
+              <Link href="/shop?category=Beauty" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">beauty</Link>
+              ,{" "}
+              <Link href="/shop?category=Electronics" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">electronics</Link>{" "}
+              and home essentials online — everything your family needs in
+              one American store, at honest prices, delivered to your door.
             </p>
             <div className="mt-1 flex flex-wrap gap-2.5">
               <Link
@@ -324,7 +334,19 @@ export default function HomePage() {
       {/* Price note */}
       <p className="mt-[38px] text-center text-[13.5px] text-muted">
         All prices in USD. Free delivery on orders over{" "}
-        {formatPrice(35)}. New products added every week.
+        {formatPrice(35)}. New products added every week. See our{" "}
+        <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
+          shipping policy
+        </Link>{" "}
+        and{" "}
+        <Link href="/refund-policy" className="font-semibold text-brand hover:underline">
+          refund policy
+        </Link>
+        , or{" "}
+        <Link href="/about" className="font-semibold text-brand hover:underline">
+          learn more about American Mega Mart
+        </Link>
+        .
       </p>
     </div>
   );

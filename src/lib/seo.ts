@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Product } from "./products";
 import { productImage } from "./images";
 
@@ -73,6 +74,63 @@ export function faqJsonLd(
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/**
+ * Per-page metadata: unique title/description, self canonical, and
+ * Open Graph + Twitter cards pointing at the page itself (not the
+ * homepage defaults from the root layout). Pass `title` WITHOUT the
+ * brand — the layout title template appends "| American Mega Mart".
+ * For alias routes (e.g. /privacy) pass the canonical path
+ * (/privacy-policy) so duplicates consolidate on one URL.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  const url = `${SITE_URL}${path}`;
+  const image = `${SITE_URL}/assets/hero.jpg`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} | American Mega Mart`,
+      description,
+      url,
+      siteName: "American Mega Mart",
+      locale: "en_US",
+      type: "website",
+      images: [{ url: image, alt: "American Mega Mart — online store USA" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | American Mega Mart`,
+      description,
+      images: [image],
+    },
+  };
+}
+
+/** BreadcrumbList JSON-LD matching the visible breadcrumb trail. */
+export function breadcrumbJsonLd(
+  items: { name: string; path: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
     })),
   };
 }

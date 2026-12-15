@@ -12,7 +12,17 @@ function badgeClass(badge: NonNullable<Product["badge"]>): string {
   return "bg-amber text-[#231a00]";
 }
 
-export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
+export default function ProductCard({
+  product,
+  priority = false,
+  headingLevel = 3,
+}: {
+  product: Product;
+  priority?: boolean;
+  /** 2 on the Shop page (cards sit under the H1), 3 under section H2s. */
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const { add, setQty, lines } = useCart();
   const [liked, setLiked] = useState(false);
 
@@ -50,17 +60,20 @@ export default function ProductCard({ product, priority = false }: { product: Pr
       </div>
 
       <div className="flex flex-1 flex-col gap-[5px] p-[13px_14px_14px]">
-        <span className="text-xs font-bold uppercase tracking-[0.07em] text-leaf">
+        <Link
+          href={`/shop?category=${encodeURIComponent(product.category)}`}
+          className="self-start text-xs font-bold uppercase tracking-[0.07em] text-leaf hover:underline"
+        >
           {product.category}
-        </span>
-        <h3 className="text-[16.5px] font-bold leading-[1.25]">
+        </Link>
+        <Heading className="text-[16.5px] font-bold leading-[1.25]">
           <Link
             href={`/product/${product.slug}`}
             className="hover:text-brand"
           >
             {product.name}
           </Link>
-        </h3>
+        </Heading>
         <span className="text-[13px] text-muted">{product.unit}</span>
         {isEbt && (
           <span className="inline-block self-start rounded-full bg-leaf-bg px-2 py-[3px] text-[11.5px] font-extrabold uppercase tracking-[0.05em] text-leaf">

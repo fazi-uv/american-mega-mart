@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export { default } from "../refund/page";
 
-export const metadata: Metadata = {
-  title: "Refund Policy — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Refund Policy",
   description:
-    "How to return an item, get a refund or an exchange at American Mega Mart.",
-  alternates: { canonical: `${SITE_URL}/refund-policy` },
-};
+    "American Mega Mart refund policy — how to return an item, get a refund or arrange an exchange for damaged, wrong or missing items, and how long refunds take.",
+  path: "/refund-policy",
+});

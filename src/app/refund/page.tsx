@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Refund, Returns & Exchange — American Mega Mart",
+export const metadata: Metadata = pageMetadata({
+  title: "Refund, Returns & Exchange",
   description:
-    "How to return an item, get a refund or an exchange at American Mega Mart.",
-  alternates: { canonical: `${SITE_URL}/refund` },
-};
+    "How to return an item, get a refund or arrange an exchange at American Mega Mart — damaged, wrong or missing items, change of mind, and refund times.",
+  // Canonical version is /refund-policy; this alias consolidates there.
+  path: "/refund-policy",
+});
 
 export default function RefundPage() {
   return (

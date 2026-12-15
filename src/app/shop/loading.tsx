@@ -3,7 +3,7 @@ export default function ShopLoading() {
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10" aria-busy="true">
       <h1 className="font-display text-[32px] uppercase leading-none text-ink">
-        Shop Products
+        Shop All Products
       </h1>
       <p className="mt-2 text-muted">
         Groceries, electronics, fashion, beauty, pet food and more — free
