@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CATEGORIES, type Category } from "@/lib/products";
+import { VISIBLE_CATEGORIES, type Category } from "@/lib/products";
 import type { SortKey } from "./page";
 
 const SORT_LABELS: Record<SortKey, string> = {
@@ -11,7 +11,6 @@ const SORT_LABELS: Record<SortKey, string> = {
   "price-asc": "Price: Low to High",
   "price-desc": "Price: High to Low",
   name: "Name A–Z",
-  rating: "Top Rated",
 };
 
 function buildUrl({
@@ -95,7 +94,7 @@ export default function ShopControls({
         role="group"
         aria-label="Filter by category"
       >
-        {(["All", ...CATEGORIES] as const).map((cat) => (
+        {(["All", ...VISIBLE_CATEGORIES] as const).map((cat) => (
           <Link
             key={cat}
             href={buildUrl({ category: cat, q, sort })}

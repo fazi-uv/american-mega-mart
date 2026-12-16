@@ -1195,6 +1195,23 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+/**
+ * Categories shown in header nav, footer, shop chips and the sitemap.
+ * Thin categories (fewer than 3 products: Food & Drinks, Dairy & Eggs,
+ * Beverages, Personal Care) are hidden from navigation until they are
+ * stocked — their products still appear under Shop All, in search, and
+ * on their product pages, and direct category URLs still work. Nothing
+ * is deleted; add a category back here once it has enough products.
+ */
+export const VISIBLE_CATEGORIES: Category[] = CATEGORIES.filter(
+  (category) =>
+    PRODUCTS.filter((p) => p.category === category).length >= 3,
+);
+
+export const HIDDEN_CATEGORIES: Category[] = CATEGORIES.filter(
+  (category) => !VISIBLE_CATEGORIES.includes(category),
+);
+
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }

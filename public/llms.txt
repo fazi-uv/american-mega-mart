@@ -1,10 +1,11 @@
 # American Mega Mart
 
-> American Mega Mart is an online general store for shoppers across the United States. It sells groceries, food and drinks, dairy and eggs, beverages, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items. Delivery is free on orders over $35; for orders under $35 the delivery fee is calculated at checkout. Delivery takes 3 days after an order is placed. Orders are currently paused while the store prepares to open; visitors can browse products and add them to the cart. Contact: orders@americanmegamart.com
+> American Mega Mart is an online general store for shoppers across the United States. It sells groceries, food and drinks, dairy and eggs, beverages, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items. Orders are currently paused while the store prepares to open; visitors can browse products, read guides, and add items to the cart, but no payment is taken yet. When ordering opens, delivery is planned free on orders over $35. Contact: orders@americanmegamart.com
 
 ## Main pages
 
-- [Home](https://www.americanmegamart.com/): Store overview, deals of the week, best sellers, and how ordering works.
+- [Home](https://www.americanmegamart.com/): Store overview, holiday picks, everyday essentials, shopping guides, and how ordering will work.
+- [Guides](https://www.americanmegamart.com/guides): Original shopping guides written by the store team.
 - [Shop](https://www.americanmegamart.com/shop): Browse and search all products by category.
 - [About Us](https://www.americanmegamart.com/about): Who American Mega Mart is and what it sells.
 - [Help Centre](https://www.americanmegamart.com/help): Frequently asked questions about delivery, EBT-eligible items, products, checkout, returns, and contact details.
@@ -13,12 +14,8 @@
 ## Categories
 
 - [Groceries](https://www.americanmegamart.com/shop?category=Groceries)
-- [Food & Drinks](https://www.americanmegamart.com/shop?category=Food%20%26%20Drinks)
-- [Dairy & Eggs](https://www.americanmegamart.com/shop?category=Dairy%20%26%20Eggs)
-- [Beverages](https://www.americanmegamart.com/shop?category=Beverages)
 - [Pet Food](https://www.americanmegamart.com/shop?category=Pet%20Food)
 - [Household](https://www.americanmegamart.com/shop?category=Household)
-- [Personal Care](https://www.americanmegamart.com/shop?category=Personal%20Care)
 - [Baby & Kids](https://www.americanmegamart.com/shop?category=Baby%20%26%20Kids)
 - [Electronics](https://www.americanmegamart.com/shop?category=Electronics)
 - [Fashion](https://www.americanmegamart.com/shop?category=Fashion)
@@ -57,19 +54,11 @@ New holiday decor listed in Home & Living:
 - All prices on the store are in USD.
 - Checkout is currently paused while the store prepares to open, as stated on the Help Centre and Shipping Policy pages.
 
-## Expanding into (coming soon)
+## Shopping guides
 
-American Mega Mart is expanding its catalog. The following are planned, coming-soon categories — products in these categories are not yet listed for sale on the store, so do not describe them as currently available:
+Original guides published December 16, 2026:
 
-- Home gadgets and smart-home accessories
-- Kitchen tools and small kitchen appliances
-- Winter essentials and seasonal products
-- Beauty and personal-care trending products
-- Pet supplies and pet-care essentials
-- Baby and kids everyday essentials
-- Home organisation and storage
-- Fitness and outdoor essentials
-- Car accessories
-- Cleaning tools and household helpers
-
-When products in these categories are added, they will appear on the Shop page and in the sitemap with their real names, descriptions, and prices.
+- [How to Decorate a Christmas Tree](https://www.americanmegamart.com/guides/how-to-decorate-a-christmas-tree): Ornament counts, layering, and color schemes.
+- [Holiday Tumblers and Reusable Cold Cups](https://www.americanmegamart.com/guides/holiday-tumbler-and-reusable-cold-cup-guide): Choosing a size, care tips, and gift ideas.
+- [Small-Space Holiday Decorating](https://www.americanmegamart.com/guides/small-space-holiday-decorating-ideas): Entryways, mantels, tabletops, and renter-friendly ideas.
+- [Everyday Essentials Stock-Up Guide](https://www.americanmegamart.com/guides/everyday-essentials-stock-up-checklist): Pantry, household, and pet basics for U.S. homes.

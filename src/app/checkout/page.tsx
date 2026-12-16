@@ -4,7 +4,7 @@ import CheckoutClient from "./CheckoutClient";
 export const metadata: Metadata = {
   title: "Checkout",
   description:
-    "Checkout at American Mega Mart. Place your order now — a confirmation email follows. Secure card payments via SafePay are coming soon.",
+    "Checkout at American Mega Mart is paused while the store prepares to open. No payment is taken yet; your cart stays saved.",
   alternates: { canonical: "https://www.americanmegamart.com/checkout" },
   robots: { index: false, follow: true },
 };

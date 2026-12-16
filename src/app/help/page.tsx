@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Help Centre — Delivery, EBT, Returns & Orders",
   description:
-    "American Mega Mart Help Centre — answers about free delivery over $35, EBT-eligible items, checkout, returns, refunds, order tracking and contacting us.",
+    "American Mega Mart Help Centre — answers about delivery when ordering opens, EBT-eligible items, checkout, returns, refunds, order tracking and contacting us.",
   path: "/help",
 });
 
@@ -89,7 +89,7 @@ export default function HelpPage() {
         <p className="mt-4 text-[13.5px] text-white/60">
           Or keep browsing —{" "}
           <Link href="/shop" className="font-bold text-white underline">
-            Shop all 78 products
+            Shop all products
           </Link>
         </p>
       </div>

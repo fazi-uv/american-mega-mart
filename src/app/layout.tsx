@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | American Mega Mart",
   },
   description:
-    "American Mega Mart is your online general store in the USA — groceries, electronics, fashion, beauty, pet food and everyday essentials, delivered to your door. Free delivery over $35.",
+    "American Mega Mart is your online general store in the USA — groceries, electronics, fashion, beauty, pet food and everyday essentials, with clear USD prices. Orders are paused while we prepare to open.",
   keywords: [
     "American Mega Mart",
     "online grocery store USA",
@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     "fashion online USA",
     "beauty products online",
     "household essentials",
-    "free delivery over $35",
   ],
   // No canonical here: each page sets its own, so pages without
   // metadata never claim the homepage as their canonical URL.
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "American Mega Mart — Groceries, Electronics, Fashion & More",
     description:
-      "Shop groceries and everyday essentials online in the USA. Free delivery on orders over $35.",
+      "Browse groceries and everyday essentials online in the USA. Orders are paused while we prepare to open.",
     images: ["https://www.americanmegamart.com/assets/hero.jpg"],
   },
   openGraph: {

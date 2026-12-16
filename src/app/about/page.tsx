@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics, pet food and everyday essentials, delivered across the USA.",
+    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics, pet food and everyday essentials, Orders are paused while we prepare to open.",
   path: "/about",
 });
 
@@ -20,9 +20,10 @@ export default function AboutPage() {
         <p>
           We started American Mega Mart to make everyday shopping simple:
           a wide range of products, clear prices shown before you pay,
-          and delivery to addresses anywhere in the United States. You
-          can browse the store, build your cart, and follow your order
-          from your account.
+          and delivery to addresses anywhere in the United States once
+          ordering opens. Right now orders are paused while we prepare
+          to open — you can browse the store, read our guides, and build
+          your cart; no payment is taken yet.
         </p>
       </PolicySection>
 
@@ -37,7 +38,7 @@ export default function AboutPage() {
           <Link href="/shop?category=Electronics" className="font-semibold text-navy underline">electronics</Link>,{" "}
           <Link href="/shop?category=Fashion" className="font-semibold text-navy underline">fashion</Link>, and{" "}
           <Link href="/shop?category=Household" className="font-semibold text-navy underline">household essentials</Link>,
-          with weekly deals on selected items. Product details, prices
+          with seasonal holiday items listed in December. Product details, prices
           and availability are shown on each product page in the{" "}
           <Link href="/shop" className="font-semibold text-navy underline">
             shop
@@ -48,8 +49,8 @@ export default function AboutPage() {
 
       <PolicySection heading="How we work">
         <p>
-          Orders are confirmed by email, and delivery is free on orders
-          over $35. If something arrives damaged, wrong or missing, our{" "}
+          When ordering opens, orders will be confirmed by email and
+          delivery is planned free on orders over $35. If something arrives damaged, wrong or missing, our{" "}
           <Link
             href="/refund-policy"
             className="font-semibold text-navy underline"

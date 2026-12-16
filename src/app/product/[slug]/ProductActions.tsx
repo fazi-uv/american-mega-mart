@@ -63,7 +63,7 @@ export default function ProductActions({ product }: { product: Product }) {
         </button>
       </div>
       <p className="mt-3 text-sm text-muted">
-        In stock · Free delivery on orders over $35 · Easy 7-day returns
+        Orders are paused while we prepare to open — you can add this to your cart now, and no payment is taken yet.
       </p>
     </div>
   );

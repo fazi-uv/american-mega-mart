@@ -26,9 +26,8 @@ export function productJsonLd(product: Product): Record<string, unknown> {
       "@type": "Offer",
       price: product.price,
       priceCurrency: "USD",
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+      // Availability omitted while checkout is paused — the store is
+      // not taking orders yet, so no stock claim is made in schema.
       url: `${SITE_URL}/product/${product.slug}`,
     },
   };
@@ -46,7 +45,7 @@ export function siteJsonLd(): Record<string, unknown> {
         logo: `${SITE_URL}/favicon.svg`,
         email: "orders@americanmegamart.com",
         description:
-          "Online general store in the USA selling groceries, food and drinks, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items, with free delivery on orders over $35.",
+          "Online general store in the USA selling groceries, food and drinks, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items, Orders are currently paused while the store prepares to open.",
       },
       {
         "@type": "WebSite",

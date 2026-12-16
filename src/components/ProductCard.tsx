@@ -39,7 +39,7 @@ export default function ProductCard({
         >
           <ProductImage product={product} priority={priority} />
         </Link>
-        {product.badge && (
+        {product.badge && product.badge !== "Best Seller" && (
           <span
             className={`absolute left-2.5 top-2.5 rounded-full px-[9px] py-1 text-[12.5px] font-extrabold ${badgeClass(product.badge)}`}
           >
@@ -79,20 +79,6 @@ export default function ProductCard({
           <span className="inline-block self-start rounded-full bg-leaf-bg px-2 py-[3px] text-[11.5px] font-extrabold uppercase tracking-[0.05em] text-leaf">
             EBT Eligible
           </span>
-        )}
-        {product.reviews > 0 && (
-        <p
-          className="flex flex-wrap items-center gap-x-1 text-sm tracking-[1px] text-amber"
-          aria-label={`Rated ${product.rating} out of 5`}
-        >
-          <span className="whitespace-nowrap">
-            {"★".repeat(Math.round(product.rating))}
-            {"☆".repeat(5 - Math.round(product.rating))}
-          </span>
-          <span className="whitespace-nowrap text-[13px] tracking-normal text-muted">
-            {product.rating.toFixed(1)} ({product.reviews})
-          </span>
-        </p>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pt-1.5">
           <span className="font-display text-[22px] font-bold leading-none sm:text-[26px]">

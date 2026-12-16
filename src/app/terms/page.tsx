@@ -36,8 +36,7 @@ export default function TermsPage() {
         <p>
           We sell groceries, food &amp; drinks, pet food, household and
           personal-care items, baby &amp; kids, electronics, fashion, beauty,
-          home &amp; living, sports, books, perfumes and more — 16 categories
-          and 78 products. All prices are in US dollars (USD) and include
+          home &amp; living, sports, books, perfumes and more. All prices are in US dollars (USD) and include
           any applicable taxes shown at checkout.
         </p>
         <p>
@@ -65,8 +64,8 @@ export default function TermsPage() {
 
       <PolicySection heading="Delivery">
         <p>
-          We deliver anywhere in the United States. Delivery is free on
-          orders over $35; for orders under $35 the delivery fee is shown at
+          When ordering opens, we plan to deliver anywhere in the United
+          States. Delivery is planned free on orders over $35; for orders under $35 the delivery fee is shown at
           checkout before you pay. Delivery times are stated on our{" "}
           <Link href="/shipping-policy" className="font-semibold text-navy underline">Shipping &amp; Cancellation</Link> page.
         </p>

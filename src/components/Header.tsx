@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useCart } from "@/lib/cart";
-import { CATEGORIES } from "@/lib/products";
+import { VISIBLE_CATEGORIES } from "@/lib/products";
 import { ORDERS_PAUSED, ORDERS_PAUSED_NOTICE } from "@/lib/store";
 import SearchSuggestions, { buildSuggestions } from "./SearchSuggestions";
 import AccountMenu from "./AccountMenu";
@@ -33,7 +33,7 @@ function NavLinks({ active }: { active: string | null }) {
       >
         All
       </Link>
-      {CATEGORIES.map((cat) => {
+      {VISIBLE_CATEGORIES.map((cat) => {
         const isActive = active === cat;
         return (
           <Link
@@ -54,7 +54,13 @@ function NavLinks({ active }: { active: string | null }) {
         href="/#deals"
         className="whitespace-nowrap border-b-[3px] border-transparent px-[13px] py-[11px] text-[14.5px] font-semibold text-[#ffb3b6] hover:border-amber hover:text-white"
       >
-        🔥 Deals
+        🎄 Holidays
+      </Link>
+      <Link
+        href="/guides"
+        className="whitespace-nowrap border-b-[3px] border-transparent px-[13px] py-[11px] text-[14.5px] font-semibold text-[#d7e5f2] hover:border-amber hover:text-white"
+      >
+        Guides
       </Link>
     </>
   );

@@ -15,17 +15,17 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "delivery",
     q: "Is delivery free?",
-    a: "Yes — delivery is free on orders over $35. For orders under $35, the delivery fee is calculated at checkout. Delivery takes 3 days.",
+    a: "Orders are paused while we prepare to open. When ordering opens, delivery is planned free on orders over $35; for orders under $35 the fee will be shown at checkout before you pay.",
   },
   {
     id: "ebt",
     q: "Do you accept EBT?",
-    a: "Yes — we have 14 EBT-eligible products. Browse them in the EBT-Eligible category on the Shop page.",
+    a: "We list EBT-eligible grocery items, tagged in the EBT-Eligible category on the Shop page. Checkout is paused right now, so no payment — including EBT — is taken yet.",
   },
   {
     id: "products",
     q: "What do you sell?",
-    a: "We carry 78 products across 16 categories — Groceries, Food & Drinks, Dairy & Eggs, Beverages, Pet Food, Household, Personal Care, Baby & Kids, Electronics, Fashion, Beauty, Home & Living, Sports, Books, Perfumes, and EBT-Eligible.",
+    a: "We list groceries, pet food, household and personal-care items, baby & kids, electronics, fashion, beauty, home & living (including Christmas decor and holiday tumblers), sports, books, perfumes, and EBT-eligible staples. Browse the Shop page by category.",
   },
   {
     id: "search",
@@ -35,7 +35,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "checkout",
     q: "Can I place an order right now?",
-    a: "Not yet — orders are temporarily paused and checkout is coming soon. You can already browse the store and add products to your cart; the Add to Cart button works.",
+    a: "Not yet — orders are paused while we prepare to open. You can browse the store, read our guides, and add products to your cart; no payment is taken yet.",
   },
   {
     id: "deliver-to",
@@ -118,7 +118,7 @@ const RULES: { patterns: string[]; reply: string }[] = [
   {
     patterns: ["hour", "open", "close"],
     reply:
-      "The store is getting ready to open — checkout is temporarily paused and coming soon. You can browse and add products to your cart in the meantime.",
+      "The store is preparing to open — checkout is paused and no payment is taken yet. You can browse, read our guides, and add products to your cart in the meantime.",
   },
 ];
 

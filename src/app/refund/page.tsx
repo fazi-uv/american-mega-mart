@@ -15,7 +15,7 @@ export default function RefundPage() {
   return (
     <PolicyPage
       title="Refund, Returns & Exchange"
-      intro="If something is wrong with your order, we will make it right. This page explains how to ask for a refund, a return or an exchange."
+      intro="Orders are paused while we prepare to open, so no orders or payments are being taken yet. This page explains how refunds, returns and exchanges will work once ordering opens."
     >
       <PolicySection heading="How to ask for a refund or return">
         <p>

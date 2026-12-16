@@ -63,11 +63,11 @@ export default function CartClient() {
         <div className="rounded-2xl border border-line bg-white p-4">
           {remaining > 0 ? (
             <p className="text-sm font-semibold text-ink">
-              Add {formatPrice(remaining)} more for free delivery
+              Add {formatPrice(remaining)} more to reach the planned free-delivery threshold ($35) when ordering opens
             </p>
           ) : (
             <p className="text-sm font-semibold text-leaf">
-              You have free delivery!
+              Your cart is over $35 — planned free delivery when ordering opens.
             </p>
           )}
           <div
@@ -76,7 +76,7 @@ export default function CartClient() {
             aria-valuenow={Math.round(progress)}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Progress towards free delivery"
+            aria-label="Progress towards the planned free delivery threshold"
           >
             <div
               className="h-full rounded-full bg-leaf transition-all"

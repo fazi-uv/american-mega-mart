@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Shipping & Cancellation",
   description:
-    "Shipping and delivery across the USA at American Mega Mart — delivery times, free delivery on orders over $35, delays, and how to cancel an order.",
+    "Shipping and delivery across the USA at American Mega Mart — delivery times when ordering opens, planned free delivery on orders over $35, delays, and how to cancel an order.",
   // Canonical version is /shipping-policy; this alias consolidates there.
   path: "/shipping-policy",
 });
@@ -15,11 +15,11 @@ export default function ShippingPage() {
   return (
     <PolicyPage
       title="Shipping & Cancellation"
-      intro="We deliver across the United States. This page explains delivery times, delivery fees, and how to cancel an order."
+      intro="Orders are paused while we prepare to open. This page explains how delivery, delivery fees, and cancellations will work once ordering opens."
     >
       <PolicySection heading="Where we deliver">
         <p>
-          We deliver to addresses anywhere in the United States. At
+          When ordering opens, we plan to deliver to addresses anywhere in the United States. At
           checkout, enter your full street address, city, state and ZIP
           code so your order reaches you without delay.
         </p>
@@ -31,7 +31,7 @@ export default function ShippingPage() {
 
       <PolicySection heading="How long delivery takes">
         <p>
-          Orders are delivered within{" "}
+          Once ordering opens, orders are planned to be delivered within{" "}
           <b>3 days</b> after the order is placed.
           You will receive a confirmation email when you order, and you
           can follow your order from your account —{" "}
@@ -41,7 +41,7 @@ export default function ShippingPage() {
 
       <PolicySection heading="Delivery fees">
         <p>
-          Delivery is <b>free on orders over $35</b>. For orders under
+          When ordering opens, delivery is planned <b>free on orders over $35</b>. For orders under
           $35, the delivery fee is calculated at checkout and shown to you
           before you pay — you always see the full total before placing
           the order.

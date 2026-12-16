@@ -38,8 +38,8 @@ export async function generateMetadata({
     ? `Shop ${validCategory} Online`
     : "Shop All Products — Groceries, Electronics & Fashion";
   const description = validCategory
-    ? `Shop ${validCategory.toLowerCase()} online at American Mega Mart — ${CATEGORY_SUBTITLE[validCategory as Category].toLowerCase()}, delivered across the USA. Free delivery on orders over $35.`
-    : "Browse all 78 products at American Mega Mart — groceries, pet food, baby & kids, electronics, fashion, beauty, books and perfumes. Filter by category or search by name.";
+    ? `Shop ${validCategory.toLowerCase()} online at American Mega Mart — ${CATEGORY_SUBTITLE[validCategory as Category].toLowerCase()}, listed with clear USD prices. Orders are paused while we prepare to open.`
+    : "Browse the American Mega Mart catalog — groceries, pet food, baby & kids, electronics, fashion, beauty, books and perfumes. Filter by category or search by name.";
   return {
     title,
     description,
@@ -67,14 +67,13 @@ export async function generateMetadata({
   };
 }
 
-export type SortKey = "featured" | "price-asc" | "price-desc" | "name" | "rating";
+export type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
 const SORT_KEYS: SortKey[] = [
   "featured",
   "price-asc",
   "price-desc",
   "name",
-  "rating",
 ];
 
 function filterAndSort({
@@ -108,9 +107,6 @@ function filterAndSort({
       break;
     case "name":
       sorted.sort((a, b) => a.name.localeCompare(b.name));
-      break;
-    case "rating":
-      sorted.sort((a, b) => b.rating - a.rating);
       break;
     default:
       break;
@@ -290,8 +286,8 @@ export default async function ShopPage({
       </h1>
       <p className="mt-2 text-muted">
         {category
-          ? `${CATEGORY_SUBTITLE[category]} — shop ${category.toLowerCase()} online at honest prices, delivered across the USA. Free delivery on orders over $35.`
-          : "Groceries, electronics, fashion, beauty, pet food and more — everything your home needs at honest prices. Free delivery on orders over $35."}
+          ? `${CATEGORY_SUBTITLE[category]} — shop ${category.toLowerCase()} online at honest prices, listed with clear USD prices. Orders are paused while we prepare to open.`
+          : "Groceries, electronics, fashion, beauty, pet food and more — everything your home needs at clear prices. Orders are paused while we prepare to open; browsing and your cart are open."}
       </p>
 
       <Suspense

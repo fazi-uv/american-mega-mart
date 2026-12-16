@@ -10,7 +10,8 @@ import {
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import ProductActions from "./ProductActions";
-import { SITE_URL, absoluteUrl, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/seo";
+import { getProductContent } from "@/lib/product-content";
 import { productImage } from "@/lib/images";
 
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product Not Found" };
-  const fullDescription = `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description} Free delivery on orders over $35.`;
+  const fullDescription = `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description} Orders are paused while the store prepares to open.`;
   const description =
     fullDescription.length > 160
       ? `${fullDescription.slice(0, 157).trimEnd()}…`
@@ -66,6 +67,7 @@ export default async function ProductPage({
   const product = getProduct(slug);
   if (!product) notFound();
 
+  const content = getProductContent(product.slug);
   const related = getProductsByCategory(product.category)
     .filter((p) => p.slug !== product.slug)
     .slice(0, 4);
@@ -94,6 +96,14 @@ export default async function ProductPage({
           ),
         }}
       />
+      {content && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd(content.faqs)),
+          }}
+        />
+      )}
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-brand">
           Home
@@ -123,22 +133,13 @@ export default async function ProductPage({
             >
               {product.category}
             </Link>
-            {product.badge ? ` · ${product.badge}` : ""}
+            {product.badge && product.badge !== "Best Seller" ? ` · ${product.badge}` : ""}
           </p>
           <h1 className="mt-2 font-display text-4xl font-bold uppercase leading-none text-ink sm:text-5xl">
             {product.name}
           </h1>
           <p className="mt-2 text-sm text-muted">
             {product.unit}
-            {product.reviews > 0 && (
-              <>
-                {" "}·{" "}
-                <span className="text-amber" aria-label={`Rated ${product.rating} out of 5`}>
-                  {"★".repeat(Math.round(product.rating))} {product.rating.toFixed(1)}
-                </span>{" "}
-                ({product.reviews} reviews)
-              </>
-            )}
           </p>
           <p className="mt-4 font-display text-4xl font-bold text-ink">
             {formatPrice(product.price)}
@@ -151,7 +152,7 @@ export default async function ProductPage({
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Delivery:</dt>
               <dd className="text-muted">
-                Free on orders over $35, across the USA.{" "}
+                Planned free on orders over $35 across the USA once ordering opens. Orders are paused right now.{" "}
                 <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
                   Shipping policy
                 </Link>
@@ -160,7 +161,7 @@ export default async function ProductPage({
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Returns:</dt>
               <dd className="text-muted">
-                Easy returns within 7 days.{" "}
+                Returns process explained in our policy; it applies once ordering opens.{" "}
                 <Link href="/refund-policy" className="font-semibold text-brand hover:underline">
                   Refund policy
                 </Link>
@@ -169,7 +170,7 @@ export default async function ProductPage({
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">Payment:</dt>
               <dd className="text-muted">
-                Secure card checkout via SafePay (coming soon). Questions?{" "}
+                Checkout is paused and no payment is taken yet. Questions?{" "}
                 <Link href="/help" className="font-semibold text-brand hover:underline">
                   Help Centre
                 </Link>
@@ -178,6 +179,44 @@ export default async function ProductPage({
           </dl>
         </div>
       </div>
+
+      {content && (
+        <section aria-labelledby="about-item-heading" className="mt-16 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <h2 id="about-item-heading" className="font-display text-[32px] font-bold uppercase leading-none text-ink">
+              About this item
+            </h2>
+            {content.intro.map((para) => (
+              <p key={para.slice(0, 40)} className="mt-4 leading-relaxed text-muted">{para}</p>
+            ))}
+            <h3 className="mt-8 text-lg font-bold text-ink">Highlights</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+              {content.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+            <h3 className="mt-8 text-lg font-bold text-ink">Good to know</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+              {content.goodToKnow.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+            <p className="mt-6 text-sm text-muted">
+              Listed in our catalog in December 2026. Read more in our{" "}
+              <Link href="/guides" className="font-semibold text-brand hover:underline">shopping guides</Link>.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-[32px] font-bold uppercase leading-none text-ink">
+              Questions
+            </h2>
+            <div className="mt-4 space-y-3">
+              {content.faqs.map((f) => (
+                <details key={f.q} className="rounded-2xl border border-line bg-white px-5 py-4 shadow-sm">
+                  <summary className="cursor-pointer text-[15.5px] font-bold leading-snug">{f.q}</summary>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-16">

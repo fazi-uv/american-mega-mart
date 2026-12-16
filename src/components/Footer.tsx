@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/products";
+import { VISIBLE_CATEGORIES } from "@/lib/products";
 
 /** Static year — new Date() is not allowed during prerendering (Next 16 cacheComponents). */
 const COPYRIGHT_YEAR = 2026;
 
 // Every category is linked from the footer (split over two columns),
 // so no category page depends only on the header nav for internal links.
-const SHOP_LINKS = CATEGORIES.slice(0, 8);
-const MORE_LINKS = CATEGORIES.slice(8);
+const SHOP_LINKS = VISIBLE_CATEGORIES.slice(0, 6);
+const MORE_LINKS = VISIBLE_CATEGORIES.slice(6);
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
             <p className="mt-2 text-[14.5px] leading-[1.55]">
               Your online mega mart for the USA — groceries, fashion, beauty,
               electronics and everyday essentials for your home. Honest
-              prices and fast delivery across America.
+              clear prices, with delivery across America when ordering opens.
             </p>
             <p className="mt-3 text-[14.5px] font-bold text-white">
               <Link href="/" className="hover:underline">
@@ -77,7 +77,7 @@ export default function Footer() {
                 href="/#deals"
                 className="block min-h-[28px] py-1 text-[14.5px] hover:text-white"
               >
-                Weekly Deals
+                Holiday Picks
               </Link>
             </nav>
           </div>
@@ -130,7 +130,7 @@ export default function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-2.5 border-t border-white/15 py-[14px] text-[13.5px]">
           <span>© {COPYRIGHT_YEAR} American Mega Mart</span>
-          <span>Next.js Store · Payment: SafePay · Hosting: Vercel</span>
+          <span><a href="/guides" className="hover:text-white hover:underline">Guides</a> · Orders paused while we prepare to open</span>
         </div>
       </div>
     </footer>

@@ -2,21 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  CATEGORIES,
   PRODUCTS,
+  VISIBLE_CATEGORIES,
   formatPrice,
 } from "@/lib/products";
 import { SITE_URL, faqJsonLd, siteJsonLd } from "@/lib/seo";
 import { FAQ_ITEMS } from "@/lib/help-bot";
 import ProductCard from "@/components/ProductCard";
-import Countdown from "@/components/Countdown";
+import { GUIDES } from "@/lib/guides";
 
 export const metadata: Metadata = {
   // Absolute title: the layout template would otherwise append the
   // brand a second time and push the title far past display length.
   title: { absolute: "American Mega Mart — Online Grocery Store USA" },
   description:
-    "Shop groceries, electronics, fashion, beauty, pet food and everyday essentials at American Mega Mart, delivered across the USA. Free delivery over $35.",
+    "Shop groceries, electronics, fashion, beauty, pet food and everyday essentials at American Mega Mart, with clear USD prices. Orders are paused while we prepare to open.",
   keywords: [
     "online grocery store USA",
     "buy groceries online USA",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "American Mega Mart — Online Grocery Store USA",
     description:
-      "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — delivered across the USA. Free delivery on orders over $35.",
+      "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — with clear USD prices. Orders are paused while we prepare to open.",
     url: `${SITE_URL}/`,
     siteName: "American Mega Mart",
     locale: "en_US",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "American Mega Mart — Online Grocery Store USA",
     description:
-      "Shop groceries and everyday essentials online in the USA. Free delivery on orders over $35.",
+      "Browse groceries and everyday essentials online in the USA. Orders are paused while we prepare to open.",
     images: [`${SITE_URL}/assets/hero.jpg`],
   },
   robots: { index: true, follow: true },
@@ -64,18 +64,18 @@ const FEATURED_SLUGS = [
 const PERKS = [
   {
     icon: "🚚",
-    title: "Free delivery $35+",
-    text: "Fast, free delivery on orders above $35, anywhere in the USA.",
+    title: "Delivery when we open",
+    text: "Planned free delivery on orders over $35 once ordering opens.",
   },
   {
     icon: "🛍️",
-    title: "16 categories, one store",
+    title: "Everyday categories, one store",
     text: "Groceries, fashion, beauty and electronics — everything in one place",
   },
   {
-    icon: "🔒",
-    title: "Secure checkout",
-    text: "Secure card payments powered by SafePay",
+    icon: "⏸",
+    title: "Orders paused",
+    text: "Browse and build your cart now; checkout opens soon",
   },
   {
     icon: "💳",
@@ -88,17 +88,17 @@ const STEPS = [
   {
     n: "1",
     title: "🛒 Add to cart",
-    text: "Pick your groceries and everyday essentials and add them to your cart. Free delivery on orders over $35.",
+    text: "Pick your groceries and everyday essentials and add them to your cart while we prepare to open.",
   },
   {
     n: "2",
-    title: "💳 Pay by card",
-    text: "Check out securely with card payment powered by SafePay — fast and secure for shoppers across the USA.",
+    title: "💳 Checkout opens soon",
+    text: "Orders are paused right now and no payment is taken. Your cart stays saved on this device.",
   },
   {
     n: "3",
-    title: "🚚 Delivered to your door",
-    text: "Your order is delivered straight to your door, anywhere in the USA.",
+    title: "🚚 Delivery at launch",
+    text: "When ordering opens, delivery will be planned across the USA, free on orders over $35.",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function HomePage() {
   const featured = FEATURED_SLUGS.map(
     (slug) => PRODUCTS.find((p) => p.slug === slug)!,
   ).filter(Boolean);
-  const deals = PRODUCTS.filter((p) => p.badge === "Best Seller").slice(0, 8);
+  const deals = PRODUCTS.filter((p) => p.badge === "New").slice(0, 8);
 
   return (
     <div className="mx-auto max-w-[1240px] px-4">
@@ -146,7 +146,7 @@ export default function HomePage() {
               ,{" "}
               <Link href="/shop?category=Electronics" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">electronics</Link>{" "}
               and home essentials online — everything your family needs in
-              one American store, at honest prices, delivered to your door.
+              one American store, at clear prices. Orders are paused while we prepare to open.
             </p>
             <div className="mt-1 flex flex-wrap gap-2.5">
               <Link
@@ -171,14 +171,14 @@ export default function HomePage() {
               </div>
               <div>
                 <b className="block font-display text-2xl">
-                  {CATEGORIES.length}
+                  {VISIBLE_CATEGORIES.length}
                 </b>
                 <span className="text-[13px] text-[#a9c2da]">Categories</span>
               </div>
               <div>
-                <b className="block font-display text-2xl">$35</b>
+                <b className="block font-display text-2xl">Paused</b>
                 <span className="text-[13px] text-[#a9c2da]">
-                  Free delivery from
+                  Orders, while we prepare
                 </span>
               </div>
             </div>
@@ -214,7 +214,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Deals of the Week */}
+      {/* Holiday picks */}
       <section
         id="deals"
         aria-labelledby="deals-heading"
@@ -226,13 +226,13 @@ export default function HomePage() {
               id="deals-heading"
               className="font-display text-[32px] uppercase leading-none"
             >
-              🔥 Deals of the Week
+              🎄 New for the holidays
             </h2>
             <p className="mt-1 text-[15px] text-[#b9cee2]">
-              New deals every Monday — fresh picks every week
+              Christmas decor and holiday tumblers, newly listed
             </p>
           </div>
-          <Countdown />
+          <Link href="/guides" className="text-[15px] font-bold text-amber hover:underline">Read our guides →</Link>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
           {deals.map((product) => (
@@ -241,7 +241,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Best sellers */}
+      {/* Everyday essentials */}
       <section
         aria-labelledby="featured-heading"
         className="mt-[38px]"
@@ -251,7 +251,7 @@ export default function HomePage() {
             id="featured-heading"
             className="font-display text-[32px] uppercase leading-none"
           >
-            Best sellers this week
+            Everyday essentials
           </h2>
           <Link
             href="/shop"
@@ -331,10 +331,41 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Guides */}
+      <section aria-labelledby="guides-heading" className="mt-[38px]">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3.5">
+          <div>
+            <h2 id="guides-heading" className="font-display text-[32px] uppercase leading-none">
+              Shopping guides
+            </h2>
+            <p className="mt-1 text-[15px] text-muted">
+              Practical, original guides from the American Mega Mart team.
+            </p>
+          </div>
+          <Link href="/guides" className="text-[15px] font-bold text-brand hover:underline">
+            All guides →
+          </Link>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {GUIDES.map((guide) => (
+            <article key={guide.slug} className="rounded-[14px] border border-line bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-brand">{guide.category}</p>
+              <h3 className="mt-2 text-[17px] font-bold leading-snug">
+                <Link href={`/guides/${guide.slug}`} className="hover:text-brand">{guide.title}</Link>
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted">{guide.description}</p>
+              <p className="mt-3 text-[13px] text-muted">
+                <time dateTime={guide.datePublished}>December 16, 2026</time> · {guide.readingMinutes} min read
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Price note */}
       <p className="mt-[38px] text-center text-[13.5px] text-muted">
-        All prices in USD. Free delivery on orders over{" "}
-        {formatPrice(35)}. New products added every week. See our{" "}
+        All prices in USD. Orders are paused while we prepare to open; planned free delivery on orders over{" "}
+        {formatPrice(35)} once ordering opens. See our{" "}
         <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
           shipping policy
         </Link>{" "}

@@ -14,11 +14,13 @@
 export const ORDERS_PAUSED = true;
 
 export const ORDERS_PAUSED_NOTICE =
-  "Orders temporarily paused — coming soon";
+  "Orders are paused while we prepare to open — browsing and your cart are open";
+
+export const ORDERS_PAUSED_SHORT = "Orders paused — store opening soon";
 
 /** Message shown when a shopper taps a locked buy button. */
 export const ORDERS_LOCKED_TOAST =
-  "🔒 Buying is paused for now — coming soon";
+  "🔒 Checkout is paused while we prepare to open — your cart is saved";
 
 /**
  * Tells the site-wide toast (mounted once in the root layout) to show the
