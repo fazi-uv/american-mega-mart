@@ -271,12 +271,16 @@ export default function Header() {
 
       {/* Main bar: logo, account + cart icons, search (full-width row on phones) */}
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-[12px] gap-y-2 px-4 py-2.5 md:gap-x-[18px] md:py-3.5">
-        <Link href="/" className="shrink-0 leading-[0.95]" aria-label="American Mega Mart home">
+        <Link href="/" className="flex shrink-0 items-center gap-2 leading-[0.95]" aria-label="American Mega Mart home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/favicon.svg" alt="" width={44} height={44} className="h-11 w-11 rounded-[10px]" />
+          <span>
           <span className="block font-display text-[15px] font-bold tracking-[0.28em] text-[#8fc3f0]">
             AMERICAN
           </span>
           <span className="block font-display text-[26px] font-bold text-white sm:text-[32px]">
             MEGA <em className="not-italic text-[#ff5a5f]">MART</em>
+          </span>
           </span>
         </Link>
 

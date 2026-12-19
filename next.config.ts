@@ -15,9 +15,6 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ]}];
   },
-  async rewrites() {
-    return [{ source: "/favicon.ico", destination: "/favicon.svg" }];
-  },
   partialPrefetching: true,
   turbopack: {
     rules: {
