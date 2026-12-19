@@ -1,6 +1,6 @@
 # American Mega Mart
 
-> American Mega Mart is an online general store for shoppers across the United States. It sells groceries, food and drinks, dairy and eggs, beverages, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items. Orders are currently paused while the store prepares to open; visitors can browse products, read guides, and add items to the cart, but no payment is taken yet. When ordering opens, delivery is planned free on orders over $35. Contact: orders@americanmegamart.com
+> American Mega Mart is an online general store for shoppers across the United States. It sells groceries, pet food, household essentials, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items. Orders are currently paused while the store prepares to open; visitors can browse products, read guides, and add items to the cart, but no payment is taken yet. When ordering opens, delivery is planned free on orders over $35. Contact: orders@americanmegamart.com
 
 ## Main pages
 
