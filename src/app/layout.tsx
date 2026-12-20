@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | American Mega Mart",
   },
   description:
-    "American Mega Mart is your online general store in the USA — groceries, electronics, fashion, beauty, pet food and everyday essentials, with clear USD prices. Orders are paused while we prepare to open.",
+    "American Mega Mart is your online general store in the USA — groceries, electronics, fashion, beauty, pet food and everyday essentials, with clear USD prices and practical shopping guides.",
   keywords: [
     "American Mega Mart",
     "online grocery store USA",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "American Mega Mart — Groceries, Electronics, Fashion & More",
     description:
-      "Browse groceries and everyday essentials online in the USA. Orders are paused while we prepare to open.",
+      "Browse groceries and everyday essentials online in the USA.",
     images: ["https://www.americanmegamart.com/assets/hero.jpg"],
   },
   openGraph: {

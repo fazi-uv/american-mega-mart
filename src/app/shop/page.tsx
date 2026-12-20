@@ -38,7 +38,7 @@ export async function generateMetadata({
     ? `Shop ${validCategory} Online`
     : "Shop All Products — Groceries, Electronics & Fashion";
   const description = validCategory
-    ? `Shop ${validCategory.toLowerCase()} online at American Mega Mart — ${CATEGORY_SUBTITLE[validCategory as Category].toLowerCase()}, listed with clear USD prices. Orders are paused while we prepare to open.`
+    ? `Shop ${validCategory.toLowerCase()} online at American Mega Mart — ${CATEGORY_SUBTITLE[validCategory as Category].toLowerCase()}, listed with clear USD prices and helpful product details.`
     : "Browse the American Mega Mart catalog — groceries, pet food, baby & kids, electronics, fashion, beauty, books and perfumes. Filter by category or search by name.";
   return {
     title,
@@ -286,8 +286,8 @@ export default async function ShopPage({
       </h1>
       <p className="mt-2 text-muted">
         {category
-          ? `${CATEGORY_SUBTITLE[category]} — shop ${category.toLowerCase()} online at honest prices, listed with clear USD prices. Orders are paused while we prepare to open.`
-          : "Groceries, electronics, fashion, beauty, pet food and more — everything your home needs at clear prices. Orders are paused while we prepare to open; browsing and your cart are open."}
+          ? `${CATEGORY_SUBTITLE[category]} — shop ${category.toLowerCase()} online at honest prices, listed with clear USD prices and helpful product details.`
+          : "Groceries, electronics, fashion, beauty, pet food and more — everything your home needs at clear prices, with guides to help you compare and plan."}
       </p>
 
       <Suspense

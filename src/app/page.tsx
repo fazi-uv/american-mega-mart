@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // brand a second time and push the title far past display length.
   title: { absolute: "American Mega Mart — Online Grocery Store USA" },
   description:
-    "Shop groceries, electronics, fashion, beauty, pet food and everyday essentials at American Mega Mart, with clear USD prices. Orders are paused while we prepare to open.",
+    "Shop groceries, electronics, fashion, beauty, pet food and everyday essentials at American Mega Mart, with clear USD prices, practical shopping guides and everyday essentials for US homes.",
   keywords: [
     "online grocery store USA",
     "buy groceries online USA",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "American Mega Mart — Online Grocery Store USA",
     description:
-      "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — with clear USD prices. Orders are paused while we prepare to open.",
+      "Groceries, electronics, fashion, beauty, pet food, baby & kids, books, perfumes and more — with clear USD prices, practical shopping guides and everyday essentials for US homes.",
     url: `${SITE_URL}/`,
     siteName: "American Mega Mart",
     locale: "en_US",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "American Mega Mart — Online Grocery Store USA",
     description:
-      "Browse groceries and everyday essentials online in the USA. Orders are paused while we prepare to open.",
+      "Browse groceries, pet food, beauty, electronics and everyday essentials online in the USA.",
     images: [`${SITE_URL}/assets/hero.jpg`],
   },
   robots: { index: true, follow: true },
@@ -64,8 +64,8 @@ const FEATURED_SLUGS = [
 const PERKS = [
   {
     icon: "🚚",
-    title: "Delivery when we open",
-    text: "Planned free delivery on orders over $35 once ordering opens.",
+    title: "Clear delivery policy",
+    text: "Planned free delivery on orders over $35; details in our shipping policy.",
   },
   {
     icon: "🛍️",
@@ -73,9 +73,9 @@ const PERKS = [
     text: "Groceries, fashion, beauty and electronics — everything in one place",
   },
   {
-    icon: "⏸",
-    title: "Orders paused",
-    text: "Browse and build your cart now; checkout opens soon",
+    icon: "📖",
+    title: "Helpful shopping guides",
+    text: "Original guides on groceries, pet care, cleaning and home essentials",
   },
   {
     icon: "💳",
@@ -88,17 +88,17 @@ const STEPS = [
   {
     n: "1",
     title: "🛒 Add to cart",
-    text: "Pick your groceries and everyday essentials and add them to your cart while we prepare to open.",
+    text: "Pick groceries and everyday essentials, compare sizes and prices, and save items to your cart.",
   },
   {
     n: "2",
-    title: "💳 Checkout opens soon",
-    text: "Orders are paused right now and no payment is taken. Your cart stays saved on this device.",
+    title: "💳 Review before you buy",
+    text: "Checkout is not open yet and no payment is taken. Your cart stays saved on this device.",
   },
   {
     n: "3",
-    title: "🚚 Delivery at launch",
-    text: "When ordering opens, delivery will be planned across the USA, free on orders over $35.",
+    title: "🚚 Plan your order",
+    text: "Read our shipping and refund policies so you know how delivery and returns will work.",
   },
 ];
 
@@ -146,7 +146,7 @@ export default function HomePage() {
               ,{" "}
               <Link href="/shop?category=Electronics" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4 hover:text-amber">electronics</Link>{" "}
               and home essentials online — everything your family needs in
-              one American store, at clear prices. Orders are paused while we prepare to open.
+              one American store, at clear prices, with original guides to help you choose well.
             </p>
             <div className="mt-1 flex flex-wrap gap-2.5">
               <Link
@@ -176,9 +176,9 @@ export default function HomePage() {
                 <span className="text-[13px] text-[#a9c2da]">Categories</span>
               </div>
               <div>
-                <b className="block font-display text-2xl">Paused</b>
+                <b className="block font-display text-2xl">{GUIDES.length}</b>
                 <span className="text-[13px] text-[#a9c2da]">
-                  Orders, while we prepare
+                  Shopping guides
                 </span>
               </div>
             </div>
@@ -364,7 +364,7 @@ export default function HomePage() {
 
       {/* Price note */}
       <p className="mt-[38px] text-center text-[13.5px] text-muted">
-        All prices in USD. Orders are paused while we prepare to open; planned free delivery on orders over{" "}
+        All prices in USD. Planned free delivery on orders over{" "}
         {formatPrice(35)} once ordering opens. See our{" "}
         <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">
           shipping policy

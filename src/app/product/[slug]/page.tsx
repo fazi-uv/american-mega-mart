@@ -13,6 +13,7 @@ import ProductActions from "./ProductActions";
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/seo";
 import { getProductContent } from "@/lib/product-content";
 import { productImage } from "@/lib/images";
+import { GUIDES } from "@/lib/guides";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product Not Found" };
-  const fullDescription = `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description} Orders are paused while the store prepares to open.`;
+  const fullDescription = `${product.name} (${product.unit}) — ${formatPrice(product.price)} at American Mega Mart. ${product.description} Compare details, related items and shopping guides at American Mega Mart.`;
   const description =
     fullDescription.length > 160
       ? `${fullDescription.slice(0, 157).trimEnd()}…`
@@ -68,6 +69,7 @@ export default async function ProductPage({
   if (!product) notFound();
 
   const content = getProductContent(product.slug);
+  const relatedGuides = GUIDES.filter((g) => g.relatedProductSlugs.includes(product.slug) || g.category === product.category).slice(0, 3);
   const related = getProductsByCategory(product.category)
     .filter((p) => p.slug !== product.slug)
     .slice(0, 4);
@@ -215,6 +217,36 @@ export default async function ProductPage({
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {!content && (
+        <section aria-labelledby="buying-notes-heading" className="mt-16 max-w-3xl">
+          <h2 id="buying-notes-heading" className="font-display text-[32px] font-bold uppercase leading-none text-ink">Buying notes</h2>
+          <p className="mt-4 leading-relaxed text-muted">
+            {product.name} is listed in our {product.category} catalog as {product.unit} at {formatPrice(product.price)}.
+            {" "}{product.description} Before you buy, compare the size and unit price with similar items in{" "}
+            <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="font-semibold text-brand hover:underline">{product.category}</Link>,
+            check the details on the packaging when it arrives, and keep your receipt for any return.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted">
+            Questions about this item, delivery or returns? Read our{" "}
+            <Link href="/help" className="font-semibold text-brand hover:underline">Help Centre</Link>,{" "}
+            <Link href="/shipping-policy" className="font-semibold text-brand hover:underline">shipping policy</Link> and{" "}
+            <Link href="/refund-policy" className="font-semibold text-brand hover:underline">refund policy</Link>,
+            or email <a href="mailto:orders@americanmegamart.com" className="font-semibold text-brand hover:underline">orders@americanmegamart.com</a>.
+            Checkout is not open yet and no payment is taken; you can save this item to your cart meanwhile.
+          </p>
+          {relatedGuides.length > 0 && (
+            <>
+              <h3 className="mt-8 text-lg font-bold text-ink">Related shopping guides</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+                {relatedGuides.map((g) => (
+                  <li key={g.slug}><Link href={`/guides/${g.slug}`} className="font-semibold text-brand hover:underline">{g.title}</Link></li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       )}
 

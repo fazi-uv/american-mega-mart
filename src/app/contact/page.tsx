@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <PolicyPage
       title="Contact Us"
-      intro="We are happy to help with orders, delivery, refunds, or anything else about the store. Email or WhatsApp is the fastest way to reach us."
+      intro="We are happy to help with products, delivery, refunds, or anything else about the store. Checkout is not open yet and no payment is taken; email is the fastest way to reach us."
     >
       <PolicySection heading="Email us">
         <p>

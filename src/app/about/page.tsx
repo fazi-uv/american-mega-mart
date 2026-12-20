@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics, pet food and everyday essentials, Orders are paused while we prepare to open.",
+    "About American Mega Mart, your online mega mart for groceries, fashion, beauty, electronics, pet food and everyday essentials, with clear USD prices and original shopping guides.",
   path: "/about",
 });
 
@@ -20,10 +20,10 @@ export default function AboutPage() {
         <p>
           We started American Mega Mart to make everyday shopping simple:
           a wide range of products, clear prices shown before you pay,
-          and delivery to addresses anywhere in the United States once
-          ordering opens. Right now orders are paused while we prepare
-          to open — you can browse the store, read our guides, and build
-          your cart; no payment is taken yet.
+          and clear information before you buy. Checkout is not open
+          yet, so no payment is taken; meanwhile you can browse the
+          catalog, read our original guides, compare products, and
+          build your cart.
         </p>
       </PolicySection>
 

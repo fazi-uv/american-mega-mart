@@ -181,8 +181,8 @@ export default async function GuidePage({
             Products in this guide
           </h2>
           <p className="mt-2 text-[15px] text-muted">
-            Listed in our catalog with clear USD prices. Orders are paused
-            while we prepare to open — you can add items to your cart now.
+            Listed in our catalog with clear USD prices. Checkout is not
+            open yet; you can compare items and save them to your cart.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
             {related.map((p) => (

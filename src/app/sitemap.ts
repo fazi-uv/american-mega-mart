@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${SITE_URL}/guides`,
-      lastModified: new Date("2026-12-16"),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },

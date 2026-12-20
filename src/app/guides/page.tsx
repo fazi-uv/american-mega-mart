@@ -35,7 +35,7 @@ export default function GuidesPage() {
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
         Practical, original guides written by the American Mega Mart team —
         holiday decorating, tumbler care, and stocking up on everyday
-        essentials. Orders are paused while we prepare to open, so use these
+        essentials. Use these
         guides to plan your cart.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

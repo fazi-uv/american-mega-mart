@@ -45,7 +45,7 @@ export function siteJsonLd(): Record<string, unknown> {
         logo: `${SITE_URL}/favicon.svg`,
         email: "orders@americanmegamart.com",
         description:
-          "Online general store in the USA selling groceries, food and drinks, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items, Orders are currently paused while the store prepares to open.",
+          "Online general store in the USA selling groceries, food and drinks, pet food, household essentials, personal care, baby and kids products, electronics, fashion, beauty, home and living products, sports products, books, perfumes, and EBT-eligible grocery items, The site publishes original shopping guides and clear product information; checkout is not open yet and no payment is taken.",
       },
       {
         "@type": "WebSite",

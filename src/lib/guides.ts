@@ -417,6 +417,43 @@ export const GUIDES: Guide[] = [
     ],
     relatedProductSlugs: [],
   },
+  {
+    slug: "pantry-staples-shopping-list",
+    title: "Pantry Staples Shopping List: 25 Basics That Make Weeknight Cooking Easy",
+    description: "A practical pantry staples list for U.S. homes: grains, beans, oils, spices and baking basics, how to store them, and how to avoid buying duplicates.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 5, category: "Groceries",
+    intro: "A stocked pantry turns a tired weeknight into a simple meal instead of a takeout order. You do not need a chef's store cupboard; about twenty-five basics cover most home cooking, from rice bowls and pasta to soups, curries and baking.",
+    sections: [
+      { heading: "Grains and pasta", paragraphs: ["Long-grain or basmati rice, pasta in one short and one long shape, rolled oats, and whole wheat flour cover breakfasts, dinners and baking. Store grains in sealed containers away from heat, label the date you opened them, and use older stock first so nothing sits for years.", "Buy the size your household actually finishes. A large bag is only cheaper per pound if you use it before it goes stale or attracts pantry pests."] },
+      { heading: "Beans, lentils and canned goods", paragraphs: ["Canned beans, chickpeas, diced tomatoes, tomato paste and coconut milk make soups and curries possible with almost no fresh shopping. Dry lentils cook quickly without soaking and keep for months. Rinse canned beans to reduce sodium, and keep one can of each staple as a backup rather than a wall of duplicates."] },
+      { heading: "Oils, vinegar and sauces", paragraphs: ["A neutral cooking oil, extra virgin olive oil for finishing, one vinegar, soy sauce, hot sauce and mustard handle most dressings and marinades. Oils go rancid with heat and light, so keep them in a cool cupboard, not beside the stove, and smell before using an old bottle."] },
+      { heading: "Spices and baking basics", paragraphs: ["Salt, black pepper, garlic powder, paprika, cumin, cinnamon and a mixed curry or Italian seasoning cover a surprising range of meals. Ground spices lose strength over time, so buy small jars and replace them when they smell faint. Baking powder, baking soda, sugar, brown sugar and vanilla complete the shelf."] },
+      { heading: "A simple restock routine", paragraphs: ["Once a month, spend ten minutes checking dates, wiping shelves and writing down what is low. Keep the list on your phone grouped by store aisle. Restocking little and often keeps the pantry fresh, prevents duplicate buying, and makes the weekly shop faster."] },
+    ],
+    faqs: [
+      { q: "How long do pantry staples keep?", a: "It varies by item and storage. Follow package dates, keep food sealed and dry, and discard anything with off smells, moisture or pest signs." },
+      { q: "What are the first five staples to buy?", a: "Rice, pasta, canned beans, diced tomatoes and a cooking oil let you make many simple meals with fresh vegetables or protein." },
+    ],
+    relatedProductSlugs: ["basmati-rice-5lb", "whole-wheat-flour-10lb", "extra-virgin-olive-oil-1l"],
+  },
+  {
+    slug: "how-to-compare-unit-prices",
+    title: "How to Compare Unit Prices: Save Money Without Buying More Than You Need",
+    description: "Learn to compare unit prices per ounce, pound and count, spot shrinkflation, and decide when a bigger pack really saves money for your household.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 4, category: "Groceries",
+    intro: "The bigger pack is not always the better deal, and the lowest sticker price is not always the cheapest way to buy. Unit price, the cost per ounce, pound or item, cuts through pack sizes and promotions so you can compare fairly in seconds.",
+    sections: [
+      { heading: "Find the unit price", paragraphs: ["Shelf tags in many U.S. stores show price per ounce, per pound or per count in small print. Online, divide the price by the weight or count yourself: a 12-ounce bag at six dollars costs fifty cents per ounce. Compare only the same unit, and watch for tags that switch between per ounce and per pound."] },
+      { heading: "Watch for shrinkflation", paragraphs: ["Brands sometimes keep the price and quietly reduce the weight. A cereal box, coffee bag or detergent bottle may hold less than last year while looking the same on the shelf. Checking net weight each time you buy staples catches this, and unit price makes the increase obvious."] },
+      { heading: "Bigger is only better if you use it", paragraphs: ["A warehouse-size pack saves money only if your household finishes it before it expires, goes stale or takes over your storage. Perishables, spices and cleaning chemicals often work out cheaper in regular sizes. Non-perishables you use weekly, like rice, paper towels and laundry detergent, are the safest bulk buys."] },
+      { heading: "Count promotions honestly", paragraphs: ["Buy-one-get-one offers halve the unit price only if you need both items. Coupon and loyalty prices should be compared after the discount, and multipacks should be checked against the single-item unit price, since bundles are sometimes priced higher per unit than singles."] },
+    ],
+    faqs: [
+      { q: "What is unit price?", a: "The cost per standard unit, such as per ounce, per pound or per item, which lets you compare different pack sizes fairly." },
+      { q: "Is bulk buying always cheaper?", a: "No. It is cheaper per unit only when you use the full amount before it expires or goes stale, and when the unit price is actually lower." },
+    ],
+    relatedProductSlugs: ["basmati-rice-5lb", "paper-towels-6rolls", "laundry-detergent-100oz"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
