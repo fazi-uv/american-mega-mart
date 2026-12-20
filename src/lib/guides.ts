@@ -345,6 +345,78 @@ export const GUIDES: Guide[] = [
       "ebt-large-white-eggs-60ct",
     ],
   },
+  {
+    slug: "how-to-read-a-nutrition-label",
+    title: "How to Read a Nutrition Label: Serving Size, Sodium, and Added Sugars",
+    description: "A plain-English guide to U.S. nutrition labels: serving size, calories, sodium, added sugars, fiber, and percent daily value, with a simple shopping routine.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 4, category: "Groceries",
+    intro: "A nutrition label looks dense, but five lines do most of the work: serving size, calories, sodium, added sugars, and fiber. Read those in order and you can compare two similar products in under a minute, without turning grocery shopping into homework.",
+    sections: [
+      { heading: "Start with serving size", paragraphs: ["Every number on the label describes one serving, not the whole package. A bottle that looks like one drink may list two or three servings, which means the calories and sugar you actually get are two or three times the printed line. Check servings per container first, then judge the rest of the label against how much you will really eat or drink.", "When comparing two brands, compare the same amount. If one cereal lists a 40-gram serving and another lists 60 grams, the bigger serving will look worse on almost every line even if the recipes are identical."] },
+      { heading: "Sodium and added sugars are the lines most people miss", paragraphs: ["Sodium hides in bread, sauces, soups, cheese, and frozen meals, not just in salty snacks. A single frozen entree can carry half a day of sodium. Added sugars are listed separately from total sugars, which helps you tell the difference between sugar that occurs naturally in milk or fruit and sugar the manufacturer put in."] },
+      { heading: "Use percent daily value as a shortcut", paragraphs: ["Percent daily value tells you whether a serving is low or high in a nutrient for a 2,000-calorie reference diet. As a rough rule, five percent or less is low and twenty percent or more is high. That shortcut works in both directions: look for high fiber, protein, and potassium, and keep sodium and added sugars toward the low end when you can."] },
+      { heading: "A one-minute routine in the aisle", paragraphs: ["Pick up the product, check the serving size, glance at sodium and added sugars, then look for fiber. If two options are close, choose the one with the shorter ingredient list you recognise. You do not need a perfect score on every item; small swaps on the foods you buy every week matter more than rare treats."] },
+    ],
+    faqs: [
+      { q: "Is percent daily value based on my personal diet?", a: "No. It uses a 2,000-calorie reference diet so labels can be compared consistently. Your own needs may be higher or lower." },
+      { q: "Does total sugar include fruit and milk sugar?", a: "Yes. Total sugars includes naturally occurring sugars, while the added sugars line shows only what was added during processing." },
+    ],
+    relatedProductSlugs: ["basmati-rice-5lb", "whole-bean-coffee-12oz"],
+  },
+  {
+    slug: "pet-food-labels-explained",
+    title: "Pet Food Labels Explained: Life Stage, Guaranteed Analysis, and Feeding Amounts",
+    description: "How to read dog and cat food labels: life-stage statements, guaranteed analysis, ingredient order, and feeding guides, so you can choose food with confidence.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 4, category: "Pet Food",
+    intro: "Pet food bags carry a lot of marketing on the front and the useful facts on the back. Three panels matter most: the nutritional adequacy statement, the guaranteed analysis, and the feeding guide. This guide explains each one in plain language.",
+    sections: [
+      { heading: "Check the life-stage statement first", paragraphs: ["Look for a statement that the food is complete and balanced for a life stage: growth for puppies and kittens, maintenance for adult pets, or all life stages. A food labelled only for intermittent or supplemental feeding is a treat or topper, not a full diet, however healthy the front of the bag looks."] },
+      { heading: "Guaranteed analysis, without the confusion", paragraphs: ["Crude protein and crude fat are minimums, while crude fiber and moisture are maximums. Wet food shows much lower protein percentages than dry food because most of the can is water; that does not mean the wet food has less protein once the water is accounted for. Compare foods of the same type, and ask your veterinarian if your pet has a medical condition that changes what they should eat."] },
+      { heading: "Ingredients are listed by weight", paragraphs: ["Ingredients appear in descending order by weight before cooking. Fresh meat contains a lot of water, so it can rank first while contributing less dry nutrition than a meat meal listed second. Neither is automatically better; the overall formula and the adequacy statement matter more than any single ingredient position."] },
+      { heading: "Feeding guides are a starting point", paragraphs: ["The cups-per-day chart assumes an average pet. Age, neuter status, activity, and body condition all change the right amount. Start at the low end of the range, weigh your pet monthly, and adjust in small steps. Treats should stay a small share of daily calories."] },
+    ],
+    faqs: [
+      { q: "What does complete and balanced mean?", a: "It means the food is formulated to meet recognised nutrient profiles for the stated life stage when fed as the main diet." },
+      { q: "Should I switch foods suddenly?", a: "No. Transition over about a week, mixing increasing amounts of the new food with the old, to reduce stomach upset." },
+    ],
+    relatedProductSlugs: ["premium-dog-food-15lb", "cat-litter-clumping-20lb"],
+  },
+  {
+    slug: "home-cleaning-supplies-checklist",
+    title: "Home Cleaning Supplies Checklist: What to Keep in Every Room",
+    description: "A room-by-room cleaning supplies checklist for U.S. homes: kitchen, bathroom, laundry, and floors, plus safe storage and what you can skip buying.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 4, category: "Household",
+    intro: "Most homes need fewer cleaning products than the aisle suggests. A short list of versatile supplies, stored where you use them, cleans faster than a cabinet of single-purpose bottles. Here is a practical room-by-room checklist.",
+    sections: [
+      { heading: "Kitchen basics", paragraphs: ["Dish soap, a degreasing all-purpose spray, microfiber cloths, a scrub brush, and trash bags handle nearly every kitchen job. Keep a separate cloth for counters and one for the floor, and wash cloths hot after use. For stainless steel, a damp microfiber cloth wiped with the grain usually beats a specialty polish."] },
+      { heading: "Bathroom basics", paragraphs: ["A bathroom cleaner for soap scum, a toilet brush and cleaner, glass cleaner, and paper towels or washable cloths cover the room. Ventilate while cleaning, never mix bleach with ammonia or acidic cleaners, and give disinfectants the contact time printed on the label instead of wiping them off immediately."] },
+      { heading: "Laundry and floors", paragraphs: ["Laundry detergent, stain remover, and a mesh bag for delicates are enough for most loads; more detergent than the cap line does not clean better and can leave residue. For floors, match the product to the surface: sealed wood, laminate, tile, and vinyl each have limits, and a barely damp mop is safer than a soaking one on wood and laminate."] },
+      { heading: "Store safely and buy less", paragraphs: ["Keep chemicals in their original labelled containers, away from food, and locked or high up if children or pets are in the home. Before buying a new specialty product, ask whether an all-purpose cleaner and a cloth already do the job. Fewer bottles means less clutter, less waste, and lower cost per clean."] },
+    ],
+    faqs: [
+      { q: "Can I mix cleaning products for a stronger clean?", a: "No. Mixing bleach with ammonia or acids creates dangerous gases. Use one product at a time and follow the label." },
+      { q: "How often should microfiber cloths be washed?", a: "After each cleaning session, in hot water, without fabric softener, which coats the fibers and reduces absorbency." },
+    ],
+    relatedProductSlugs: ["laundry-detergent-100oz", "paper-towels-6rolls", "trash-bags-45ct"],
+  },
+  {
+    slug: "baby-essentials-first-month-checklist",
+    title: "Baby Essentials for the First Month: A Practical Checklist for New Parents",
+    description: "A calm first-month baby checklist: feeding, diapering, sleep, clothing, and health basics, with notes on what can wait until later.",
+    datePublished: "2026-12-20", dateModified: "2026-12-20", readingMinutes: 4, category: "Baby & Kids",
+    intro: "New parents are marketed hundreds of products, but the first month runs on a short list: feeding supplies, diapers, a safe sleep space, simple clothing, and a few health basics. This checklist separates the essentials from the things that can wait.",
+    sections: [
+      { heading: "Feeding supplies", paragraphs: ["Whether you breastfeed, pump, or formula-feed, keep the setup simple and clean. Bottles and nipples should be washed and sterilised as directed, formula mixed exactly to the label ratio, and expressed milk stored with dates on every container. A few burp cloths within reach of every feeding spot save laundry and shirts."] },
+      { heading: "Diapering without overbuying", paragraphs: ["Newborns go through roughly eight to twelve diapers a day, but many babies outgrow the newborn size within weeks. Buy one larger box and keep receipts for unopened packs. You also need wipes or soft cloths with water, a barrier cream, and a changing surface with raised edges or a pad on the floor, which cannot be fallen from."] },
+      { heading: "Safe sleep and simple clothing", paragraphs: ["Babies sleep safest on their backs, on a firm flat surface with a fitted sheet and nothing soft in the crib or bassinet: no pillows, loose blankets, or bumpers. Dress your baby in one more layer than you are wearing, favour zip-front sleepers for night changes, and wash new clothing before first wear."] },
+      { heading: "Health basics and what can wait", paragraphs: ["Keep a digital thermometer, saline drops, a bulb syringe, infant nail files, and your pediatrician's phone number together in one place. Large gear, shoes, and most toys can wait until your baby is older and you know what your routine actually needs. When in doubt about fever, feeding, or breathing, call your pediatrician promptly rather than searching online."] },
+    ],
+    faqs: [
+      { q: "How many newborn diapers should I buy?", a: "Start with one larger box. Newborns use about eight to twelve a day, but many outgrow the size quickly, so avoid stockpiling." },
+      { q: "What should be in the crib?", a: "Only a firm mattress with a fitted sheet. Keep pillows, loose blankets, bumpers, and soft toys out of the sleep space." },
+    ],
+    relatedProductSlugs: [],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

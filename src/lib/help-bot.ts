@@ -45,7 +45,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "returns",
     q: "What is the returns policy?",
-    a: "Our returns policy is being finalised while the store gets ready to open. For any return question, email orders@americanmegamart.com and we will help.",
+    a: "Damaged, wrong or missing items are replaced or refunded in full. Unused items in original packaging can be returned for a change of mind, and approved refunds go back to the original payment method within one week. See our Refund & Returns page, or email orders@americanmegamart.com.",
   },
   {
     id: "orders",
