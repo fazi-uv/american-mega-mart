@@ -6,6 +6,25 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        userAgent: [
+          "GPTBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "PerplexityBot",
+          "Google-Extended",
+        ],
+        allow: "/",
+        disallow: [
+          "/admin",
+          "/account",
+          "/auth/",
+          "/cart",
+          "/checkout",
+          "/login",
+          "/signup",
+        ],
+      },
+      {
         userAgent: "*",
         allow: "/",
         disallow: [
