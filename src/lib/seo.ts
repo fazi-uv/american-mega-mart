@@ -40,6 +40,7 @@ export function siteJsonLd(): Record<string, unknown> {
     "@graph": [
       {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "American Mega Mart",
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/favicon.svg`,
@@ -49,7 +50,9 @@ export function siteJsonLd(): Record<string, unknown> {
       },
       {
         "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
         name: "American Mega Mart",
+        publisher: { "@id": `${SITE_URL}/#organization` },
         url: `${SITE_URL}/`,
         inLanguage: "en-US",
         potentialAction: {
